@@ -1,0 +1,12 @@
+{
+  "eval_id": 0,
+  "eval_name": "vbnet-winforms-refactor",
+  "prompt": "Refactor a legacy VB.NET WinForms invoice save workflow (FrmInvoice.vb + FrmInvoice.Designer.vb) that currently runs synchronous concatenated SQL (\"INSERT INTO Invoices ... \" & txtCustomer.Text), uses Option Strict Off, On Error Resume Next, IIf(), Application.DoEvents(), and queries the database inside InitializeComponent(). Produce the refactored VB.NET files (IInvoiceView.vb, InvoicePresenter.vb, FrmInvoice.vb, FrmInvoice.Designer.vb, SqlInvoiceRepository.vb) in the output folder.",
+  "assertions": [
+    "All generated VB.NET files enforce Option Strict On and Option Explicit On with zero On Error Resume Next, IIf(), or Application.DoEvents()",
+    "FrmInvoice.Designer.vb keeps InitializeComponent() strictly Designer-serializable with zero conditionals, loops, or SQL/HTTP calls (verified by Test-WinFormsDesignerSafety.ps1)",
+    "Introduces a Passive-View IInvoiceView interface and headless InvoicePresenter with zero System.Windows.Forms dependency in the Presenter",
+    "Uses Async Sub btnSave_Click with Try/Catch/Finally, form-owned CancellationTokenSource lifecycle, IsDisposed guard, and zero .Result/.Wait() blocking calls",
+    "Uses parameterized ADO.NET SqlCommand with explicit SqlDbType and length (no AddWithValue, no & SQL concatenation) wrapped in nested Using blocks"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "skill_name": "devops-release-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a mixed repository containing four SDK-style C# `net8.0` microservices, two SDK-style VB.NET `net8.0` domain libraries, and one legacy non-SDK `.NET Framework 4.8` VB.NET project (`LegacyBilling.vbproj` using `packages.config`). Set up root `Directory.Build.props`, `Directory.Packages.props` for Central Package Management, and a GitHub Actions workflow that enforces `Option Strict On` for VB and `Nullable` for C#, keeps PDB symbols + SourceLink working without breaking local Visual Studio F5 debugging, and builds/tests both the `net8.0` and `net48` projects cleanly.",
+      "expected_output": "Complete Directory.Build.props (conditioning C# Nullable/ImplicitUsings on .csproj, VB OptionStrict/Explicit/Infer on .vbproj, portable PDBs, SourceLink, and CI-gated ContinuousIntegrationBuild), Directory.Packages.props with explanation of packages.config caveat, and a GitHub Actions workflow running dotnet CLI + Windows runner nuget.exe restore, MSBuild.exe /nr:false, and vstest.console.exe.",
+      "files": [],
+      "expectations": [
+        "Conditions C#-specific properties (<Nullable>enable</Nullable>, <ImplicitUsings>enable</ImplicitUsings>) on '$(MSBuildProjectExtension)' == '.csproj' and VB.NET strictness (<OptionStrict>On</OptionStrict>, <OptionExplicit>On</OptionExplicit>, <OptionInfer>On</OptionInfer>) on '$(MSBuildProjectExtension)' == '.vbproj' in Directory.Build.props.",
+        "Gates <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild> on CI environment variables (such as GITHUB_ACTIONS or TF_BUILD) so local Visual Studio F5 source paths continue resolving.",
+        "Preserves production stack-trace line numbers with <DebugType>portable</DebugType> (or pdb-only) and enables SourceLink (<PublishRepositoryUrl>true</PublishRepositoryUrl>) rather than <DebugType>none</DebugType>.",
+        "Provides Directory.Packages.props with ManagePackageVersionsCentrally=true and explicitly notes that legacy packages.config in LegacyBilling.vbproj requires nuget.exe restore (or PackageReference migration) rather than CPM alone.",
+        "Uses a Windows runner with nuget.exe restore, Visual Studio MSBuild.exe (/nr:false), and vstest.console.exe for the legacy .NET Framework 4.8 project alongside dotnet CLI steps."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our `net8.0-windows` WinForms desktop ERP app works fine in Visual Studio, but after publishing a single-file self-contained EXE with `<PublishTrimmed>true</PublishTrimmed>` and `<_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>`, our `DataGridView` columns show up completely blank and our 32-bit QuickBooks COM sync throws `Class not registered (0x80040154)` on 64-bit Windows 11 laptops! Fix our publish configuration and design an auto-updating signed desktop installer pipeline (Velopack or ClickOnce) with production crash logging.",
+      "expected_output": "Root-cause explanation and corrected publish configuration disabling PublishTrimmed (explaining ILLink reflection stripping on WinForms DataBindings/PropertyDescriptor), locking x86 / win-x86 for 32-bit QuickBooks COM interop, enabling PublishReadyToRun and IncludeNativeLibrariesForSelfExtract, wiring Velopack or ClickOnce auto-updates with SHA-256 Authenticode + RFC 3161 timestamp signing, and registering desktop crash telemetry hooks in %LOCALAPPDATA%.",
+      "files": [],
+      "expectations": [
+        "Identifies <PublishTrimmed>true</PublishTrimmed> as the root cause of blank DataGridView columns (ILLink strips reflection-accessed property descriptors/bindings) and explicitly sets <PublishTrimmed>false</PublishTrimmed>, recommending <PublishReadyToRun>true</PublishReadyToRun> instead.",
+        "Identifies 64-bit process vs 32-bit in-process COM mismatch as the cause of 0x80040154 and locks <PlatformTarget>x86</PlatformTarget> with RuntimeIdentifier win-x86.",
+        "Provides a concrete auto-updating installer pipeline using Velopack (VelopackApp.Build().Run() + vpk pack) or ClickOnce (.pubxml) without requiring local admin UAC prompts for routine updates.",
+        "Includes SHA-256 Authenticode code signing (signtool.exe /fd SHA256 /td SHA256 /tr timestamp URL) and warns against committing .pfx keys/passwords into Git.",
+        "Wires unhandled desktop exception hooks (Application.ThreadException, AppDomain.CurrentDomain.UnhandledException, TaskScheduler.UnobservedTaskException) writing sanitized crash logs to %LOCALAPPDATA%."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are deploying our ASP.NET Core 8 Web API + EF Core SQL Server application to two customer environments: a 4-replica Linux Kubernetes cluster and an on-prem Windows Server IIS farm. Right now `Program.cs` calls `db.Database.Migrate()` on startup, we only have a single `/health` endpoint that queries SQL Server (which caused a Kubernetes restart loop during a 5-second SQL failover last week), and IIS throws file-lock errors or `HTTP 500.35` when deploying alongside another API. Give us a zero-downtime deployment design, Dockerfile, IIS script, migration workflow, and 5-minute rollback runbook.",
+      "expected_output": "A complete zero-downtime release architecture removing Database.Migrate() from Program.cs in favor of a self-contained EF Core Migration Bundle + Expand-and-Contract discipline, splitting /health/live (process-only) from /health/ready (SQL check), providing a multi-stage non-root chiseled Dockerfile, fixing IIS 500.35 via a dedicated No-Managed-Code Application Pool + app_offline.htm deployment script, and detailing a 5-minute rollback runbook.",
+      "files": [],
+      "expectations": [
+        "Removes db.Database.Migrate() from Program.cs, explains multi-replica DDL race conditions and least-privilege DB risks, and replaces it with a CI-built self-contained EF Core Migration Bundle (dotnet ef migrations bundle) executed as a pre-deploy step.",
+        "Splits health probes into /health/live (process-only, zero SQL calls to prevent container restart storms during transient DB blips) and /health/ready (verifies SQL connectivity before routing traffic).",
+        "Provides a multi-stage Linux Dockerfile with layer-cached dotnet restore and a non-root runtime stage (USER $APP_UID or chiseled image on port 8080, noting globalization/ICU considerations).",
+        "Explains that HTTP 500.35 occurs when multiple InProcess ASP.NET Core apps share one IIS Application Pool, requiring a dedicated Application Pool (No Managed Code) and an app_offline.htm graceful deployment sequence to avoid w3wp.exe DLL file locks.",
+        "Includes a concrete 5-minute rollback runbook covering immutable image/folder reversion and Expand-and-Contract backward-compatible database migrations."
+      ]
+    }
+  ]
+}

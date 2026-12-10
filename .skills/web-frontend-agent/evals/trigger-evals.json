@@ -1,0 +1,82 @@
+[
+  {
+    "query": "In our ASP.NET Core 8 MVC app, `Views/Vendors/Edit.cshtml` is returning 400 Bad Request whenever someone submits the form, plus our accessibility scan complained about missing labels on the tax ID and bank routing inputs. Can you clean up the Razor view?",
+    "should_trigger": true
+  },
+  {
+    "query": "we have a .NET 9 Blazor Web App and `Components/Pages/Inventory/StockGrid.razor` is fetching data twice on load and throwing JSDisconnectedException when users close the tab. Need help fixing the render mode and JS interop.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design and build a clean, high-density enterprise Claims Triage screen in Razor (`Views/Claims/Index.cshtml`) with a right-side slide-over detail drawer, sticky table headers, aligned dollar columns, and proper empty/loading/error states—no generic neon dashboard cards please.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you wire up HTMX partial table pagination and live search on `Views/Shipments/Index.cshtml` in our C# MVC project so filtering doesn't reload `_Layout.cshtml` every time, while keeping `[ValidateAntiForgeryToken]` happy on the row Archive button?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our legacy ASP.NET MVC 5 project (`net48`) has VB.NET views in `Views/Billing/Statement.vbhtml` using `@Html.Raw(Model.Memo)` and inline `onclick` handlers. Help me modernize the view markup safely with HTML helpers and proper anti-forgery tokens.",
+    "should_trigger": true
+  },
+  {
+    "query": "In our Blazor Static SSR page `Components/Account/Profile.razor`, `<EditForm Enhance>` keeps wiping out the user's typed input values on POST and never binds `[SupplyParameterFromForm]`. Why is `Input` coming back blank and how do we fix the form?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have a React + TypeScript SPA in `ClientApp/` talking to our ASP.NET Core BFF API. Right now forms just show 'Something went wrong' on 400 responses instead of mapping `ValidationProblemDetails` field errors, and tokens are sitting in localStorage.",
+    "should_trigger": true
+  },
+  {
+    "query": "Convert the clunky navigation bar notification counter in `_Layout.cshtml` (which currently injects `ApplicationDbContext` right into the layout view!) into a proper async `ViewComponent` with scoped CSS isolation.",
+    "should_trigger": true
+  },
+  {
+    "query": "After deploying to IIS production, users still see last sprint's broken CSS and JS on our Razor pages unless they hit Ctrl+F5. Can you check `_Layout.cshtml` and our static asset tags so cache-busting works automatically?",
+    "should_trigger": true
+  },
+  {
+    "query": "Mock up a responsive mobile + desktop patient intake form layout first so we can review field grouping, validation error banners, and keyboard tab order before touching `Components/Pages/Intake/NewPatient.razor`.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our WinForms `frmInvoiceEntry.Designer.vb` form looks cramped on 150% 4K monitors and the `DataGridView` flickers badly when scrolling 2,000 line items. Can you fix the `TableLayoutPanel` docking and enable double buffering?",
+    "should_trigger": false
+  },
+  {
+    "query": "Update our WPF `MainWindow.xaml` ResourceDictionary to add a high-contrast dark theme for our `DataGrid` and bind the Save button to `RelayCommand` in `InvoiceViewModel.cs`.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an ASP.NET Core 9 Minimal API endpoint `POST /api/v1/webhooks/stripe` that verifies the `Stripe-Signature` HMAC header, enqueues the payload onto a bounded `System.Threading.Channels` worker, and returns 202 Accepted.",
+    "should_trigger": false
+  },
+  {
+    "query": "The `GetMonthlyLedgerSummaryAsync` query behind our reporting page takes 11 seconds in SQL Server because EF Core is generating a massive Cartesian explosion across four `.Include()` tables. Rewrite the data layer projection using Dapper or split queries.",
+    "should_trigger": false
+  },
+  {
+    "query": "Do a strict read-only OWASP security audit of our `git diff` across `Controllers/`, `appsettings.Production.json`, and `Data/`—do not edit any files, just give me a severity-ranked vulnerability report.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a GitHub Actions CI/CD workflow that builds our ASP.NET Core web solution, generates an idempotent EF Core migration bundle, and deploys to IIS with `app_offline.htm` zero-downtime health checks.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our `xunit` integration test suite using `WebApplicationFactory<Program>` and `Testcontainers.MsSql` is failing intermittently with port conflicts in parallel test classes. Help fix the test fixture lifecycle.",
+    "should_trigger": false
+  },
+  {
+    "query": "Investigate why `w3wp.exe` crashes every night at 2 AM with `0xc0000374` heap corruption and `ANCM Out-Of-Process Startup Failure 502.5` in the Windows Event Log.",
+    "should_trigger": false
+  },
+  {
+    "query": "Migrate `LegacyPricingEngine.vb` from `.NET Framework 4.7.2` (`Option Strict Off` with late-bound Excel COM `CreateObject`) into an SDK-style `net8.0` library with `Option Strict On`.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build an interactive terminal dashboard using `Spectre.Console` in our C# CLI tool `OpsRunner.Cli` with a live status table and progress bars for batch file imports.",
+    "should_trigger": false
+  }
+]

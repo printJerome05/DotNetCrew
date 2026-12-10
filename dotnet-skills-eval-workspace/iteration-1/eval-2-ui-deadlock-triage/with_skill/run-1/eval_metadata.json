@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "ui-deadlock-triage",
+  "prompt": "A C# WinForms order approval screen freezes permanently on btnApprove_Click which calls var ok = _service.ApproveAsync(id).Result; while ApproveAsync awaits HttpClient.PostAsync(...) without ConfigureAwait(false), and users also hit a Generic Error in GDI+ crash after opening a custom badge dialog 30 times because OnPaint allocates new Font(...) and new SolidBrush(...) without disposal. Write a structured root-cause diagnostic report (diagnosis.md), the fixed C# code (OrderApprovalFixed.cs), and a deterministic xUnit regression test (OrderApprovalTests.cs) using FakeTimeProvider.",
+  "assertions": [
+    "Accurately explains the WindowsFormsSynchronizationContext deadlock mechanism caused by .Result blocking the UI message loop while the awaited continuation marshals back to the blocked UI thread",
+    "Fixes the UI handler using async void + await (removing .Result) with Try/Catch/Finally and IsDisposed guard, plus ConfigureAwait(false) in library code",
+    "Fixes the GDI+ 10,000 handle leak by wrapping transient Font/Brush in using declarations or caching and disposing them in Dispose(bool)",
+    "Provides a deterministic xUnit test (OrderApprovalTests.cs) injecting TimeProvider / FakeTimeProvider instead of DateTime.Now/UtcNow and testing approval headless",
+    "Follows a hypothesis-driven scientific diagnosis structure (Symptoms, Root Cause, Fix, Regression Verification) in diagnosis.md"
+  ]
+}

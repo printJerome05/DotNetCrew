@@ -1,0 +1,40 @@
+{
+  "skill_name": "qa-testing-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a comprehensive xUnit integration test harness for an ASP.NET Core Minimal API /invoices endpoint using WebApplicationFactory, FakeTimeProvider for invoice due-date calculation, and real database isolation (avoiding EF Core InMemory), covering happy path, validation 400 ProblemDetails, and cross-tenant 403/404 isolation.",
+      "expected_output": "Custom WebApplicationFactory harness, FakeTimeProvider injection, real DB fixture (Testcontainers/SQLite), and deterministic tests for 201, 400 ProblemDetails, and tenant isolation.",
+      "files": [],
+      "expectations": [
+        "Uses WebApplicationFactory and injects FakeTimeProvider instead of relying on DateTime.Now or DateTime.UtcNow",
+        "Avoids EF Core InMemory provider for relational assertions and uses Testcontainers or SQLite/Respawn for real DB isolation",
+        "Tests happy-path persistence, RFC 9457 ProblemDetails on invalid input, and unauthorized/cross-tenant access denial",
+        "Uses Arrange-Act-Assert structure with deterministic cleanup so tests are order-independent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our legacy VB.NET WinForms billing form has zero tests. Design a VB.NET xUnit test suite with Option Strict On that tests the extracted Passive-View BillingPresenter headless, including Async Function tests, DBNull/empty edge cases, and characterization tests for the existing discount calculator.",
+      "expected_output": "VB.NET xUnit test class with Option Strict On, Async Function ... As Task tests, FakeIBillingView test double, and Theory/InlineData characterization cases.",
+      "files": [],
+      "expectations": [
+        "Enforces Option Strict On and Option Explicit On in VB.NET test files",
+        "Uses Public Async Function ... As Task with xUnit <Fact> or <Theory> (never Async Sub)",
+        "Tests the Passive-View Presenter headless via a fake IView double without launching a WinForms HWND message loop",
+        "Includes boundary and characterization test cases covering zero, negative, rounding, and Nothing/empty string inputs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Playwright .NET E2E test suite for a Blazor Interactive Server order form is super flaky because it uses Task.Delay(3000) and brittle CSS classes like .btn-primary:nth-child(2). Refactor the test to be deterministic and accessible.",
+      "expected_output": "Playwright .NET test using GetByRole/GetByLabel/GetByTestId locators, web-first Expect assertions, Blazor hydration/network waits, and trace capture on failure.",
+      "files": [],
+      "expectations": [
+        "Eliminates fixed Task.Delay sleeps in favor of Playwright web-first Assertions (Expect(...).ToBeVisibleAsync / ToHaveTextAsync) and hydration/response waits",
+        "Replaces fragile CSS nth-child selectors with accessible GetByRole, GetByLabel, or GetByTestId locators",
+        "Configures Playwright trace capture on failure for fast root-cause triage"
+      ]
+    }
+  ]
+}

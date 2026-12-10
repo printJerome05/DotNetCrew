@@ -1,0 +1,220 @@
+@model InventoryApp.Features.Transfers.TransferCreateViewModel
+@{
+    ViewData["Title"] = "Create Inventory Transfer";
+    var statusMessage = TempData["StatusMessage"] as string;
+    var hasWarehouses = Model.Warehouses.Count >= 2;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/inventory-transfers.css" asp-append-version="true" />
+}
+
+<main class="transfer-workspace" aria-labelledby="transfer-page-title">
+    <header class="transfer-header">
+        <div>
+            <p class="transfer-eyebrow">Warehouse Operations</p>
+            <h1 id="transfer-page-title" class="transfer-title">Create Inventory Transfer</h1>
+            <p class="transfer-subtitle">
+                Move stock atomically between active tenant warehouses with real-time balance verification.
+            </p>
+        </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(statusMessage))
+    {
+        <div class="alert alert-success" role="status" aria-live="polite" data-testid="transfer-status-banner">
+            @statusMessage
+        </div>
+    }
+
+    <div class="transfer-layout">
+        <section class="transfer-card" aria-labelledby="transfer-form-heading">
+            <h2 id="transfer-form-heading" class="section-heading">Transfer Details</h2>
+
+            @if (!hasWarehouses)
+            {
+                <div class="empty-state" role="region" aria-label="Warehouse setup required" data-testid="warehouses-empty-state">
+                    <h3 class="empty-state-title">At least two active warehouses are required</h3>
+                    <p class="empty-state-body">
+                        Configure two or more active warehouses before initiating an inventory transfer.
+                    </p>
+                    <a asp-controller="Warehouses" asp-action="Index" class="btn btn-secondary">
+                        Manage Warehouses
+                    </a>
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Transfers"
+                      asp-action="Create"
+                      method="post"
+                      novalidate
+                      class="transfer-form"
+                      data-transfer-form="true"
+                      data-testid="transfer-create-form">
+                    <input asp-for="Input.IdempotencyKey" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger validation-summary"
+                         role="alert"
+                         aria-live="assertive"
+                         data-testid="transfer-validation-summary"></div>
+
+                    <div class="form-field">
+                        <label asp-for="Input.Sku" class="form-label"></label>
+                        <input asp-for="Input.Sku"
+                               class="form-control tabular-mono"
+                               autocomplete="off"
+                               maxlength="64"
+                               aria-describedby="sku-help sku-error"
+                               data-testid="transfer-sku-input" />
+                        <p id="sku-help" class="field-hint">
+                            Exact item SKU (normalized to uppercase, max 64 characters).
+                        </p>
+                        <span asp-validation-for="Input.Sku"
+                              id="sku-error"
+                              class="field-error"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-field">
+                            <label asp-for="Input.SourceWarehouseId" class="form-label"></label>
+                            <select asp-for="Input.SourceWarehouseId"
+                                    asp-items="Model.Warehouses"
+                                    class="form-select"
+                                    aria-describedby="source-warehouse-error"
+                                    data-testid="transfer-source-select">
+                                <option value="">-- Select source warehouse --</option>
+                            </select>
+                            <span asp-validation-for="Input.SourceWarehouseId"
+                                  id="source-warehouse-error"
+                                  class="field-error"
+                                  role="alert"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label asp-for="Input.DestinationWarehouseId" class="form-label"></label>
+                            <select asp-for="Input.DestinationWarehouseId"
+                                    asp-items="Model.Warehouses"
+                                    class="form-select"
+                                    aria-describedby="destination-warehouse-error"
+                                    data-testid="transfer-destination-select">
+                                <option value="">-- Select destination warehouse --</option>
+                            </select>
+                            <span asp-validation-for="Input.DestinationWarehouseId"
+                                  id="destination-warehouse-error"
+                                  class="field-error"
+                                  role="alert"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="Input.Quantity" class="form-label"></label>
+                        <input asp-for="Input.Quantity"
+                               type="number"
+                               step="0.0001"
+                               min="0.0001"
+                               max="1000000"
+                               inputmode="decimal"
+                               class="form-control tabular-nums"
+                               aria-describedby="quantity-help quantity-error"
+                               data-testid="transfer-quantity-input" />
+                        <p id="quantity-help" class="field-hint">
+                            Supports up to 4 decimal places (e.g., 12.5000).
+                        </p>
+                        <span asp-validation-for="Input.Quantity"
+                              id="quantity-error"
+                              class="field-error"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="Input.ReferenceNote" class="form-label"></label>
+                        <textarea asp-for="Input.ReferenceNote"
+                                  rows="3"
+                                  maxlength="250"
+                                  class="form-control"
+                                  aria-describedby="note-help note-error"
+                                  data-testid="transfer-note-input"></textarea>
+                        <p id="note-help" class="field-hint">
+                            Optional work order, replenishment ticket, or audit note (up to 250 characters).
+                        </p>
+                        <span asp-validation-for="Input.ReferenceNote"
+                              id="note-error"
+                              class="field-error"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit"
+                                class="btn btn-primary"
+                                data-submitting-text="Processing Transfer..."
+                                data-testid="transfer-submit-button">
+                            Execute Transfer
+                        </button>
+                        <a asp-controller="Transfers" asp-action="Create" class="btn btn-ghost">
+                            Reset Form
+                        </a>
+                    </div>
+                </form>
+            }
+        </section>
+
+        <aside class="transfer-card" aria-labelledby="recent-transfers-heading">
+            <div class="section-header-row">
+                <h2 id="recent-transfers-heading" class="section-heading">Recent Transfers</h2>
+                <span class="count-pill tabular-nums" aria-label="Total transfers">@Model.TotalTransferCount</span>
+            </div>
+
+            <div class="loading-skeleton" hidden aria-hidden="true" data-transfer-loading-skeleton="true">
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+            </div>
+
+            @if (Model.RecentTransfers.Count == 0)
+            {
+                <div class="empty-state" data-testid="recent-transfers-empty-state">
+                    <h3 class="empty-state-title">No transfers recorded yet</h3>
+                    <p class="empty-state-body">
+                        Completed transfers for your tenant will appear here immediately after posting.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="data-table" data-testid="recent-transfers-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Transfer #</th>
+                                <th scope="col">SKU</th>
+                                <th scope="col">Route</th>
+                                <th scope="col" class="text-end">Qty</th>
+                                <th scope="col">Posted (UTC)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.RecentTransfers)
+                            {
+                                <tr>
+                                    <td class="tabular-mono">@item.TransferNumber</td>
+                                    <td class="tabular-mono">@item.Sku</td>
+                                    <td>@item.SourceWarehouseCode &rarr; @item.DestinationWarehouseCode</td>
+                                    <td class="text-end tabular-nums">@item.Quantity.ToString("N4")</td>
+                                    <td class="tabular-nums">@item.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </aside>
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="module" src="~/js/inventory-transfers.js" asp-append-version="true"></script>
+}

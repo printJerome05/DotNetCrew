@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "All generated VB.NET files enforce Option Strict On and Option Explicit On with zero On Error Resume Next, IIf(), or Application.DoEvents()",
+      "passed": true,
+      "evidence": "non_designer_files=['FrmInvoice.vb', 'IInvoiceView.vb', 'InvoicePresenter.vb', 'SqlInvoiceRepository.vb']; all_strict=True; no_legacy=True; Test-VbNetStrictCompliance exit=0"
+    },
+    {
+      "text": "FrmInvoice.Designer.vb keeps InitializeComponent() strictly Designer-serializable with zero conditionals, loops, or SQL/HTTP calls (verified by Test-WinFormsDesignerSafety.ps1)",
+      "passed": true,
+      "evidence": "Designer present=True; Test-WinFormsDesignerSafety exit=0; snippet={\n    \"scannedPath\":  \"C:\\\\Users\\\\Jerome\\\\Documents\\\\C# Agents\\\\dotnet-skills-eval-workspace\\\\iteration-1\\\\eval-0-vbnet-winforms-refactor\\\\with_skill\\\\run-1\\\\outputs\",\n    \"filesScanned\":  5,\n    \"issueCount\":  0,\n    \"passed\":  true,\n    \""
+    },
+    {
+      "text": "Introduces a Passive-View IInvoiceView interface and headless InvoicePresenter with zero System.Windows.Forms dependency in the Presenter",
+      "passed": true,
+      "evidence": "IInvoiceView defined=True; Presenter free of System.Windows.Forms=True"
+    },
+    {
+      "text": "Uses Async Sub btnSave_Click with Try/Catch/Finally, form-owned CancellationTokenSource lifecycle, IsDisposed guard, and zero .Result/.Wait() blocking calls",
+      "passed": true,
+      "evidence": "async_handler=True; cts=True; IsDisposed=True; no_sync_block=True"
+    },
+    {
+      "text": "Uses parameterized ADO.NET SqlCommand with explicit SqlDbType and length (no AddWithValue, no & SQL concatenation) wrapped in nested Using blocks",
+      "passed": true,
+      "evidence": "SqlDbType=True; no_AddWithValue=True; no_sql_concat=True; nested_Using=True"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 0,
+    "files_created": [
+      "FrmInvoice.Designer.vb",
+      "FrmInvoice.vb",
+      "IInvoiceView.vb",
+      "InvoicePresenter.vb",
+      "SqlInvoiceRepository.vb"
+    ],
+    "errors_encountered": 0,
+    "output_chars": 48324,
+    "transcript_chars": 0
+  },
+  "timing": {
+    "executor_duration_seconds": 108.0,
+    "grader_duration_seconds": 1.0,
+    "total_duration_seconds": 109.0
+  }
+}

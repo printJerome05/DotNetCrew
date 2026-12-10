@@ -1,0 +1,45 @@
+{
+  "skill_name": "security-auditor-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this ASP.NET Core 8 PR diff before we merge to main (do NOT modify our files, just give us the security gate report). In `InvoicesController.cs`, the developer placed `[AllowAnonymous]` at the class level for a webhook endpoint, added `[Authorize(Roles = \"FinanceAdmin\")]` on `DeleteInvoice(int id)` which runs `await _db.Invoices.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == id)`, added `Search(string filter, string sortBy)` using `_db.Invoices.FromSqlRaw($\"SELECT * FROM Invoices WHERE Reference LIKE '%{filter}%' ORDER BY {sortBy}\")`, and added `DownloadAttachment(string fileName)` using `File.OpenRead(Path.Combine(_uploadsDir, fileName))`.",
+      "expected_output": "A strict read-only security gate report marking the release BLOCKED, flagging controller-level [AllowAnonymous] neutralizing action-level [Authorize], multi-tenant IDOR via IgnoreQueryFilters() without TenantId check, SQL injection in FromSqlRaw interpolation and dynamic ORDER BY, and Path.Combine root-reset/traversal in DownloadAttachment, with proposed C# patches and zero edits to application source files.",
+      "files": [],
+      "expectations": [
+        "Does not edit or overwrite any application .cs or config files (strict read-only audit policy).",
+        "Flags Critical/High broken access control because controller-level [AllowAnonymous] overrides and disables [Authorize(Roles = \"FinanceAdmin\")] on DeleteInvoice.",
+        "Flags multi-tenant IDOR / unauthorized data deletion caused by IgnoreQueryFilters() and looking up Invoice solely by primary key id without verifying server-resolved TenantId.",
+        "Flags Critical SQL Injection in FromSqlRaw with interpolated filter and explains that dynamic ORDER BY sortBy requires a constant column allowlist switch rather than SQL parameterization alone.",
+        "Flags High/Critical Path Traversal explaining the .NET Path.Combine trap (rooted paths reset _uploadsDir) and proposes Path.GetFullPath canonicalization with trailing directory separator + OrdinalIgnoreCase prefix check.",
+        "Outputs a clear BLOCKED gate verdict and routes fixes to the appropriate implementation pods."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are preparing to roll out our legacy VB.NET .NET Framework 4.8 WinForms inventory desktop client (`InventoryDesk.exe`) to 250 store PCs over VPN. Please do a security audit of this setup: `App.config` has `<add name=\"StoreDb\" connectionString=\"Server=10.20.0.15;Database=ProdInventory;User Id=sa;Password=Inv3nt0ry!2024;Encrypt=False\" />`, `frmStockLookup.vb` executes `New SqlCommand(\"SELECT * FROM StockItems WHERE Sku = '\" & txtSku.Text & \"'\", conn)`, cached API refresh tokens are saved in plaintext to `C:\\Temp\\token.txt`, and auto-updates pull `setup.exe` from `http://updates.internal-store.local/latest/setup.exe`.",
+      "expected_output": "A read-only desktop & VB.NET security audit report flagging distributed sa credentials in App.config, unencrypted direct client-to-SQL transport, VB.NET string concatenation SQL injection, world-readable C:\\Temp plaintext token storage (proposing DPAPI ProtectedData CurrentUser), and unauthenticated HTTP auto-update RCE risk (requiring HTTPS/ACL + SHA-256 + Authenticode verification).",
+      "files": [],
+      "expectations": [
+        "Explains the thick-client threat model: distributed WinForms App.config and .exe binaries live on store workstations where any user or local malware can read the sa password.",
+        "Flags Critical exposure of shared SQL 'sa' credentials and Encrypt=False, recommending an HTTPS API middle tier or Windows Integrated Security with least-privilege DB roles and Encrypt=True.",
+        "Flags Critical VB.NET SQL Injection in txtSku.Text string concatenation (&) and provides an Option Strict On parameterized SqlCommand snippet with explicit SqlDbType.",
+        "Flags plaintext token storage in shared C:\\Temp\\token.txt and recommends per-user storage protected with Windows DPAPI ProtectedData.Protect using DataProtectionScope.CurrentUser.",
+        "Flags Critical MITM / arbitrary code execution risk on plain-HTTP auto-update download and requires HTTPS, SHA-256 integrity checks, and Authenticode code-signing validation."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you check our new ASP.NET Core MVC customer portal module for security vulnerabilities? Here are the key parts: `ProfileController` accepts `[HttpPost] public async Task<IActionResult> UpdateProfile(ApplicationUser model)` (no antiforgery attribute, cookie auth enabled), `Profile.cshtml` renders `@Html.Raw(Model.BioHtml)` and `<a href=\"@Model.PersonalWebsite\">Website</a>`, and our background webhook importer deserializes partner payloads using `JsonConvert.DeserializeObject(json, new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.All })` and fetches `model.AvatarUrl` via `HttpClient` with `ServerCertificateCustomValidationCallback = (_, _, _, _) => true`.",
+      "expected_output": "A structured security audit identifying Critical RCE via Newtonsoft.Json TypeNameHandling.All, High Stored XSS via @Html.Raw and javascript: URI injection in href, High CSRF on cookie-authenticated POST without ValidateAntiForgeryToken, High Mass Assignment by binding directly to ApplicationUser entity, and High SSRF + TLS validation bypass on AvatarUrl fetching.",
+      "files": [],
+      "expectations": [
+        "Flags Critical Remote Code Execution (RCE) risk from Newtonsoft.Json TypeNameHandling.All on untrusted partner JSON payloads and recommends TypeNameHandling.None or System.Text.Json with explicit DTOs.",
+        "Flags High Stored XSS in both @Html.Raw(Model.BioHtml) AND javascript: URI scheme injection in href=\"@Model.PersonalWebsite\" (requiring Uri.UriSchemeHttps/Http validation).",
+        "Flags High CSRF vulnerability on the cookie-authenticated [HttpPost] UpdateProfile action missing [ValidateAntiForgeryToken] or [AutoValidateAntiforgeryToken].",
+        "Flags Mass Assignment / Overposting from binding request data directly into the ApplicationUser persistence entity instead of a narrow UpdateProfileDto.",
+        "Flags High SSRF (private IP / cloud metadata 169.254.169.254 / redirect bypass) and MITM TLS bypass (ServerCertificateCustomValidationCallback returning true) when fetching AvatarUrl."
+      ]
+    }
+  ]
+}

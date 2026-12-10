@@ -1,0 +1,23 @@
+﻿{
+    "scannedAt":  "2026-12-07T11:08:16.2555440+08:00",
+    "rootPath":  "C:\\Users\\Jerome\\Documents\\C# Agents",
+    "solutionFiles":  [
+
+                      ],
+    "projectCount":  0,
+    "hasDirectoryProps":  false,
+    "tooling":  {
+                    "dotnetAvailable":  true,
+                    "dotnetSdks":  [
+                                       "9.0.102"
+                                   ],
+                    "msbuildAvailable":  true,
+                    "msbuildPath":  "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe"
+                },
+    "languagesDetected":  [
+
+                          ],
+    "projects":  [
+
+                 ]
+}

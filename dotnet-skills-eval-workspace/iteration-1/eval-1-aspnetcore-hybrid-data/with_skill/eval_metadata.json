@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "aspnetcore-hybrid-data",
+  "prompt": "Design and generate a vertical feature slice for an ASP.NET Core 9 Inventory Transfer screen + API (TransferEndpoints.cs, InventoryTransferService.cs, TransferReadRepository.cs, TransferCreate.cshtml) using EF Core for transactional writes, Dapper for read projections sharing one transaction/connection, RFC 9457 ProblemDetails, CancellationToken propagation, and a Razor MVC view with anti-forgery and accessible validation.",
+  "assertions": [
+    "Uses EF Core for writes (with explicit decimal/concurrency awareness) and Dapper for read projections sharing a connection/transaction or clean read/write split with AsNoTracking",
+    "Propagates CancellationToken end-to-end across endpoint, service, EF Core, and Dapper CommandDefinition with zero .Result/.Wait()",
+    "Returns RFC 9457 ProblemDetails / ValidationProblem instead of ad-hoc string errors or swallowed exceptions",
+    "Razor View (TransferCreate.cshtml) includes Tag Helpers or @Html.AntiForgeryToken(), proper label associations, validation messages, and zero unsafe @Html.Raw XSS sinks",
+    "Uses 100% parameterized SQL in Dapper and zero Database.Migrate() in startup code"
+  ]
+}

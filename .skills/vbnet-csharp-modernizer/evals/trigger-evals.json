@@ -1,0 +1,22 @@
+[
+  {"query": "convert our legacy .NET Framework 4.7.2 VB.NET .vbproj and packages.config to SDK-style PackageReference cleanly", "should_trigger": true},
+  {"query": "why is our VB.NET billing module throwing InvalidCastException when Option Strict is turned On after fixing IIf() calls?", "should_trigger": true},
+  {"query": "our C# class library has a record and nullable string? properties that our VB.NET project can't initialize cleanly, help fix the interop boundary", "should_trigger": true},
+  {"query": "refactor this 3500-line VB.NET Form1.vb that uses Module1 global variables, My.Forms default instances, and On Error Resume Next", "should_trigger": true},
+  {"query": "we have late-bound Excel COM automation in VB.NET that leaves EXCEL.EXE zombie processes running after export", "should_trigger": true},
+  {"query": "translate this VB.NET payroll rounding module using CInt, Mid, and For i = 0 To count into C# without changing any penny calculations", "should_trigger": true},
+  {"query": "help me multi-target our shared VB.NET and C# domain libraries for both net48 and net8.0 while migrating from EF6 and ConfigurationManager", "should_trigger": true},
+  {"query": "fix BC30521 ambiguous member error when calling our new C# API client library from our VB.NET desktop app", "should_trigger": true},
+  {"query": "our legacy VB.NET service uses BinaryFormatter and System.Data.SqlClient and needs to move to .NET 9", "should_trigger": true},
+  {"query": "audit our VB.NET repository for Async Sub hazards, WithEvents leaks, and missing Option Strict On", "should_trigger": true},
+  {"query": "design a greenfield ASP.NET Core 9 Minimal API with FastEndpoints, Scalar OpenAPI, and HybridCache in C#", "should_trigger": false},
+  {"query": "prototype a Tailwind CSS responsive analytics dashboard for our Blazor Web App in scratch", "should_trigger": false},
+  {"query": "tune a slow PostgreSQL Dapper query and add a composite covering index", "should_trigger": false},
+  {"query": "configure a multi-stage Linux Docker chiseled image and GitHub Actions deployment pipeline", "should_trigger": false},
+  {"query": "write Playwright .NET E2E browser tests for our Razor MVC checkout page", "should_trigger": false},
+  {"query": "run a read-only OWASP security review of our ASP.NET Core JWT auth middleware and CORS configuration", "should_trigger": false},
+  {"query": "fix blurry PerMonitorV2 High-DPI text and DataGridView flickering in our greenfield C# .NET 9 WinForms app", "should_trigger": false},
+  {"query": "diagnose why IIS returns HTTP Error 500.30 ANCM In-Process Start Failure on our production web server", "should_trigger": false},
+  {"query": "build a C# BackgroundService worker using System.Threading.Channels and PeriodicTimer", "should_trigger": false},
+  {"query": "write an Architecture Decision Record comparing Clean Architecture vs Vertical Slice Architecture for a new C# microservice", "should_trigger": false}
+]

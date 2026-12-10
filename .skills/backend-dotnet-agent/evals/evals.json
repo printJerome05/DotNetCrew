@@ -1,0 +1,44 @@
+{
+  "skill_name": "backend-dotnet-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a .NET 8 Minimal API slice under src/Billing.Api/Features/CreditNotes for issuing and fetching customer credit notes. Include tenant-scoped authorization ('FinanceApprover' policy + tenant ownership check), RFC 9457 ProblemDetails mapping via IExceptionHandler for NotFound and DomainRuleViolation, startup-validated CreditNoteOptions, and outbound notification delivery via a typed HttpClient with Microsoft.Extensions.Http.Resilience.",
+      "expected_output": "A clean vertical slice using RouteGroupBuilder, TypedResults, immutable request/response records, CancellationToken propagation, IExceptionHandler ProblemDetails mapping, ValidateOnStart options, tenant-aware IDOR check, and IHttpClientFactory with standard resilience disabling retries on non-idempotent POST unless an Idempotency-Key header is supplied.",
+      "files": [],
+      "expectations": [
+        "Endpoints use RouteGroupBuilder and return strongly typed TypedResults (e.g. Results<Ok<...>, NotFound, ValidationProblem>) rather than exposing EF entities directly",
+        "Every async endpoint handler and outbound service call accepts and forwards CancellationToken",
+        "Global error handling uses AddProblemDetails and IExceptionHandler without leaking stack traces",
+        "CreditNoteOptions is registered with BindConfiguration, ValidateDataAnnotations, and ValidateOnStart",
+        "Typed HttpClient uses AddHttpClient with AddStandardResilienceHandler and accounts for POST idempotency",
+        "Authorization enforces both the FinanceApprover policy and tenant/resource ownership to prevent IDOR"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our ASP.NET Core webhook endpoint currently runs '_ = Task.Run(() => _dbContext.SaveWebhookAsync(payload))' and crashes with ObjectDisposedException under load. Refactor it to enqueue incoming webhook events into a bounded System.Threading.Channels queue and process them reliably in a BackgroundService using EF Core.",
+      "expected_output": "Replaces fire-and-forget Task.Run with a singleton bounded Channel<T> with explicit BoundedChannelOptions, an endpoint that writes to ChannelWriter with CancellationToken, and a BackgroundService consumer that creates a fresh AsyncServiceScope via IServiceScopeFactory per item while handling OperationCanceledException cleanly on shutdown.",
+      "files": [],
+      "expectations": [
+        "Replaces fire-and-forget Task.Run with Channel.CreateBounded<T> configured with an explicit capacity",
+        "BackgroundService injects IServiceScopeFactory (never DbContext directly in its constructor) and calls CreateAsyncScope() per queued item",
+        "Consumer loop uses ReadAllAsync(stoppingToken) and exits cleanly on OperationCanceledException when stoppingToken.IsCancellationRequested",
+        "Per-item exceptions inside the loop are caught and logged via structured ILogger templates without killing the BackgroundService host"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We maintain a legacy VB.NET .NET Framework 4.8 Windows Service (Services/NightlySettlementService.vb) that fails to start in production with Windows Error 1053 because OnStart runs a 3-minute reconciliation batch synchronously and creates 'New HttpClient()' inside a For Each loop. Refactor it to strict VB.NET so it starts promptly, reuses HttpClient safely with DNS lease rotation, and stops gracefully.",
+      "expected_output": "Strict VB.NET ServiceBase implementation (Option Strict On, Option Explicit On, Option Infer On) where OnStart launches an async background loop backed by CancellationTokenSource and returns immediately, OnStop cancels and waits boundedly with RequestAdditionalTime, relative paths use AppDomain/AppContext base directory, and outbound HTTP uses a Shared ReadOnly HttpClient with ServicePoint.ConnectionLeaseTimeout.",
+      "files": [],
+      "expectations": [
+        "Includes Option Strict On, Option Explicit On, and Option Infer On at the top of the VB.NET file",
+        "OnStart starts a CancellationTokenSource-controlled background Task and returns immediately without blocking SCM",
+        "OnStop signals cancellation, calls RequestAdditionalTime, and waits boundedly for in-flight work to finish",
+        "Eliminates per-iteration New HttpClient() in favor of a Shared ReadOnly HttpClient with ServicePointManager ConnectionLeaseTimeout configured",
+        "Uses Async Function ... As Task (never Async Sub) for asynchronous worker methods"
+      ]
+    }
+  ]
+}

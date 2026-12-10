@@ -1,0 +1,82 @@
+[
+  {
+    "query": "hey can you add a POST /api/v2/shipments/dispatch endpoint to src/Logistics.Api/Endpoints/ShipmentEndpoints.cs? it needs to validate the carrier code, check that the caller's tenant_id claim matches the order tenant, and return proper ProblemDetails 409 if already dispatched",
+    "should_trigger": true
+  },
+  {
+    "query": "our BackgroundService in Workers/InvoicePdfWorker.cs throws 'Cannot consume scoped service AppDbContext from singleton IHostedService' right when dotnet run starts up. how should we structure the worker + queue properly?",
+    "should_trigger": true
+  },
+  {
+    "query": "we have an old VB.NET Windows Service project (Net48, Inherits ServiceBase in SyncDaemon.vb) that gets killed by Windows services.msc with Error 1053 after 30 seconds when polling the ERP API. please refactor the service lifecycle and HTTP client usage",
+    "should_trigger": true
+  },
+  {
+    "query": "wire up Microsoft.Extensions.Http.Resilience on our StripeGatewayClient in Program.cs with a 5s per-attempt timeout, jittered backoff, circuit breaker, and make sure we don't accidentally double-charge on POST retries",
+    "should_trigger": true
+  },
+  {
+    "query": "build a C# console CLI tool in tools/LedgerReconciler/ using System.CommandLine and Spectre.Console that takes --from-date, --to-date, and --json so our nightly scheduled task can parse exit codes and stdout cleanly",
+    "should_trigger": true
+  },
+  {
+    "query": "replace our manual IMemoryCache + IDistributedCache wrapper in CatalogPricingService.cs with .NET 9 HybridCache so we stop getting cache stampedes when the Monday 8am price list expires across 12 tenants",
+    "should_trigger": true
+  },
+  {
+    "query": "our MVC OrdersController.cs has try/catch blocks returning BadRequest(ex.ToString()) everywhere and none of the async actions take a CancellationToken. clean up the controller and set up global IExceptionHandler",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a strongly-typed SignalR Hub (OrderBoardHub) in our ASP.NET Core backend so kitchen displays get real-time order state transitions pushed from our Hangfire fulfillment job via IHubContext",
+    "should_trigger": true
+  },
+  {
+    "query": "configure rate limiting and JWT bearer + FallbackPolicy in src/PublicGateway.Api/Program.cs so anonymous callers get 30 req/min by forwarded IP while authenticated API keys get 600 req/min partitioned by client_id",
+    "should_trigger": true
+  },
+  {
+    "query": "add a gRPC InventoryReservationService (.proto + C# service class in src/Warehouse.Grpc) that honors ServerCallContext.CancellationToken and maps insufficient stock to RpcException FailedPrecondition",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the WinForms layout in Forms/FrmCustomerLedger.Designer.vb — when users drag the window onto a 150% 4K monitor the DataGridView overlaps the bottom Save/Cancel buttons and freezes for 4 seconds on btnLoad_Click",
+    "should_trigger": false
+  },
+  {
+    "query": "redesign Views/Invoices/Index.cshtml and _InvoiceRowPartial.cshtml using Tailwind CSS so the status badges, empty state illustration, and mobile filter drawer look crisp and accessible",
+    "should_trigger": false
+  },
+  {
+    "query": "write an EF Core migration to add a filtered unique index on dbo.PurchaseOrders(TenantId, ExternalPoNumber) WHERE IsDeleted = 0, and tune the Dapper monthly aging SQL query in Sql/AgingReport.sql",
+    "should_trigger": false
+  },
+  {
+    "query": "perform a strict read-only OWASP security review of our current git diff across Web.config, appsettings.Production.json, and LegacyReportRepository.cs — do not modify any code, just produce a vulnerability report",
+    "should_trigger": false
+  },
+  {
+    "query": "create a GitHub Actions release workflow (.github/workflows/deploy-prod.yml) that builds an EF Core migration bundle, publishes our app, and packages the desktop client as a signed MSIX installer",
+    "should_trigger": false
+  },
+  {
+    "query": "convert our legacy VB.NET module Modules/ExcelExportInterop.vb from Option Strict Off late-bound CreateObject('Excel.Application') to strict early-bound interop with deterministic Marshal.ReleaseComObject cleanup",
+    "should_trigger": false
+  },
+  {
+    "query": "write Playwright E2E browser tests and xUnit Testcontainers SQL Server integration tests in tests/Checkout.E2E.Tests/ covering the multi-step checkout wizard and coupon validation",
+    "should_trigger": false
+  },
+  {
+    "query": "we captured a production crash dump because our WPF workstation app hits 10,000 GDI handles after 3 hours of opening and closing receipt preview tabs — isolate the exact leak source before anyone touches code",
+    "should_trigger": false
+  },
+  {
+    "query": "update our Blazor WebAssembly component Pages/ScheduleCalendar.razor so dragging an appointment card animates smoothly and keeps client-side state synced with keyboard arrow navigation",
+    "should_trigger": false
+  },
+  {
+    "query": "add an Express.js TypeScript webhook router in services/node-slack-bot/src/routes/events.ts that verifies x-slack-signature and pushes jobs into BullMQ",
+    "should_trigger": false
+  }
+]

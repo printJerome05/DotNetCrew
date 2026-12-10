@@ -1,0 +1,45 @@
+{
+  "skill_name": "web-frontend-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Refactor this ASP.NET Core 8 MVC customer refund view (`Views/Refunds/Create.cshtml`) and its ViewModel. Right now it binds directly to the EF Core `Order` entity, uses `<form method=\"post\" action=\"/Refunds/Create\">` with unlabeled `<input>` placeholders, renders `@Html.Raw(Model.CustomerReason)`, and double-submits if the clerk clicks twice. Give us a clean, accessible enterprise form with proper validation and antiforgery protection.",
+      "expected_output": "A dedicated RefundCreateViewModel/InputModel decoupled from the EF Core entity, a Tag-Helper-bound Razor view with antiforgery protection, programmatic <label asp-for> associations, encoded output instead of @Html.Raw, validation summary/field messages, double-submit protection, and zero findings from Test-RazorAndWebAssets.ps1.",
+      "files": [],
+      "expectations": [
+        "Replaces direct EF Core Order entity binding with a dedicated ViewModel/InputModel using nullable value types on required numeric/date fields",
+        "Uses Tag Helper routing (asp-controller and asp-action) or explicit @Html.AntiForgeryToken() on the POST form",
+        "Removes @Html.Raw(Model.CustomerReason) so untrusted text is automatically HTML-encoded",
+        "Associates every visible input/select/textarea with a programmatic <label asp-for='...'> and <span asp-validation-for='...'>",
+        "Includes double-submit prevention and validation error alert state (role='alert')",
+        "Runs scripts/Test-RazorAndWebAssets.ps1 and confirms zero High or Medium findings"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We're building an Accounts Payable approval dashboard in a .NET 9 Blazor Web App (`Components/Pages/Payables/Index.razor`). Initial page load is slow because the SQL summary takes 800ms, and we only need client-side interactivity on the slide-over 'Batch Approve' drawer—not the whole page. Also make sure the invoice table aligns currency amounts cleanly and works on mobile and keyboard.",
+      "expected_output": "A prototype staged in scratch/ first, followed by a Static SSR parent page with [StreamRendering] and skeleton loading placeholder, an isolated InteractiveServer or InteractiveAuto child drawer component using JSON-safe parameters and IDbContextFactory/service abstraction, right-aligned tabular-nums currency cells, and complete empty/loading/error states.",
+      "files": [],
+      "expectations": [
+        "Prototypes the layout and 5-state UI transitions in .skills/web-frontend-agent/scratch/ before finalizing production components",
+        "Keeps the parent page on Static SSR with [StreamRendering] and an aria-busy loading skeleton instead of forcing root-level InteractiveServer",
+        "Isolates @rendermode InteractiveServer or InteractiveAuto strictly to the interactive Batch Approve drawer island with JSON-serializable parameters",
+        "Applies font-variant-numeric: tabular-nums and right alignment to monetary columns plus semantic <th scope='col'> table headers",
+        "Implements empty state, error state, and keyboard-accessible <dialog> or focus-trapped drawer dismissal"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add live search and status filtering to our ASP.NET Core MVC `Views/PurchaseOrders/Index.cshtml` table using HTMX so warehouse staff don't get full-page reloads on every keystroke, while still making sure F5 refresh, browser back/forward URLs, and row 'Cancel Order' POST actions stay CSRF-safe.",
+      "expected_output": "An MVC Index view + _PurchaseOrderTable.cshtml partial view supporting HX-Request partial swaps with hx-push-url='true' fallback on full GETs, accessible search/select labels, aria-live region + loading indicator, and antiforgery token wiring for hx-post row mutations.",
+      "files": [],
+      "expectations": [
+        "Extracts table markup into a Partial View returned when Request.Headers contains HX-Request while returning the full View on normal GETs",
+        "Configures RequestVerificationToken antiforgery protection for mutating hx-post or form actions without inline onclick handlers",
+        "Includes hx-push-url='true' and hx-indicator loading feedback with accessible <label> elements on search and status controls",
+        "Distinguishes empty-filter-match state (with Clear Filters action) from zero-purchase-orders state",
+        "Passes scripts/Test-RazorAndWebAssets.ps1 with zero findings"
+      ]
+    }
+  ]
+}

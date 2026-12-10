@@ -1,0 +1,41 @@
+{
+  "skill_name": "vbnet-csharp-modernizer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a legacy .NET Framework 4.7.2 VB.NET WinForms module with Option Strict Off, On Error Resume Next, IIf() null checks, Application.DoEvents(), and late-bound Excel COM automation mixed right into the billing logic. Refactor it to Option Strict On, isolate the Excel COM late binding cleanly, and produce an SDK-style .vbproj upgrade plan targeting net48 first then net8.0-windows.",
+      "expected_output": "Strict VB.NET refactored billing service, isolated ExcelLateBindBridge with Marshal.FinalReleaseComObject, elimination of On Error/IIf/DoEvents, and staged SDK-style .vbproj plan.",
+      "files": [],
+      "expectations": [
+        "Enforces Option Strict On, Option Explicit On, and Option Infer On in the refactored billing code and .vbproj",
+        "Isolates late-bound Excel COM calls into a dedicated wrapper class/file with Marshal.FinalReleaseComObject cleanup in Finally",
+        "Replaces On Error Resume Next with structured Try/Catch, eager IIf() with short-circuit If(...), and Application.DoEvents() with Async Function/Await",
+        "Stages project modernization incrementally (SDK-style .vbproj + PackageReference on net48 first before upgrading TFM to net8.0-windows)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our solution has a new C# .NET 8 core library referenced by an existing VB.NET WinForms project. VB callers are hitting ambiguous symbol errors, null reference crashes on C# string? parameters, and subtle rounding mismatches after translating a legacy VB tax calculator into C#. Audit and fix the interop contract and translation traps.",
+      "expected_output": "CLS-compliant C# public contract with runtime ArgumentNullException checks, safe DTO constructors for VB, and explicit MidpointRounding/loop-bound fixes.",
+      "files": [],
+      "expectations": [
+        "Applies CLSCompliant(true) and resolves case-only member name collisions between C# and VB.NET",
+        "Adds explicit runtime null guards (ArgumentNullException.ThrowIfNull) because VB.NET ignores C# nullable reference type annotations",
+        "Identifies and fixes VB CInt() Banker's Rounding vs C# truncation using explicit Math.Round with MidpointRounding",
+        "Addresses VB inclusive For To bounds or 1-based Mid / RootNamespace differences during translation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Map out a safe Strangler Fig refactoring plan to extract 4,000 lines of order processing logic and global Module1.vb state out of FrmOrderEntry.vb without breaking FrmOrderEntry.Designer.vb or halting weekly releases.",
+      "expected_output": "Step-by-step Strangler Fig extraction plan: read-only event/state map, characterization tests, IUserSession/repository seams, Passive View MVP slice-by-slice extraction, keeping Designer untouched.",
+      "files": [],
+      "expectations": [
+        "Starts with read-only reconnaissance mapping Handles events, Module globals, My.Forms default instances, and inline SQL before editing",
+        "Protects FrmOrderEntry.Designer.vb InitializeComponent() untouched for Visual Studio Designer",
+        "Extracts pure calculation logic first behind characterization tests, then isolates global Module state behind injected interfaces",
+        "Delivers incremental slice-by-slice refactoring rather than a risky big-bang rewrite"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill_name": "dotnet-orchestrator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a legacy .NET Framework 4.8 VB.NET WinForms ERP app (Erp.Desktop.vbproj) talking directly to SQL Server, and management wants us to add a new Purchase Order Approval workflow that works BOTH inside the existing VB.NET WinForms desktop app AND via a new .NET 8 C# ASP.NET Core Web API + Razor Admin dashboard. Design the architecture, shared contract strategy, vertical slice waves, and exact pod assignments so we don't break the live desktop app or duplicate approval rules.",
+      "expected_output": "A phased Strangler Fig + Multi-Pod orchestration plan using a CLSCompliant multi-targeted contract/domain library (net48;net8.0), frozen blackboard contracts in 03-contracts.md, Wave 0-3 execution across data-persistence-agent, vbnet-csharp-modernizer, backend-dotnet-agent, winforms-desktop-agent, web-frontend-agent, qa-testing-agent, and read-only security-auditor-agent.",
+      "files": [],
+      "expectations": [
+        "Runs or mandates solution reconnaissance via Inspect-DotNetSolution.ps1 to distinguish legacy net48 MSBuild projects from modern net8.0 SDK projects",
+        "Proposes a multi-targeted shared library (net48;net8.0 or netstandard2.0) marked CLSCompliant so C# and VB.NET share approval domain logic without duplication",
+        "Defines explicit cross-layer contracts for _shared/blackboard/03-contracts.md including SQL RowVersion optimistic concurrency, DTOs, ProblemDetails HTTP responses, and WinForms MVP IView interface",
+        "Co-assigns vbnet-csharp-modernizer alongside winforms-desktop-agent to enforce Option Strict On and protect .Designer.vb files",
+        "Orders work into serial foundation waves (contracts and persistence) before parallel API, WinForms, and Razor UI waves using isolated workspaces",
+        "Includes an adversarial verification wave pairing qa-testing-agent with a strict read-only security-auditor-agent and bans automatic Database.Migrate() on web startup"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Production emergency: after yesterday's release, warehouse clerks say clicking 'Post Shipment' in FrmShipmentBatch.cs randomly hangs the entire WinForms UI forever when two clerks post against the same customer order, and meanwhile our Kestrel API logs occasional DbUpdateConcurrencyException and 500 errors on /api/shipments. Coordinate the investigation and fix plan across our pods.",
+      "expected_output": "A scientific Playbook B triage orchestration plan that dispatches debugger-diagnostics-agent first to prove both the UI SynchronizationContext deadlock and SQL/concurrency root causes with minimal repros before routing fixes to winforms-desktop-agent, data-persistence-agent, and backend-dotnet-agent, followed by QA and read-only security gates.",
+      "files": [],
+      "expectations": [
+        "Routes the incident to debugger-diagnostics-agent FIRST to gather evidence and create a minimal failing reproduction before allowing builder pods to patch symptoms",
+        "Explicitly forbids symptom-masking workarounds such as Application.DoEvents(), arbitrary Task.Delay/Thread.Sleep, or empty catch blocks",
+        "Identifies the dual failure domains and routes desktop SynchronizationContext/async deadlock remediation to winforms-desktop-agent and concurrency/RFC 9457 ProblemDetails 409 handling to data-persistence-agent and backend-dotnet-agent",
+        "Specifies keeping all diagnostic hypothesis matrices and minimal crash repros inside .skills/<pod>/scratch/ rather than cluttering production folders",
+        "Mandates regression test verification via qa-testing-agent and a read-only diff review via security-auditor-agent before closing the incident"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're kicking off a greenfield B2B multi-tenant Equipment Rental & Invoicing platform in .NET 9 (C#). It needs transactional booking/invoicing with complex pro-rata tax & late-fee rules, fast read-heavy utilization dashboards across 500k asset rows, background overdue-notice workers, and a Blazor web portal. Help us pick the right solution architecture, write the ADR, and lay out the first tracer-bullet vertical slice.",
+      "expected_output": "An ADR-backed architectural blueprint selecting Clean Architecture or Modular Monolith with Hybrid CQRS-Lite (EF Core writes + Dapper read projections), multi-tenant isolation, TimeProvider testability, EF Core Migration Bundles, and a complete Wave 0-3 first vertical slice specification.",
+      "files": [],
+      "expectations": [
+        "Compares Clean Architecture, Vertical Slice, and Modular Monolith trade-offs using criteria from architecture-decision-matrix.md and structures a formal ADR",
+        "Selects the Hybrid .NET Data Pattern: EF Core with explicit decimal precision and concurrency tokens for transactional booking/invoicing writes, paired with Dapper (or AsNoTracking projections) and CancellationToken for 500k-row dashboard reads",
+        "Addresses multi-tenant row isolation, TimeProvider injection for deterministic pro-rata/late-fee TDD, and BackgroundService cancellation discipline",
+        "Defines a concrete end-to-end tracer-bullet vertical slice (Schema -> Persistence -> API/Service -> Blazor UI -> Tests) rather than horizontal database-first stovepipes",
+        "Specifies CI/CD migration safety via EF Core Migration Bundles or idempotent SQL scripts via devops-release-agent instead of startup Database.Migrate()"
+      ]
+    }
+  ]
+}

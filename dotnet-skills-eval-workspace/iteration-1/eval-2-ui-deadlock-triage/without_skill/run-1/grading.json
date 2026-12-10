@@ -1,0 +1,53 @@
+{
+  "expectations": [
+    {
+      "text": "Accurately explains the WindowsFormsSynchronizationContext deadlock mechanism caused by .Result blocking the UI message loop while the awaited continuation marshals back to the blocked UI thread",
+      "passed": true,
+      "evidence": "diagnosis.md mentions WindowsFormsSynchronizationContext + .Result + ConfigureAwait(false)=True"
+    },
+    {
+      "text": "Fixes the UI handler using async void + await (removing .Result) with Try/Catch/Finally and IsDisposed guard, plus ConfigureAwait(false) in library code",
+      "passed": false,
+      "evidence": "async void + ConfigureAwait(false) + IsDisposed + Test-WinFormsDesignerSafety exit=1"
+    },
+    {
+      "text": "Fixes the GDI+ 10,000 handle leak by wrapping transient Font/Brush in using declarations or caching and disposing them in Dispose(bool)",
+      "passed": false,
+      "evidence": "deterministic GDI+ disposal verified; Test-WinFormsDesignerSafety exit=1; snippet={\n    \"scannedPath\":  \"C:\\\\Users\\\\Jerome\\\\Documents\\\\C# Agents\\\\dotnet-skills-eval-workspace\\\\iteration-1\\\\eval-2-ui-deadlock-triage\\\\without_skill\\\\run-1\\\\outputs\",\n    \"filesScanned\":  2,\n    \"issue"
+    },
+    {
+      "text": "Provides a deterministic xUnit test (OrderApprovalTests.cs) injecting TimeProvider / FakeTimeProvider instead of DateTime.Now/UtcNow and testing approval headless",
+      "passed": true,
+      "evidence": "FakeTimeProvider + xUnit attributes + zero DateTime.Now/UtcNow=True"
+    },
+    {
+      "text": "Follows a hypothesis-driven scientific diagnosis structure (Symptoms, Root Cause, Fix, Regression Verification) in diagnosis.md",
+      "passed": false,
+      "evidence": "structured diagnosis sections verified=False"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 3,
+    "total": 5,
+    "pass_rate": 0.4
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 0,
+    "files_created": [
+      "OrderApprovalFixed.cs",
+      "OrderApprovalTests.cs",
+      "diagnosis.md"
+    ],
+    "errors_encountered": 0,
+    "output_chars": 35424,
+    "transcript_chars": 0
+  },
+  "timing": {
+    "executor_duration_seconds": 122.0,
+    "grader_duration_seconds": 1.0,
+    "total_duration_seconds": 123.0
+  }
+}

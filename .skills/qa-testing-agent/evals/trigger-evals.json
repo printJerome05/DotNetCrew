@@ -1,0 +1,22 @@
+[
+  {"query": "write xUnit unit tests and WebApplicationFactory integration tests for our ASP.NET Core Orders API with Testcontainers", "should_trigger": true},
+  {"query": "how do I test a VB.NET WinForms form's validation and save logic without opening a UI window during CI?", "should_trigger": true},
+  {"query": "our invoice due-date unit tests fail every month-end and around midnight because the service calls DateTime.Now, help me make them deterministic", "should_trigger": true},
+  {"query": "create a TDD red-green-refactor test suite in NUnit for our C# payroll tax bracket calculator", "should_trigger": true},
+  {"query": "write Playwright .NET end-to-end tests for our Razor MVC login and checkout flow", "should_trigger": true},
+  {"query": "we need Golden-Master characterization tests around a legacy VB.NET module before refactoring it to C#", "should_trigger": true},
+  {"query": "our .NET Framework 4.8 MSTest project needs a script to run vstest.console.exe and parse the .trx failure details", "should_trigger": true},
+  {"query": "audit our test suite for coverage gaps and tell me why our EF Core InMemory tests missed a SQL unique index bug", "should_trigger": true},
+  {"query": "help me fix flaky Blazor Playwright tests that fail randomly in GitHub Actions", "should_trigger": true},
+  {"query": "add FlaUI desktop smoke tests for our WinForms login and main menu flow", "should_trigger": true},
+  {"query": "our WinForms app crashes with Generic Error in GDI+ after running for 4 hours, help me find the leak", "should_trigger": false},
+  {"query": "create a new ASP.NET Core Minimal API endpoint for exporting invoices to CSV", "should_trigger": false},
+  {"query": "optimize this Dapper SQL query that joins 5 tables and takes 6 seconds", "should_trigger": false},
+  {"query": "build a responsive Bootstrap 5 dashboard layout in Razor .cshtml with ViewComponents", "should_trigger": false},
+  {"query": "audit this PR diff for SQL injection, CSRF, and hardcoded connection strings", "should_trigger": false},
+  {"query": "set up a multi-stage Linux Docker image and EF Core Migration Bundle for production deployment", "should_trigger": false},
+  {"query": "convert FrmLegacyBilling.vb from .NET Framework 4.7.2 to SDK-style net8.0-windows with Option Strict On", "should_trigger": false},
+  {"query": "fix Visual Studio Designer failing to load FrmCustomer.Designer.cs", "should_trigger": false},
+  {"query": "design the overall architecture and ADRs for a new multi-project ERP system with WinForms and Web API", "should_trigger": false},
+  {"query": "add a BackgroundService Windows Service that polls an SQS/Channel queue every 30 seconds", "should_trigger": false}
+]

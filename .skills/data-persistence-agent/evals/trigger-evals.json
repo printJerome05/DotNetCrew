@@ -1,0 +1,22 @@
+[
+  {"query": "our EF Core query with three .Include() calls is generating a massive join and running out of memory in production, how should we refactor it?", "should_trigger": true},
+  {"query": "convert this VB.NET WinForms SqlDataAdapter and DataTable save routine to use parameterized SqlCommand inside a SqlTransaction", "should_trigger": true},
+  {"query": "we want to use EF Core for writes and Dapper for our fast reporting dashboards inside the same SQL Server transaction", "should_trigger": true},
+  {"query": "SQL Server is throwing deadlock victim 1205 errors during concurrent invoice posting from two API instances", "should_trigger": true},
+  {"query": "add an EF Core migration to introduce a non-null TenantId column with a composite index on Invoices without locking production", "should_trigger": true},
+  {"query": "why is SqlCommand.Parameters.AddWithValue causing an index scan on our VARCHAR(20) SKU column?", "should_trigger": true},
+  {"query": "how do I safely read nullable decimal and DateTime columns from a SqlDataReader in VB.NET with Option Strict On?", "should_trigger": true},
+  {"query": "configure PostgreSQL xmin optimistic concurrency and global soft-delete query filters in our DbContext", "should_trigger": true},
+  {"query": "write a SqlBulkCopy loader in C# to import 250,000 CSV price rows into SQL Server in under 5 seconds", "should_trigger": true},
+  {"query": "tune this slow Dapper reporting query and suggest the right composite INCLUDE covering index", "should_trigger": true},
+  {"query": "our WinForms DataGridView flickers when scrolling 20,000 rows in memory", "should_trigger": false},
+  {"query": "add JWT bearer authentication and role-based authorization policies to our ASP.NET Core Minimal API", "should_trigger": false},
+  {"query": "build a Razor MVC view with Tag Helpers and Bootstrap validation messages for creating a new product", "should_trigger": false},
+  {"query": "create a GitHub Actions workflow that runs dotnet build and publishes an MSIX package", "should_trigger": false},
+  {"query": "our Windows Service BackgroundService throws ObjectDisposedException when shutting down", "should_trigger": false},
+  {"query": "do a read-only OWASP security review of our entire pull request diff including headers, cookies, and NuGet CVEs", "should_trigger": false},
+  {"query": "write xUnit + WebApplicationFactory tests with FakeTimeProvider for our discount calculator service", "should_trigger": false},
+  {"query": "upgrade a legacy .NET Framework 4.7.2 VB.NET class library .vbproj to SDK-style net8.0", "should_trigger": false},
+  {"query": "our Blazor WebAssembly component loses state when switching from SSR to Interactive Auto", "should_trigger": false},
+  {"query": "diagnose why IIS returns HTTP 502.5 process failure right after startup", "should_trigger": false}
+]

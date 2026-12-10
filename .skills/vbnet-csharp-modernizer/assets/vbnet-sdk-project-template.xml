@@ -1,0 +1,29 @@
+<!-- Starter SDK-Style VB.NET Project Template (Modern .NET or Multi-Target net48;net8.0-windows) -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Switch to WinExe + UseWindowsForms=true for WinForms Desktop apps, or Class Library defaults below -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- For incremental migration of shared libraries, use: <TargetFrameworks>net48;net8.0</TargetFrameworks> -->
+    <RootNamespace>MyCompany.AppName</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+
+    <!-- Non-Negotiable VB.NET Strictness Baseline -->
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+
+    <!-- Never trim WinForms/WPF desktop UIs -->
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

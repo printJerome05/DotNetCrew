@@ -1,0 +1,43 @@
+{
+  "skill_name": "debugger-diagnostics-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our VB.NET WinForms ERP client (net48) freezes completely with 'Not Responding' and 0% CPU every time a clerk clicks btnGenerateStatement on FrmStatement.vb. Here is the handler: `Private Sub btnGenerateStatement_Click(sender As Object, e As EventArgs) Handles btnGenerateStatement.Click` which calls `Dim pdfBytes = _statementService.BuildCustomerPdfAsync(txtAccountNo.Text).GetAwaiter().GetResult()`, and inside `BuildCustomerPdfAsync` it calls `Dim header = Await _httpClient.GetStringAsync(url)` followed by `Dim lines = Await _repo.LoadLinesAsync(accountNo)`. Diagnose the exact CLR deadlock mechanism, explain why someone's suggestion to just add `.ConfigureAwait(False)` only on `GetStringAsync` still deadlocked, and provide the surgical VB.NET `Option Strict On` fix including safety if the clerk closes FrmStatement mid-request.",
+      "expected_output": "Forensic root-cause explanation of the single-threaded WindowsFormsSynchronizationContext mutual-wait deadlock, explanation that the second Await (LoadLinesAsync) still captures the UI SynchronizationContext if GetStringAsync completed synchronously or if LoadLinesAsync omits ConfigureAwait(False), and a clean Async Sub top-level event handler fix with CancellationTokenSource on OnFormClosing plus Me.IsDisposed guards.",
+      "files": [],
+      "expectations": [
+        "Explains that WindowsFormsSynchronizationContext is single-threaded and blocked by .GetAwaiter().GetResult() while Await posts its continuation back to the same UI thread",
+        "Explains why adding ConfigureAwait(False) only to the first Await fails when GetStringAsync completes synchronously or when the second Await (LoadLinesAsync) captures the SynchronizationContext",
+        "Rejects wrapping UI code in Task.Run or calling Application.DoEvents() as unsafe anti-patterns",
+        "Rewrites btnGenerateStatement_Click as Private Async Sub ... Handles btnGenerateStatement.Click using Await with Try/Catch error handling and button re-entrancy disabling",
+        "Includes CancellationTokenSource cancellation in OnFormClosing and an If Me.IsDisposed OrElse Me.Disposing Then Return guard after Await"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our C# .NET 8 WinForms warehouse kiosk app runs fine for about 3 hours, then crashes randomly with `System.ComponentModel.Win32Exception (0x80004005): Error creating window handle` or `ExternalException: A generic error occurred in GDI+`. Every 15 seconds a refresh timer swaps station cards by calling `pnlStations.Controls.Clear()` and adding 45 `StationTileControl` instances, each of which overrides `OnPaint` with `var badgeFont = new Font(\"Segoe UI\", 10f, FontStyle.Bold); var borderPen = new Pen(Color.DarkSlateBlue, 2f);` and subscribes `WarehouseHub.Instance.PalletScanned += OnPalletScanned;` in its constructor. Identify all three leak vectors, explain why the .NET Garbage Collector does not prevent the 10,000 handle crash, and provide the surgical remediation.",
+      "expected_output": "Identifies all three root causes (Controls.Clear() not disposing child HWNDs, undisposed Font/Pen GDI allocations in OnPaint, and singleton event subscription root retention preventing GC), explains the Windows 10,000 USER/GDI handle quota vs tiny managed wrapper size, and provides deterministic disposal and unsubscription fixes.",
+      "files": [],
+      "expectations": [
+        "Explains Windows 10,000 per-process GDI and USER handle quotas and why small managed Font/Pen wrappers do not trigger Gen 2 GC before handle exhaustion",
+        "Identifies Leak 1: pnlStations.Controls.Clear() detaches StationTileControl instances without calling Dispose(), leaking USER HWNDs",
+        "Identifies Leak 2: new Font and new Pen allocated inside OnPaint without using/Dispose(), leaking GDI handles on every repaint",
+        "Identifies Leak 3: WarehouseHub.Instance.PalletScanned += OnPalletScanned holds strong GC root references from the singleton to every old StationTileControl unless unsubscribed in Dispose",
+        "Provides surgical C# remediation: reverse RemoveAt + Dispose loop, using blocks or cached disposed fields for Font/Pen, and -= unsubscription in Dispose(bool disposing)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We deployed an updated ASP.NET Core 8 Web API + legacy VB.NET class library (`Inventory.Interop.vbproj`) to Windows Server 2022 IIS and now get `HTTP Error 500.30 - ASP.NET Core app failed to start` on startup, and on endpoints that hit legacy stock calculation when we run locally in Kestrel it crashes with `System.BadImageFormatException: Could not load file or assembly 'Interop.ScaleReader32'` or `System.InvalidCastException: Conversion from type 'DBNull' to type 'Decimal' is not valid` on `If row(\"TareWeight\") IsNot Nothing Then tare = CDec(row(\"TareWeight\"))`. Walk through the diagnostic triage for IIS 500.30, the x86/x64 bitness mismatch, and the VB.NET DBNull bug.",
+      "expected_output": "Structured multi-fault root-cause report covering IIS 500.30 diagnosis via CLI/Event Viewer/stdoutLogEnabled, 32-bit COM/native DLL mismatch with 64-bit IIS w3wp process, and why DBNull.Value passes IsNot Nothing in VB.NET with safe row.IsNull remediation.",
+      "files": [],
+      "expectations": [
+        "Explains how to diagnose IIS HTTP Error 500.30 via Windows Event Log, direct CLI `dotnet MyApp.dll` execution, or temporary stdoutLogEnabled in web.config",
+        "Explains BadImageFormatException as a 32-bit (x86) Interop.ScaleReader32 COM/native binary failing to load inside a 64-bit (x64) process and specifies aligning PlatformTarget x86 and IIS AppPool Enable 32-Bit Applications (or isolating 32-bit hardware COM out-of-process)",
+        "Explains why `row(\"TareWeight\") IsNot Nothing` evaluates to True for SQL NULL because DBNull.Value is a singleton object instance rather than Nothing",
+        "Provides Option Strict On VB.NET code checking `Not row.IsNull(\"TareWeight\")` or `Not Convert.IsDBNull(row(\"TareWeight\"))` before converting to Decimal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Before I merge feature/multi-tenant-billing into main, run a strict security review on my ASP.NET Core Web API diff in src/Billing.Api/ and tell me if there are any IDOR leaks, broken [Authorize] attributes, or SQL injection bugs. Do not edit my source files.",
+    "should_trigger": true
+  },
+  {
+    "query": "hey can you check if this EF Core query in OrderRepository.cs is vulnerable to sql injection? we used FromSqlRaw($\"SELECT * FROM Orders WHERE Status = '{status}' ORDER BY {sortCol}\") because LINQ felt slow",
+    "should_trigger": true
+  },
+  {
+    "query": "We have an older VB.NET .NET Framework 4.7.2 WinForms ERP client deployed via a LAN share and compliance wants an AppSec threat audit of App.config connection strings, My.Settings, temp report exports, and ADO.NET SqlCommand calls.",
+    "should_trigger": true
+  },
+  {
+    "query": "Scan our solution for hardcoded API keys, database passwords in appsettings.Production.json and Web.config, BinaryFormatter or Newtonsoft TypeNameHandling.All usage, and vulnerable NuGet packages before tomorrow's pentest.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this file download endpoint in DocumentsController.cs safe against path traversal? It takes a string filename query param and runs Path.Combine(_env.ContentRootPath, \"Uploads\", filename).",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit our Razor MVC views and Blazor components under src/Portal.Web/ for XSS (@Html.Raw, MarkupString, javascript: links) and missing CSRF [ValidateAntiForgeryToken] protections on cookie-authenticated POST endpoints.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our security team flagged potential SSRF and TLS validation bypass in WebhookPreviewService.cs where HttpClient fetches user-provided callback URLs. Review the class and write up an exploit assessment and remediation snippet.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check JwtBearer configuration in Program.cs and our custom AuthController—I want to make sure we don't have token validation gaps, weak signing secrets, ClockSkew issues, or mass assignment on user registration.",
+    "should_trigger": true
+  },
+  {
+    "query": "Perform a read-only OWASP Top 10 .NET review on the legacy VB.NET module modDatabase.vb and frmPayrollExport.vb, focusing on string-concatenated SQL, Process.Start shell calls, and PII left in C:\\Temp.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review PR #148 as an adversarial security gatekeeper: verify whether TenantId can be spoofed in the JSON body of UpdateCustomerCommand and check if any endpoints forgot .RequireAuthorization().",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a new ASP.NET Core 8 Minimal API endpoint POST /api/customers/login that issues JWT access tokens and stores refresh tokens in SQL Server using EF Core.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our WinForms VB.NET app freezes completely whenever the user clicks btnSyncInvoices because await HttpClient.GetStringAsync(...).Result deadlocks on the UI thread. Find the deadlock root cause and fix the form.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write xUnit integration tests using WebApplicationFactory and Testcontainers for SqlServer to verify that InvoicesController returns 201 Created and persists line items.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a GitHub Actions YAML pipeline that builds our mixed C# and VB.NET solution, generates an EF Core migration bundle, and deploys zero-downtime to IIS with app_offline.htm.",
+    "should_trigger": false
+  },
+  {
+    "query": "Refactor our 2,400-line VB.NET frmOrderEntry.vb God Form into clean MVP (Model-View-Presenter) without breaking the Visual Studio WinForms Designer or .resx resources.",
+    "should_trigger": false
+  },
+  {
+    "query": "Optimize this slow EF Core reporting query on LedgerEntries—it takes 9 seconds on 2 million rows because of cartesian explosion across four Include() calls. Rewrite it with Dapper and suggest composite SQL indexes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Redesign our Razor Views/Account/Login.cshtml page with a modern responsive two-column layout, accessible validation summaries, dark-mode CSS variables, and loading spinner state.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert LegacyPricingEngine.vb from .NET Framework 4.8 VB.NET with Option Strict Off and Excel COM interop into a clean SDK-style net8.0 C# class library.",
+    "should_trigger": false
+  },
+  {
+    "query": "Configure Velopack or ClickOnce auto-updating installer packaging for our WPF desktop application so store machines get new releases automatically.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add OpenTelemetry distributed tracing, Serilog structured JSON logging, and /health/ready + /health/live endpoints to our background worker and Web API.",
+    "should_trigger": false
+  }
+]

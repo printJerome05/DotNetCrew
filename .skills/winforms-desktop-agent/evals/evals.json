@@ -1,0 +1,42 @@
+{
+  "skill_name": "winforms-desktop-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Refactor a legacy VB.NET WinForms invoice entry form (FrmInvoice.vb + FrmInvoice.Designer.vb) that currently runs synchronous SQL queries inside btnSave_Click and freezes the UI. Extract a testable Passive-View MVP Presenter while keeping FrmInvoice.Designer.vb 100% Visual Studio Designer-safe, add form-lifetime cancellation, and preserve Option Strict On.",
+      "expected_output": "A clean IInvoiceView interface, headless InvoicePresenter, non-blocking Async Sub btnSave_Click with CancellationTokenSource lifecycle, ErrorProvider validation, and an untouched/clean Designer file.",
+      "files": [],
+      "expectations": [
+        "Enforces Option Strict On and Option Explicit On in all VB.NET files",
+        "Keeps InitializeComponent() inside FrmInvoice.Designer.vb strictly free of conditionals, loops, or service/DB calls",
+        "Introduces a Passive View interface (IInvoiceView) and headless Presenter with no System.Windows.Forms dependency in the Presenter",
+        "Uses Async/Await with a form-owned CancellationTokenSource disposed on FormClosing and re-enables controls in Finally with an IsDisposed guard",
+        "Never uses .Result, .Wait(), or .GetAwaiter().GetResult() on the UI thread"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our C# .NET 8 WinForms inventory screen lags terribly when loading 80,000 rows into a DataGridView and looks blurry/clipped on 150% laptop displays. Redesign the grid data loading and layout strategy for smooth rendering and PerMonitorV2 High-DPI scaling.",
+      "expected_output": "VirtualMode or paged BindingSource + double-buffered DataGridView strategy, PerMonitorV2 DPI configuration, and TableLayoutPanel/Dock/AutoSize layout fixes.",
+      "files": [],
+      "expectations": [
+        "Configures ApplicationHighDpiMode PerMonitorV2 (via csproj or Application.SetHighDpiMode)",
+        "Replaces pixel-hardcoded layout assumptions with TableLayoutPanel, FlowLayoutPanel, Anchor, Dock, or AutoSize guidance",
+        "Implements DataGridView VirtualMode (CellValueNeeded) or server/paged BindingSource with DoubleBuffered enabled to handle 80,000 rows without UI freeze",
+        "Properly disposes any custom GDI+ objects (Font, Brush, Pen, Bitmap) if custom cell painting is used"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We have a nested C# WinForms UserControl that crashes Visual Studio's Form Designer with a NullReferenceException because its constructor resolves a database service. Fix the design-time crash and verify using the Designer safety rules.",
+      "expected_output": "Design-time safe UserControl using LicenseManager.UsageMode guard, parameterless designer constructor, and deferred runtime initialization.",
+      "files": [],
+      "expectations": [
+        "Explains why Control.DesignMode alone is unreliable inside nested UserControls and constructors",
+        "Uses LicenseManager.UsageMode == LicenseUsageMode.Designtime to guard runtime service/DB access",
+        "Keeps a clean parameterless constructor for Visual Studio Designer serialization and defers runtime dependency injection to an Initialize method or runtime-only Load path",
+        "Leaves InitializeComponent() strictly Designer-serializable"
+      ]
+    }
+  ]
+}

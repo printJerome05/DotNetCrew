@@ -1,0 +1,82 @@
+[
+  {
+    "query": "hey our vb.net winforms app (FrmDispatch.vb on .net 4.8) completely locks up whenever dispatchers click 'Sync GPS Routes' - no error popup, task manager shows 0% cpu, you literally have to end task. can you figure out why its hanging?",
+    "should_trigger": true
+  },
+  {
+    "query": "Getting `System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed` intermittently on our Blazor Server dashboard when `OnInitializedAsync` loads three widgets.",
+    "should_trigger": true
+  },
+  {
+    "query": "After publishing `BillingPortal.Api` (.NET 8) to our on-prem IIS server, hitting any URL returns `HTTP Error 500.30 - ASP.NET Core app failed to start`. Works fine in Visual Studio F5 on my laptop. How do we find the crash?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our shop-floor C# WinForms app runs all morning and around 1pm crashes with `System.ComponentModel.Win32Exception: Error creating window handle` inside `InitializeComponent` when opening `FrmBarcodePrint`. Memory is only 240MB!",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me trace this production crash in `LegacyLedger.vb`: `System.InvalidCastException: Conversion from type 'DBNull' to type 'Decimal' is not valid` at line 418 even though line 417 checks `If dr(\"DiscountAmt\") IsNot Nothing Then`!",
+    "should_trigger": true
+  },
+  {
+    "query": "Our background worker service (`OrderExportWorker.cs`) keeps climbing from 180 MB to 4.2 GB RAM over 48 hours in Kubernetes until OOMKilled. `dotnet-counters` shows `gc-heap-size` growing after every Gen 2 GC. Help us hunt down what's retaining memory.",
+    "should_trigger": true
+  },
+  {
+    "query": "Unit tests pass on my dev box, but when our Windows Service starts on Windows Server 2019 it immediately throws `System.BadImageFormatException: Could not load file or assembly 'Interop.LegacyFiscalPrinter'` right when initializing COM.",
+    "should_trigger": true
+  },
+  {
+    "query": "Users occasionally get `System.ObjectDisposedException: Cannot access a disposed object. Object name: 'AppDbContext'` in our ASP.NET Core `OrdersController.Create` right after we added a `Task.Run` block to send confirmation emails.",
+    "should_trigger": true
+  },
+  {
+    "query": "In our .NET Framework 4.7.2 console job `NightlySettlement.exe`, adding `System.Text.Json` caused `System.IO.FileLoadException: Could not load file or assembly 'System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1'`. `App.config` already has a bindingRedirect so why is it still failing?",
+    "should_trigger": true
+  },
+  {
+    "query": "Invoice totals in `PayrollCalcService.vb` are coming out wrong ($1.00 instead of $1,450.75) whenever employees live in locales using comma thousands separators, with zero exceptions thrown. Track down why the math is corrupting.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a new greenfield ASP.NET Core 9 Minimal API for `CustomerSubscriptions` with `POST /api/subscriptions`, `FluentValidation`, RFC 9457 `ProblemDetails` global exception handling middleware, and JWT bearer auth.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a comprehensive xUnit + Testcontainers integration test suite and Respawn database cleanup harness for `InventoryRepository.cs` covering negative stock boundaries and optimistic concurrency.",
+    "should_trigger": false
+  },
+  {
+    "query": "Redesign `Views/Invoices/Index.cshtml` in our ASP.NET Core MVC app so the filter bar, status badges, and responsive pagination table look crisp on mobile and desktop with proper `@Html.AntiForgeryToken()` forms.",
+    "should_trigger": false
+  },
+  {
+    "query": "Perform a strict read-only OWASP Top 10 security audit across our latest PR diff checking for SQL injection in Dapper queries, hardcoded API keys in `Web.config`, missing `[Authorize]` attributes, and vulnerable NuGet CVEs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Create an EF Core migration adding a `WarehouseTransfers` table with composite filtered indexes on `(TenantId, Status, CreatedUtc)` and write a fast read-only Dapper projection query for the monthly transfer summary.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a GitHub Actions CI/CD workflow YAML that builds our .NET 8 Web API, produces an EF Core idempotent migration bundle (`efbundle.exe`), and publishes a signed ClickOnce installer for our WinForms client.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert `CustomerPricingModule.vb` (420 lines of VB.NET business rules) to idiomatic C# 12 in our new SDK-style `Pricing.Core.csproj` library while keeping public interfaces `CLSCompliant` for the remaining VB projects.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a new WinForms `FrmSupplierEdit` dialog in C# using `TableLayoutPanel`, PerMonitorV2 High-DPI scaling, `ErrorProvider` field validation, logical `TabIndex` order, and a clean Passive-View `ISupplierEditView` MVP presenter.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write Playwright .NET end-to-end browser tests in `Portal.E2ETests` that log in through cookie auth, create a purchase order in our Blazor Interactive Server form, and verify the confirmation toast using accessible role locators.",
+    "should_trigger": false
+  },
+  {
+    "query": "Help us architect a modular monolith migration plan and write ADRs decomposing our legacy 12-project `.sln` into Clean Architecture vertical slices before any developer writes code.",
+    "should_trigger": false
+  }
+]

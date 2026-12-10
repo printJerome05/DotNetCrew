@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "Uses EF Core for writes (with explicit decimal/concurrency awareness) and Dapper for read projections sharing a connection/transaction or clean read/write split with AsNoTracking",
+      "passed": true,
+      "evidence": "GetDbConnection+GetDbTransaction=True; precision/concurrency=True"
+    },
+    {
+      "text": "Propagates CancellationToken end-to-end across endpoint, service, EF Core, and Dapper CommandDefinition with zero .Result/.Wait()",
+      "passed": true,
+      "evidence": "ct+CommandDefinition=True; no_sync=True; Test-BackendAntiPatterns exit=0"
+    },
+    {
+      "text": "Returns RFC 9457 ProblemDetails / ValidationProblem instead of ad-hoc string errors or swallowed exceptions",
+      "passed": true,
+      "evidence": "ProblemDetails/ValidationProblem/IExceptionHandler present=True"
+    },
+    {
+      "text": "Razor View (TransferCreate.cshtml) includes Tag Helpers or @Html.AntiForgeryToken(), proper label associations, validation messages, and zero unsafe @Html.Raw XSS sinks",
+      "passed": true,
+      "evidence": "antiforgery=True; asp-for labels=True; no_HtmlRaw=True; Test-RazorAndWebAssets exit=0"
+    },
+    {
+      "text": "Uses 100% parameterized SQL in Dapper and zero Database.Migrate() in startup code",
+      "passed": true,
+      "evidence": "Scan-DataLayerRisks exit=0; snippet={\n    \"scannedPath\":  \"C:\\\\Users\\\\Jerome\\\\Documents\\\\C# Agents\\\\dotnet-skills-eval-workspace\\\\iteration-1\\\\eval-1-aspnetcore-hybrid-data\\\\without_skill\\\\run-1\\\\outputs\",\n    \"filesScanned\":  5,\n    \"totalFindings\":  0,\n    \"countsBySeverity"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 0,
+    "files_created": [
+      "InventoryTransferService.cs",
+      "TransferCreate.cshtml",
+      "TransferEndpoints.cs",
+      "TransferModels.cs",
+      "TransferReadRepository.cs",
+      "TransfersController.cs"
+    ],
+    "errors_encountered": 0,
+    "output_chars": 52876,
+    "transcript_chars": 0
+  },
+  "timing": {
+    "executor_duration_seconds": 118.0,
+    "grader_duration_seconds": 1.0,
+    "total_duration_seconds": 119.0
+  }
+}

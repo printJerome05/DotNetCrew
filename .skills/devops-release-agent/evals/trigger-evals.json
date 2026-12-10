@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Create a root Directory.Build.props and Directory.Packages.props for our solution that has 6 C# projects and 3 VB.NET projects so NuGet versions are managed centrally, VB enforces Option Strict On, and CI builds embed SourceLink and portable PDBs.",
+    "should_trigger": true
+  },
+  {
+    "query": "We want to ship our net8.0-windows WinForms inventory app to 120 warehouse PCs with automatic background updates and no admin UAC popups. Should we use Velopack, ClickOnce, or MSIX, and how do we sign the EXE in GitHub Actions?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a multi-stage Linux Dockerfile for src/Orders.Api/Orders.Api.csproj using non-root chiseled images and set up an EF Core migration bundle step so we can remove Database.Migrate() from Program.cs before going to Kubernetes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our IIS deployment keeps failing with file-in-use locks on Billing.Web.dll and yesterday we got HTTP Error 500.35 ANCM Multiple In-Process Applications in same Process. Give me a clean PowerShell IIS deploy script and AppPool setup.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up an Azure DevOps YAML pipeline on a Windows agent to restore packages.config, build our legacy .NET Framework 4.7.2 VB.NET & C# solution with MSBuild.exe in Release mode, and run our MSTest DLLs with vstest.console.exe.",
+    "should_trigger": true
+  },
+  {
+    "query": "Why did enabling PublishTrimmed=true in my WPF FolderProfile.pubxml make my app smaller on disk but break half my XAML data bindings after publish? How should I package this app properly instead?",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit our solution for production release readiness before Friday's launch: check our publish settings, appsettings.Production.json, startup migrations, /health/live vs /health/ready probes, and write a 5-minute rollback runbook.",
+    "should_trigger": true
+  },
+  {
+    "query": "When we packaged our legacy VB.NET WinForms app into MSIX, users started getting UnauthorizedAccessException whenever the app writes local cache files to Application.StartupPath, plus 32-bit Access OLEDB stopped loading. Help us fix the packaging.",
+    "should_trigger": true
+  },
+  {
+    "query": "Configure semantic versioning with Git commit SHA stamping in AssemblyInformationalVersion and generate an idempotent EF Core SQL migration script as build artifacts in our .github/workflows/release.yml file.",
+    "should_trigger": true
+  },
+  {
+    "query": "How do we do a zero-downtime column rename in EF Core SQL Server across a 6-pod rolling container deployment so old pods don't throw SqlException while the deployment is halfway through?",
+    "should_trigger": true
+  },
+  {
+    "query": "Perform a strict read-only OWASP security review of OrdersController.cs and UserRepository.cs to check for SQL injection in FromSqlRaw, IDOR cross-tenant leaks, and missing [Authorize] attributes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a new Blazor Interactive Server dashboard page with filterable invoice cards, skeleton loading placeholders, keyboard-accessible modal dialogs, and Tailwind CSS styling.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our WinForms app crashes after 3 hours of use with 'A generic error occurred in GDI+' inside our custom DataGridView CellPainting handler. Diagnose the handle leak and fix it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an xUnit + Testcontainers integration test suite for CustomerRepository and verify optimistic concurrency DbUpdateConcurrencyException handling.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement a high-throughput BackgroundService using System.Threading.Channels<InvoiceJob> with bounded backpressure, Polly retry resilience, and graceful CancellationToken handling.",
+    "should_trigger": false
+  },
+  {
+    "query": "Translate our VB.NET frmCustomerEdit.vb business validation logic into an MVP Presenter class in C# while keeping frmCustomerEdit.Designer.vb 100% intact for Visual Studio Designer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Dapper multi-mapping query joining Orders, OrderLines, and Shipments with splitOn and add a filtered SQL Server nonclustered index for Open orders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check whether our file upload controller is vulnerable to path traversal via Path.Combine, stored XSS via SVG uploads, or Newtonsoft TypeNameHandling.All deserialization gadgets.",
+    "should_trigger": false
+  },
+  {
+    "query": "Migrate this legacy VB6-style VB.NET helper module that uses Mid$, Left$, On Error Resume Next, and late-bound Object variables into clean Option Strict On VB.NET.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write Playwright end-to-end C# tests verifying login, anti-forgery form submission, and PDF invoice download in our ASP.NET Core MVC portal.",
+    "should_trigger": false
+  }
+]

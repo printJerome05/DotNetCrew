@@ -1,0 +1,303 @@
+@model InventoryApp.Features.Transfers.TransferCreateViewModel
+@using InventoryApp.Features.Transfers
+@{
+    ViewData["Title"] = "New Inventory Transfer";
+    var successMessage = TempData[TransfersController.SuccessMessageTempDataKey] as string;
+    var hasErrors = !ViewData.ModelState.IsValid;
+
+    bool HasFieldError(string fieldName) =>
+        ViewData.ModelState.TryGetValue(fieldName, out var entry) && entry.Errors.Count > 0;
+}
+
+<main id="main-content" class="container py-4" aria-labelledby="page-heading">
+    <header class="mb-4">
+        <h1 id="page-heading" class="h2 mb-1">Inventory Transfer</h1>
+        <p class="text-muted mb-0">
+            Move stock between active warehouses in a single audited transaction.
+        </p>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(successMessage))
+    {
+        <div class="alert alert-success" role="status" aria-live="polite" aria-atomic="true">
+            <strong>Transfer recorded:</strong> @successMessage
+        </div>
+    }
+
+    @if (hasErrors)
+    {
+        <div id="validation-summary-region"
+             class="alert alert-danger"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true"
+             tabindex="-1">
+            <h2 class="h6 alert-heading mb-2">Please review and correct the following issues:</h2>
+            <div asp-validation-summary="All" class="mb-0"></div>
+        </div>
+    }
+
+    <section aria-labelledby="transfer-form-heading" class="card shadow-sm mb-5">
+        <div class="card-body">
+            <h2 id="transfer-form-heading" class="h5 card-title mb-3">Transfer Details</h2>
+
+            @* Explicit anti-forgery token generation via FormTagHelper (asp-antiforgery="true") paired with [ValidateAntiForgeryToken] *@
+            <form id="inventory-transfer-form"
+                  asp-controller="Transfers"
+                  asp-action="Create"
+                  method="post"
+                  asp-antiforgery="true"
+                  novalidate>
+                <p class="small text-muted mb-3">
+                    Fields marked with <span aria-hidden="true">*</span><span class="visually-hidden">an asterisk</span> are required.
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="SourceWarehouseId" class="form-label">
+                            Source warehouse <span aria-hidden="true" class="text-danger">*</span>
+                        </label>
+                        <select asp-for="SourceWarehouseId"
+                                class="form-select @(HasFieldError(nameof(Model.SourceWarehouseId)) ? "is-invalid" : string.Empty)"
+                                required
+                                aria-required="true"
+                                aria-invalid="@(HasFieldError(nameof(Model.SourceWarehouseId)) ? "true" : "false")"
+                                aria-describedby="SourceWarehouseId-hint SourceWarehouseId-error">
+                            <option value="">-- Select source warehouse --</option>
+                            @foreach (var warehouse in Model.Warehouses)
+                            {
+                                <option value="@warehouse.Id">@warehouse.Code — @warehouse.Name</option>
+                            }
+                        </select>
+                        <div id="SourceWarehouseId-hint" class="form-text">
+                            Warehouse stock will be deducted from.
+                        </div>
+                        <span asp-validation-for="SourceWarehouseId"
+                              id="SourceWarehouseId-error"
+                              class="invalid-feedback d-block"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="DestinationWarehouseId" class="form-label">
+                            Destination warehouse <span aria-hidden="true" class="text-danger">*</span>
+                        </label>
+                        <select asp-for="DestinationWarehouseId"
+                                class="form-select @(HasFieldError(nameof(Model.DestinationWarehouseId)) ? "is-invalid" : string.Empty)"
+                                required
+                                aria-required="true"
+                                aria-invalid="@(HasFieldError(nameof(Model.DestinationWarehouseId)) ? "true" : "false")"
+                                aria-describedby="DestinationWarehouseId-hint DestinationWarehouseId-error">
+                            <option value="">-- Select destination warehouse --</option>
+                            @foreach (var warehouse in Model.Warehouses)
+                            {
+                                <option value="@warehouse.Id">@warehouse.Code — @warehouse.Name</option>
+                            }
+                        </select>
+                        <div id="DestinationWarehouseId-hint" class="form-text">
+                            Must differ from the source warehouse.
+                        </div>
+                        <span asp-validation-for="DestinationWarehouseId"
+                              id="DestinationWarehouseId-error"
+                              class="invalid-feedback d-block"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label asp-for="ProductId" class="form-label">
+                            Product <span aria-hidden="true" class="text-danger">*</span>
+                        </label>
+                        <select asp-for="ProductId"
+                                class="form-select @(HasFieldError(nameof(Model.ProductId)) ? "is-invalid" : string.Empty)"
+                                required
+                                aria-required="true"
+                                aria-invalid="@(HasFieldError(nameof(Model.ProductId)) ? "true" : "false")"
+                                aria-describedby="ProductId-hint ProductId-error">
+                            <option value="">-- Select product --</option>
+                            @foreach (var product in Model.Products)
+                            {
+                                <option value="@product.Id">@product.Sku — @product.Name</option>
+                            }
+                        </select>
+                        <div id="ProductId-hint" class="form-text">
+                            Choose the SKU being relocated.
+                        </div>
+                        <span asp-validation-for="ProductId"
+                              id="ProductId-error"
+                              class="invalid-feedback d-block"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Quantity" class="form-label">
+                            Quantity <span aria-hidden="true" class="text-danger">*</span>
+                        </label>
+                        <input asp-for="Quantity"
+                               type="number"
+                               min="1"
+                               max="1000000"
+                               step="1"
+                               inputmode="numeric"
+                               class="form-control @(HasFieldError(nameof(Model.Quantity)) ? "is-invalid" : string.Empty)"
+                               required
+                               aria-required="true"
+                               aria-invalid="@(HasFieldError(nameof(Model.Quantity)) ? "true" : "false")"
+                               aria-describedby="Quantity-hint Quantity-error" />
+                        <div id="Quantity-hint" class="form-text">
+                            Whole number between 1 and 1,000,000.
+                        </div>
+                        <span asp-validation-for="Quantity"
+                              id="Quantity-error"
+                              class="invalid-feedback d-block"
+                              role="alert"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label">Transfer notes (optional)</label>
+                        <textarea asp-for="Notes"
+                                  rows="3"
+                                  maxlength="500"
+                                  class="form-control @(HasFieldError(nameof(Model.Notes)) ? "is-invalid" : string.Empty)"
+                                  aria-invalid="@(HasFieldError(nameof(Model.Notes)) ? "true" : "false")"
+                                  aria-describedby="Notes-hint Notes-error"></textarea>
+                        <div id="Notes-hint" class="form-text">
+                            Optional reason, ticket ID, or shipment reference (up to 500 characters).
+                        </div>
+                        <span asp-validation-for="Notes"
+                              id="Notes-error"
+                              class="invalid-feedback d-block"
+                              role="alert"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 mt-4">
+                    <button id="submit-transfer-btn" type="submit" class="btn btn-primary">
+                        Submit Transfer
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section aria-labelledby="recent-transfers-heading">
+        <h2 id="recent-transfers-heading" class="h5 mb-3">Recent Transfers</h2>
+
+        @if (Model.RecentTransfers.Count == 0)
+        {
+            <p class="text-muted">No inventory transfers have been recorded yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <caption class="visually-hidden">Most recent inventory transfers across warehouses</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Reference</th>
+                            <th scope="col">Product</th>
+                            <th scope="col">From</th>
+                            <th scope="col">To</th>
+                            <th scope="col" class="text-end">Qty</th>
+                            <th scope="col">Source Bal.</th>
+                            <th scope="col">Dest. Bal.</th>
+                            <th scope="col">Recorded (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.RecentTransfers)
+                        {
+                            <tr>
+                                <td><code>@item.ReferenceNumber</code></td>
+                                <td>@item.ProductSku — @item.ProductName</td>
+                                <td>@item.SourceWarehouseCode (@item.SourceWarehouseName)</td>
+                                <td>@item.DestinationWarehouseCode (@item.DestinationWarehouseName)</td>
+                                <td class="text-end">@item.Quantity</td>
+                                <td>@item.SourceRemainingQuantity</td>
+                                <td>@item.DestinationNewQuantity</td>
+                                <td>
+                                    <time datetime="@item.CreatedAtUtc.ToString("O")">
+                                        @item.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")
+                                    </time>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const form = document.getElementById("inventory-transfer-form");
+            const summary = document.getElementById("validation-summary-region");
+            const sourceSelect = document.getElementById("SourceWarehouseId");
+            const destSelect = document.getElementById("DestinationWarehouseId");
+            const destError = document.getElementById("DestinationWarehouseId-error");
+            const submitButton = document.getElementById("submit-transfer-btn");
+
+            // Move keyboard focus to server-side validation summary for screen reader users
+            if (summary) {
+                summary.focus();
+            }
+
+            function validateDistinctWarehouses() {
+                if (!sourceSelect || !destSelect || !destError) {
+                    return true;
+                }
+
+                const sameWarehouse =
+                    sourceSelect.value !== "" &&
+                    destSelect.value !== "" &&
+                    sourceSelect.value === destSelect.value;
+
+                if (sameWarehouse) {
+                    destSelect.setAttribute("aria-invalid", "true");
+                    destSelect.classList.add("is-invalid");
+                    destError.textContent = "Destination warehouse must be different from the source warehouse.";
+                    return false;
+                }
+
+                if (destError.textContent === "Destination warehouse must be different from the source warehouse.") {
+                    destSelect.setAttribute("aria-invalid", "false");
+                    destSelect.classList.remove("is-invalid");
+                    destError.textContent = "";
+                }
+
+                return true;
+            }
+
+            sourceSelect?.addEventListener("change", validateDistinctWarehouses);
+            destSelect?.addEventListener("change", validateDistinctWarehouses);
+
+            form?.addEventListener("submit", function (event) {
+                if (!validateDistinctWarehouses()) {
+                    event.preventDefault();
+                    destSelect?.focus();
+                    return;
+                }
+
+                const jqValid = window.jQuery && typeof window.jQuery(form).valid === "function"
+                    ? window.jQuery(form).valid()
+                    : form.checkValidity();
+
+                if (event.defaultPrevented || !jqValid) {
+                    event.preventDefault();
+                    return;
+                }
+
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.setAttribute("aria-busy", "true");
+                    submitButton.textContent = "Submitting…";
+                }
+            });
+        })();
+    </script>
+}

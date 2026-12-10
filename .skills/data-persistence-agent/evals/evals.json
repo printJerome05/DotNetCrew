@@ -1,0 +1,40 @@
+{
+  "skill_name": "data-persistence-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our ASP.NET Core order dashboard uses EF Core .Include(o => o.Lines).Include(o => o.Payments).Include(o => o.Shipments) and takes 9 seconds on 50,000 orders while also updating order statuses in a separate write endpoint. Redesign the data layer using the Hybrid EF Core + Dapper pattern and recommend SQL Server covering indexes.",
+      "expected_output": "Dapper read-only DTO projection with pagination/SARGable predicates, EF Core retained for writes with explicit decimal precision and concurrency token, plus composite/INCLUDE index DDL.",
+      "files": [],
+      "expectations": [
+        "Diagnoses Cartesian explosion and change-tracker overhead from multi-collection .Include() queries",
+        "Routes the heavy read/reporting projection to Dapper (or lean .AsNoTracking().Select() DTO projection) with parameterized SQL and keyset/offset pagination",
+        "Keeps EF Core for transactional write commands with explicit decimal precision and ROWVERSION/concurrency protection",
+        "Proposes a SARGable composite index with INCLUDE covering columns matched to the filter and sort predicates"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix this legacy VB.NET WinForms ADO.NET repository method that concatenates txtSearch.Text into a SQL query, uses AddWithValue for a VarChar customer code, leaves SqlConnection undisposed on exception, and crashes when DiscountAmount is NULL in SQL Server.",
+      "expected_output": "Option Strict On VB.NET ADO.NET code using nested Using blocks, explicit SqlDbType + size parameters, parameterized LIKE pattern, and reader.IsDBNull check.",
+      "files": [],
+      "expectations": [
+        "Eliminates all SQL string concatenation and parameterizes the query completely",
+        "Replaces AddWithValue with explicit SqlDbType and parameter length to avoid plan-cache pollution and implicit conversions",
+        "Wraps SqlConnection, SqlCommand, and SqlDataReader in Using blocks for deterministic disposal",
+        "Handles DBNull safely using reader.IsDBNull(...) or Convert.IsDBNull(...) under Option Strict On"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need to rename a heavily used column CustomerCode to AccountNumber on a 40M-row SQL Server table used by a multi-instance ASP.NET Core API without downtime. Currently Program.cs calls db.Database.Migrate(). Design a safe migration plan.",
+      "expected_output": "Removal of startup Database.Migrate(), Expand-and-Contract multi-release migration plan with dual-write/backfill batches, and EF Core Migration Bundle deployment.",
+      "files": [],
+      "expectations": [
+        "Flags db.Database.Migrate() in Program.cs as a multi-instance startup race hazard and recommends EF Core Migration Bundles or idempotent CI/CD scripts",
+        "Applies Expand-and-Contract phases (add nullable AccountNumber -> dual-write & batched backfill -> switch reads -> drop old column in later release)",
+        "Recommends batched backfill updates to avoid long table locks and transaction log explosion"
+      ]
+    }
+  ]
+}

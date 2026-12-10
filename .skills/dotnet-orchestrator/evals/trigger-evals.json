@@ -1,0 +1,82 @@
+[
+  {
+    "query": "We want to add multi-branch inventory transfers across our SQL Server database, a new .NET 8 Minimal API, a Razor admin view, and our existing VB.NET WinForms warehouse client. How should we structure the contracts and break this into safe slices?",
+    "should_trigger": true
+  },
+  {
+    "query": "Grill me on the edge cases before we start coding: my boss asked for a 'real-time commission ledger' in our C# solution that feeds both a nightly Windows Service payout job and an MVC portal, and the spec is super vague.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you draft an ADR comparing Vertical Slice Architecture vs Clean Architecture for our new 4-developer .NET 9 underwriting and policy-issuance system, then map out the first vertical tracer-bullet slice?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our 12-project enterprise .sln mixes .NET Framework 4.7.2 VB.NET class libraries, a WinForms back-office client, and two C# ASP.NET Core services. Coordinate a full pre-release architecture, security, data, and modernization audit across the repo.",
+    "should_trigger": true
+  },
+  {
+    "query": "Users report intermittent UI freezes in FrmDispatch.vb right when the Kestrel API starts throwing SQL timeout errors during peak morning load. Orchestrate a root-cause investigation and coordinated fix across desktop, DB, and backend.",
+    "should_trigger": true
+  },
+  {
+    "query": "We need to strangle our 180k-line monolithic BillingSystem.sln (.NET 4.8 C# + VB.NET) into a modern .NET 8 Modular Monolith over the next two quarters without stopping weekly releases. Lay out the strangler seams and pod execution waves.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up the shared blackboard contracts (01-goal, 02-plan, 03-contracts) and parallel subagent execution plan to build Customer Credit Hold enforcement across Billing.Data, Billing.Api, and Billing.Blazor.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should we split our C# order-fulfillment monolith into 6 microservices with RabbitMQ or keep a Modular Monolith with EF Core + Dapper? Evaluate against our 3-person ops team on Windows Server IIS and write the architecture plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a coordinated TDD + implementation workflow to add multi-currency credit notes across Ledger.Domain, Ledger.Infrastructure, Ledger.WebApi, and Ledger.WinFormsClient with full QA and AppSec sign-off.",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me decompose this epic—adding barcode RMA returns with photo uploads, SQL stock quarantine, SignalR supervisor alerts, and WPF kiosk screens—into ordered slices with clear DTO and API contracts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the compiler error BC30512 in Helpers/StringExtensions.vb line 42 where Option Strict On complains about converting Object to Integer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Change the primary button hover color and fix mobile padding on Views/Account/Login.cshtml using our existing Bootstrap utility classes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write three xUnit InlineData unit tests for DiscountCalculator.CalculateTieredRate(decimal subtotal, int loyaltyYears) in Pricing.Tests/DiscountCalculatorTests.cs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rewrite this single Dapper query in CustomerReportRepository.cs to stop using SELECT * and pass the CancellationToken via CommandDefinition.",
+    "should_trigger": false
+  },
+  {
+    "query": "Why does VB.NET CInt(2.5) return 2 instead of 3, and how do I force AwayFromZero rounding in CalculateTax.vb?",
+    "should_trigger": false
+  },
+  {
+    "query": "Add [ValidateAntiForgeryToken] to the PostChangePassword action in AccountController.cs and check if any other POST action in that single file is missing it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Help me architect a Python FastAPI + Celery + Redis multi-agent RAG pipeline deployed on AWS ECS with Terraform.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the TabIndex order on FrmLogin.Designer.cs so pressing Tab goes Username -> Password -> Login Button -> Cancel Button.",
+    "should_trigger": false
+  },
+  {
+    "query": "Update the GitHub Actions workflow in .github/workflows/ci.yml to cache ~/.nuget/packages and upload the .trx test results artifact.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert this 60-line C# class InvoiceLineDto.cs into an equivalent VB.NET class with Option Strict On.",
+    "should_trigger": false
+  }
+]

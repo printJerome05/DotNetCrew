@@ -1,0 +1,22 @@
+[
+  {"query": "my vb.net winforms FrmSalesOrder.Designer.vb refuses to open in visual studio designer after someone edited InitializeComponent, can you inspect and fix it?", "should_trigger": true},
+  {"query": "our c# winforms app freezes for 8 seconds whenever the user clicks Export to Excel on the main grid, help me make the button click async without cross-thread exceptions", "should_trigger": true},
+  {"query": "how do I decouple a 3000-line WinForms Form1.cs into Passive View MVP so I can unit test the validation and save flow?", "should_trigger": true},
+  {"query": "buttons and labels overlap on our .NET 8 WinForms POS screen when customers set Windows scaling to 150% or 175% DPI", "should_trigger": true},
+  {"query": "we're seeing a GDI+ handle leak and crash after users open and close our WinForms custom chart dialog 40 times", "should_trigger": true},
+  {"query": "build a WPF settings window using CommunityToolkit.Mvvm ObservableObject and RelayCommand with proper validation errors", "should_trigger": true},
+  {"query": "DataGridView with 50,000 ledger rows flickers and takes 12 seconds to scroll in C# WinForms, let's switch to VirtualMode", "should_trigger": true},
+  {"query": "add keyboard-first TabIndex order, Enter/Escape shortcuts, and ErrorProvider inline validation to FrmCustomerEdit.vb", "should_trigger": true},
+  {"query": "our custom DevExpress/WinForms UserControl throws an exception when dragged onto a parent Form in Visual Studio Designer", "should_trigger": true},
+  {"query": "wire up a BindingSource with INotifyPropertyChanged and modern .NET 9 WinForms command binding on a master-detail form", "should_trigger": true},
+  {"query": "create an ASP.NET Core MVC Razor view with Bootstrap 5 modal and anti-forgery token for editing customers", "should_trigger": false},
+  {"query": "write a Blazor Interactive Server data grid component with streaming rendering in .NET 9", "should_trigger": false},
+  {"query": "optimize this slow SQL Server stored procedure that joins Orders and OrderItems with missing covering indexes", "should_trigger": false},
+  {"query": "add a Minimal API endpoint POST /api/invoices with FluentValidation and RFC 9457 ProblemDetails", "should_trigger": false},
+  {"query": "configure a GitHub Actions workflow to build and package our solution with ClickOnce and upload artifacts", "should_trigger": false},
+  {"query": "audit our ASP.NET Core Web API controllers for IDOR vulnerabilities and missing Authorize attributes", "should_trigger": false},
+  {"query": "convert a standalone VB.NET class library of tax formulas from .NET Framework 4.7.2 to SDK-style net8.0", "should_trigger": false},
+  {"query": "write a C# BackgroundService worker using System.Threading.Channels to process webhook jobs in a Windows Service", "should_trigger": false},
+  {"query": "set up xUnit + WebApplicationFactory + Testcontainers integration tests for our REST API", "should_trigger": false},
+  {"query": "why is IIS returning HTTP Error 500.30 ANCM In-Process Start Failure after deploying our web api?", "should_trigger": false}
+]
