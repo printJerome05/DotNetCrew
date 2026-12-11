@@ -1,0 +1,134 @@
+{
+  "version": "2.0.0",
+  "description": "Single source of truth mapping user intents, frameworks, and file patterns to .skills/ pods.",
+  "pods": [
+    {
+      "name": "dotnet-orchestrator",
+      "role": "Chief Systems Architect & Workflow Coordinator",
+      "readOnly": false,
+      "patterns": [
+        "\\barchitect(ure)?\\b", "\\badr\\b", "\\bplan\\b", "\\bgreenfield\\b", "\\bmulti[- ]project\\b",
+        "\\bvertical slice\\b", "\\bdecompose\\b", "\\borchestrat(e|or)\\b", "\\bsystem design\\b"
+      ]
+    },
+    {
+      "name": "vbnet-csharp-modernizer",
+      "role": "VB.NET & Legacy Interop Specialist",
+      "readOnly": false,
+      "patterns": [
+        "\\.vb\\b", "\\.vbproj\\b", "\\bvb\\.net\\b", "\\bvbnet\\b", "\\boption strict\\b",
+        "\\bwithevents\\b", "\\bhandles\\b", "\\bcom interop\\b", "\\bpackages\\.config\\b",
+        "\\bnet4[0-9]{2}\\b", "\\b\\.net framework\\b", "\\bgod form\\b", "\\bstrangler\\b"
+      ]
+    },
+    {
+      "name": "backend-dotnet-agent",
+      "role": "Backend API, MVC Controller, Console & Services Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\bweb api\\b", "\\bminimal api\\b", "\\bfastendpoints\\b", "\\bmvc controller\\b",
+        "\\basp\\.net core\\b", "\\bproblemdetails\\b", "\\bsignalr\\b", "\\bgrpc\\b",
+        "\\bbackgroundservice\\b", "\\bwindows service\\b", "\\bconsole (app|cli)\\b", "\\bmiddleware\\b"
+      ]
+    },
+    {
+      "name": "winforms-desktop-agent",
+      "role": "WinForms (C# & VB.NET) & WPF Desktop UI Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\bwinforms?\\b", "\\bform\\.(cs|vb)\\b", "\\.designer\\.(cs|vb)\\b", "\\.resx\\b",
+        "\\bwpf\\b", "\\.xaml\\b", "\\bhigh[- ]dpi\\b", "\\bpermonitorv2\\b", "\\bdatagridview\\b",
+        "\\bbindingsource\\b", "\\busercontrol\\b", "\\bgdi\\+\\b", "\\bdevexpress\\b", "\\btelerik\\b"
+      ]
+    },
+    {
+      "name": "web-frontend-agent",
+      "role": "Web UI (Razor MVC, Blazor, Tailwind/Bootstrap, TS/SPA) Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\brazor\\b", "\\.cshtml\\b", "\\bblazor\\b", "\\.razor\\b", "\\btag helper\\b",
+        "\\bviewcomponent\\b", "\\btailwind\\b", "\\bbootstrap\\b", "\\bhtmx\\b", "\\bfrontend\\b"
+      ]
+    },
+    {
+      "name": "data-persistence-agent",
+      "role": "Database, EF Core, Dapper & ADO.NET Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\bef ?core\\b", "\\bdbcontext\\b", "\\bdapper\\b", "\\bado\\.net\\b", "\\bsqlconnection\\b",
+        "\\bsqlcommand\\b", "\\bdatatable\\b", "\\bdataset\\b", "\\bsql server\\b", "\\bpostgresql\\b",
+        "\\bmigration\\b", "\\bstored proc(edure)?\\b", "\\bindex(ing)?\\b", "\\bn\\+1\\b"
+      ]
+    },
+    {
+      "name": "debugger-diagnostics-agent",
+      "role": "Root-Cause Debugger & Crash/Deadlock Investigator",
+      "readOnly": false,
+      "patterns": [
+        "\\bdeadlock\\b", "\\bfreeze(s|ing)?\\b", "\\bhang(s|ing)?\\b", "\\bstack ?trace\\b",
+        "\\bcrash(es|ing)?\\b", "\\bmemory leak\\b", "\\bhandle leak\\b", "\\b500\\.30\\b",
+        "\\b502\\.5\\b", "\\bobjectdisposedexception\\b", "\\bfileloadexception\\b", "\\bdebug\\b"
+      ]
+    },
+    {
+      "name": "qa-testing-agent",
+      "role": "Automated Testing & TDD Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\bxunit\\b", "\\bnunit\\b", "\\bmstest\\b", "\\btdd\\b", "\\bunit test\\b",
+        "\\bintegration test\\b", "\\bwebapplicationfactory\\b", "\\btestcontainers\\b",
+        "\\bplaywright\\b", "\\bflaui\\b", "\\bcoverage\\b", "\\bvstest\\b"
+      ]
+    },
+    {
+      "name": "security-auditor-agent",
+      "role": "Strict Read-Only AppSec & Static Analysis Gate",
+      "readOnly": true,
+      "patterns": [
+        "\\bowasp\\b", "\\bsql injection\\b", "\\bsqli\\b", "\\bxss\\b", "\\bcsrf\\b",
+        "\\bantiforgery\\b", "\\bidor\\b", "\\bsecret(s)?\\b", "\\bcve\\b", "\\bsecurity (audit|review|scan)\\b",
+        "\\bvulnerabilit(y|ies)\\b", "\\bbinaryformatter\\b"
+      ]
+    },
+    {
+      "name": "devops-release-agent",
+      "role": "Build, Packaging, CI/CD & Production Readiness Engineer",
+      "readOnly": false,
+      "patterns": [
+        "\\bmsbuild\\b", "\\bgithub actions\\b", "\\bazure devops\\b", "\\bdocker(file)?\\b",
+        "\\biis\\b", "\\bclickonce\\b", "\\bmsix\\b", "\\bvelopack\\b", "\\bwix\\b",
+        "\\bdirectory\\.build\\.props\\b", "\\bmigration bundle\\b", "\\bci/cd\\b", "\\bpublish\\b"
+      ]
+    },
+    {
+      "name": "reporting-printing-agent",
+      "role": "Enterprise Reporting, PDF & Excel Export Specialist",
+      "readOnly": false,
+      "patterns": [
+        "\\brdlc\\b", "\\breportviewer\\b", "\\bcrystal report(s)?\\b", "\\bfastreport\\b",
+        "\\bquestpdf\\b", "\\bclosedxml\\b", "\\bepplus\\b", "\\bprintdocument\\b",
+        "\\breceipt print(ing|er)?\\b", "\\bthermal print(ing|er)?\\b", "\\bexport (to )?(excel|pdf)\\b"
+      ]
+    },
+    {
+      "name": "performance-profiler-agent",
+      "role": "Benchmarking, Allocation, SQL Plan & UI Perf Specialist",
+      "readOnly": false,
+      "patterns": [
+        "\\bbenchmarkdotnet\\b", "\\bdotnet-trace\\b", "\\bdotnet-counters\\b", "\\bprofiling\\b",
+        "\\bprofiler\\b", "\\bspan<", "\\ballocation(s)?\\b", "\\bgc pressure\\b",
+        "\\bloh\\b", "\\bquery plan\\b", "\\bthroughput\\b", "\\blatency\\b", "\\bslow\\b"
+      ]
+    },
+    {
+      "name": "ai-integration-agent",
+      "role": ".NET AI, Microsoft.Extensions.AI, Ollama & MCP SDK Specialist",
+      "readOnly": false,
+      "patterns": [
+        "\\bmicrosoft\\.extensions\\.ai\\b", "\\bsemantic kernel\\b", "\\bagent framework\\b",
+        "\\bollama\\b", "\\blm studio\\b", "\\bmcp server\\b", "\\bmcp c# sdk\\b",
+        "\\bmodelcontextprotocol\\b", "\\bichatclient\\b", "\\bembeddings?\\b", "\\brag\\b"
+      ]
+    }
+  ]
+}

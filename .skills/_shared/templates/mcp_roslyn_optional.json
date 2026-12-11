@@ -1,0 +1,13 @@
+{
+  "_comment": "Optional local Roslyn MCP Server snippet for large C# solutions (compiler-grade find_references, find_implementations, semantic rename, and instant diagnostics). Caveat: most Roslyn MCP servers are C#-first; verify VB.NET workspace support before relying on it for .vbproj files. Merge into your ~/.gemini/config/mcp_config.json after installing a local Roslyn MCP binary or dotnet tool.",
+  "mcpServers": {
+    "dotnet-crew-roslyn": {
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "C:/path/to/RoslynMcpServer/RoslynMcpServer.csproj"
+      ]
+    }
+  }
+}

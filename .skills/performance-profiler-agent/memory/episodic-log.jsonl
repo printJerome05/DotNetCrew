@@ -1,0 +1,1 @@
+{"ts":"2026-12-11","task":"seed-performance-pod","insight":"Seeded BenchmarkDotNet [MemoryDiagnoser], dotnet-counters triage, Span/ArrayPool/LOH rules, SQL logical-reads analysis, and WinForms grid/layout performance rules.","rule_added":"Initial baseline rules loaded in distilled-rules.md"}

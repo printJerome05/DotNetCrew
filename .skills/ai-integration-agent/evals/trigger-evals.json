@@ -1,0 +1,22 @@
+[
+  {"query": "build a custom stdio MCP server in C# using the ModelContextProtocol SDK to expose our ERP inventory lookup to Antigravity", "should_trigger": true},
+  {"query": "how do I wire Microsoft.Extensions.AI IChatClient with local offline Ollama in a .NET 9 WinForms assistant?", "should_trigger": true},
+  {"query": "my C# stdio MCP server crashes with JSON parse errors because Console.WriteLine is polluting stdout, help fix logging", "should_trigger": true},
+  {"query": "create a standalone C# .NET 9 CLI runner that loads our .skills/*/SKILL.md files and runs against local LM Studio or Ollama", "should_trigger": true},
+  {"query": "add Semantic Kernel / Microsoft Agent Framework function calling with UseFunctionInvocation middleware and OpenTelemetry", "should_trigger": true},
+  {"query": "build a RAG embedding pipeline in C# using IEmbeddingGenerator and pgvector with prompt injection guardrails", "should_trigger": true},
+  {"query": "host a Streamable HTTP MCP server inside ASP.NET Core 9 with JWT auth and tenant-scoped tools", "should_trigger": true},
+  {"query": "stream IChatClient tokens into a Blazor Interactive Server chat component with cancellation and timeout limits", "should_trigger": true},
+  {"query": "extract structured invoice JSON from OCR text using Microsoft.Extensions.AI GetResponseAsync<InvoiceDto>", "should_trigger": true},
+  {"query": "how do I switch our .NET AI service cleanly between Ollama in dev and Azure OpenAI in production?", "should_trigger": true},
+  {"query": "generate a multi-page QuestPDF invoice PDF with repeating table headers and Page X of Y footer", "should_trigger": false},
+  {"query": "run BenchmarkDotNet with MemoryDiagnoser to measure Span<char> vs String.Split allocations", "should_trigger": false},
+  {"query": "fix Crystal Reports crashing after 75 print jobs in our legacy VB.NET WinForms app", "should_trigger": false},
+  {"query": "optimize a slow SQL Server EF Core query with three .Include() joins using Dapper", "should_trigger": false},
+  {"query": "write Playwright .NET E2E tests for our Razor MVC login and approval pages", "should_trigger": false},
+  {"query": "audit our ASP.NET Core Minimal API controllers for SQL injection, CSRF, and IDOR flaws", "should_trigger": false},
+  {"query": "fix blurry PerMonitorV2 High-DPI scaling on our .NET 8 WinForms POS terminal", "should_trigger": false},
+  {"query": "configure a GitHub Actions pipeline with Directory.Build.props and EF Core Migration Bundles", "should_trigger": false},
+  {"query": "convert a legacy .NET Framework 4.7.2 VB.NET class library from packages.config to SDK-style", "should_trigger": false},
+  {"query": "diagnose why our Windows Service BackgroundService deadlocks on shutdown", "should_trigger": false}
+]

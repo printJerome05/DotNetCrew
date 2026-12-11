@@ -1,0 +1,38 @@
+{
+  "skill_name": "ai-integration-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a custom C# .NET 9 stdio MCP server using the official ModelContextProtocol C# SDK that exposes a safe read-only inventory stock lookup tool (not raw SQL) and routes all logging properly without corrupting JSON-RPC stdout.",
+      "expected_output": "Host.CreateApplicationBuilder stdio MCP server with LogToStandardErrorThreshold = LogLevel.Trace, zero Console.WriteLine, [McpServerToolType]/[McpServerTool] with Description attributes, and parameterized domain repo lookup.",
+      "files": [],
+      "expectations": [
+        "Configures console logging strictly to stderr (LogToStandardErrorThreshold = LogLevel.Trace) and avoids Console.WriteLine in stdio mode",
+        "Uses [McpServerToolType] and [McpServerTool] with clear Description attributes and CancellationToken support",
+        "Exposes a narrow parameterized domain lookup tool instead of arbitrary raw SQL execution"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Design a standalone C# .NET 9 offline AI assistant service using Microsoft.Extensions.AI (IChatClient) backed by local Ollama that streams responses cleanly into a WinForms chat box without blocking the UI thread and enforces a 60-second timeout and max-step cap.",
+      "expected_output": "Provider-agnostic IChatClient DI registration with Ollama, streaming GetStreamingResponseAsync marshaled safely to WinForms UI with IsDisposed guard, CancellationTokenSource timeout, and bounded tool loop.",
+      "files": [],
+      "expectations": [
+        "Uses Microsoft.Extensions.AI IChatClient abstraction so Ollama and cloud models are swappable via DI",
+        "Streams responses asynchronously with CancellationToken timeout and safe WinForms UI marshaling/IsDisposed guard",
+        "Enforces a hard max-iteration/timeout guard and loads endpoint/keys from configuration rather than hardcoding"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Protect an ASP.NET Core 9 Streamable HTTP MCP endpoint (/mcp) used by internal ERP agents so multi-tenant queries can never leak another organization's invoices via prompt injection.",
+      "expected_output": "Streamable HTTP MCP endpoint with [Authorize], tenant ID derived exclusively from authenticated ClaimsPrincipal (never from LLM tool arguments), and prompt-injection data delimiting.",
+      "files": [],
+      "expectations": [
+        "Uses Streamable HTTP (/mcp) with ASP.NET Core authorization rather than unauthenticated legacy SSE",
+        "Derives TenantId strictly from authenticated user claims rather than trusting an LLM-supplied tool parameter",
+        "Separates read-only vs mutating tools with confirmation/policy checks"
+      ]
+    }
+  ]
+}

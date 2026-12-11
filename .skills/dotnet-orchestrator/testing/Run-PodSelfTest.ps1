@@ -125,40 +125,15 @@ try {
     }
 }
 
-# 3. Deterministic 8-Domain Routing Coverage Verification
+# 3. Deterministic Single-Source Routing Coverage Verification via _shared/scripts/Resolve-Pods.ps1
+$resolverScript = Join-Path (Split-Path -Parent $podRoot) "_shared\scripts\Resolve-Pods.ps1"
+Assert-Condition (Test-Path -LiteralPath $resolverScript) "Missing shared single-source Resolve-Pods.ps1"
+
 function Resolve-PodsForPrompt {
     param([string]$Prompt)
-    $p = $Prompt.ToLowerInvariant()
-    $assigned = New-Object System.Collections.Generic.List[string]
-
-    if ($p -match '\.vb\b|\.vbproj\b|vb\.net|option strict|withevents|com interop') {
-        $assigned.Add("vbnet-csharp-modernizer") | Out-Null
-    }
-    if ($p -match 'winforms|form\.cs|form\.vb|\.designer\.|wpf|\.xaml|high-dpi|gdi\+|presenter') {
-        $assigned.Add("winforms-desktop-agent") | Out-Null
-    }
-    if ($p -match 'web api|minimal api|mvc controller|asp\.net core|backgroundservice|signalr|grpc|c# service') {
-        $assigned.Add("backend-dotnet-agent") | Out-Null
-    }
-    if ($p -match 'razor|\.cshtml|blazor|\.razor|tailwind|frontend') {
-        $assigned.Add("web-frontend-agent") | Out-Null
-    }
-    if ($p -match 'ef core|dbcontext|dapper|sqlconnection|sql server|migration|index|stored procedure') {
-        $assigned.Add("data-persistence-agent") | Out-Null
-    }
-    if ($p -match 'deadlock|freeze|stack trace|crash|memory leak|500\.30|exception') {
-        $assigned.Add("debugger-diagnostics-agent") | Out-Null
-    }
-    if ($p -match 'owasp|sql injection|xss|csrf|antiforgery|secret|cve|security audit') {
-        $assigned.Add("security-auditor-agent") | Out-Null
-    }
-    if ($p -match 'msbuild|github actions|azure devops|docker|iis|clickonce|msix|directory\.build\.props|migration bundle') {
-        $assigned.Add("devops-release-agent") | Out-Null
-    }
-    if ($p -match 'xunit|nunit|mstest|tdd|integration test|playwright') {
-        $assigned.Add("qa-testing-agent") | Out-Null
-    }
-    return @($assigned | Select-Object -Unique)
+    $rawJson = & powershell -NoProfile -ExecutionPolicy Bypass -File $resolverScript -Prompt $Prompt | Out-String
+    $res = $rawJson | ConvertFrom-Json
+    return @($res.assignedPods)
 }
 
 $skillRaw = Get-Content -LiteralPath $skillMdPath -Raw

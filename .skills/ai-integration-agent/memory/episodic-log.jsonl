@@ -1,0 +1,1 @@
+{"ts":"2026-12-11","task":"seed-ai-integration-pod","insight":"Seeded Microsoft.Extensions.AI IChatClient abstractions, Ollama local runner pattern, stdio MCP stderr logging rule, and bounded tool-loop safety invariants.","rule_added":"Initial baseline rules loaded in distilled-rules.md"}

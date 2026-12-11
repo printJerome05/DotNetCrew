@@ -1,0 +1,39 @@
+{
+  "skill_name": "reporting-printing-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our VB.NET WinForms app crashes with 'maximum report processing jobs limit reached' after printing ~70 Crystal Reports invoices, and our Excel export leaves zombie EXCEL.EXE processes via Microsoft.Office.Interop.Excel. Refactor both safely with Option Strict On.",
+      "expected_output": "Proper Using + Close()/Dispose() Crystal Reports wrapper and ClosedXML Excel exporter with formula-injection sanitization and zero Excel COM references.",
+      "files": [],
+      "expectations": [
+        "Wraps Crystal Reports ReportDocument in Using with explicit Close() in Finally",
+        "Replaces Microsoft.Office.Interop.Excel with ClosedXML/EPPlus inside a Using block",
+        "Sanitizes spreadsheet string cells starting with =, +, -, or @ against formula injection",
+        "Enforces Option Strict On and explicit column widths instead of AdjustToContents on large exports"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build an ASP.NET Core 9 QuestPDF invoice endpoint returning a multi-page PDF stream with repeating table headers, Page X of Y footer, and exact Decimal currency totals.",
+      "expected_output": "QuestPDF IDocument implementation with repeating header, Page X of Y footer, Decimal formatting, and streaming Results.File endpoint.",
+      "files": [],
+      "expectations": [
+        "Configures QuestPDF document with repeating table Header, Content, and Footer displaying CurrentPageNumber and TotalPages",
+        "Uses Decimal with explicit CultureInfo formatting for monetary columns",
+        "Streams PDF bytes cleanly with application/pdf content type and CancellationToken support"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our WinForms PrintPreviewDialog shows all 3 pages of a sales receipt properly, but when the user clicks the Print button inside the preview, the actual printer outputs a blank page. Diagnose and fix the PrintDocument code.",
+      "expected_output": "Adds BeginPrint handler to reset pagination state (_rowIndex = 0), disposes GDI+ Font/Brush in PrintPage, and preserves e.HasMorePages logic.",
+      "files": [],
+      "expectations": [
+        "Identifies missing BeginPrint state reset as the root cause of blank physical print after PrintPreviewDialog",
+        "Resets row/page counters inside BeginPrint",
+        "Disposes transient Font and SolidBrush objects inside PrintPage using Using blocks"
+      ]
+    }
+  ]
+}

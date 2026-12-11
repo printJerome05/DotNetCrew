@@ -1,0 +1,22 @@
+[
+  {"query": "migrate our .NET Framework 4.8 RDLC ReportViewer invoices to ReportViewerCore.WinForms on .NET 8", "should_trigger": true},
+  {"query": "why does Crystal Reports throw maximum report processing jobs limit after printing 75 invoices in VB.NET?", "should_trigger": true},
+  {"query": "replace Microsoft.Office.Interop.Excel export with ClosedXML so we stop leaving EXCEL.EXE processes open", "should_trigger": true},
+  {"query": "build a multi-page QuestPDF statement of account PDF endpoint in ASP.NET Core 9 with Page X of Y footer", "should_trigger": true},
+  {"query": "fix PrintPreviewDialog showing 3 pages fine but printing blank when the user clicks Print", "should_trigger": true},
+  {"query": "generate an 80mm thermal ESC/POS POS receipt printout from C# WinForms without blocking the UI", "should_trigger": true},
+  {"query": "our ClosedXML export of 60,000 ledger rows freezes on AdjustToContents, how do we make it fast and safe from Excel formula injection?", "should_trigger": true},
+  {"query": "bind a flat DTO list to a LocalReport .rdlc embedded resource in VB.NET with Option Strict On", "should_trigger": true},
+  {"query": "render an RDLC report headlessly to PDF bytes from an ASP.NET Core Web API controller", "should_trigger": true},
+  {"query": "fix Crystal Reports BadImageFormatException when switching our WinForms project from AnyCPU to x64", "should_trigger": true},
+  {"query": "optimize an EF Core LINQ query with three .Include() joins causing Cartesian explosion", "should_trigger": false},
+  {"query": "fix PerMonitorV2 High-DPI blurry labels and DataGridView VirtualMode flickering in WinForms", "should_trigger": false},
+  {"query": "configure a GitHub Actions workflow to build and publish a ClickOnce desktop installer", "should_trigger": false},
+  {"query": "write xUnit WebApplicationFactory integration tests with FakeTimeProvider for our billing API", "should_trigger": false},
+  {"query": "audit our MVC Razor views for missing anti-forgery tokens and @Html.Raw XSS", "should_trigger": false},
+  {"query": "profile GC Gen2 allocations and LOH pressure in our high-throughput gRPC worker using BenchmarkDotNet", "should_trigger": false},
+  {"query": "integrate Microsoft.Extensions.AI with local Ollama chat completion in a C# console app", "should_trigger": false},
+  {"query": "fix a WindowsFormsSynchronizationContext deadlock caused by calling .Result inside btnSave_Click", "should_trigger": false},
+  {"query": "convert a legacy VB.NET packages.config .vbproj file to SDK-style net8.0", "should_trigger": false},
+  {"query": "create a Blazor Interactive Server dashboard with Tailwind CSS and accessible modals", "should_trigger": false}
+]

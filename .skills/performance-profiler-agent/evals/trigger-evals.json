@@ -1,0 +1,22 @@
+[
+  {"query": "write a BenchmarkDotNet harness with MemoryDiagnoser to compare our old string Split parser against ReadOnlySpan in .NET 9", "should_trigger": true},
+  {"query": "our ASP.NET Core worker hits 30% Time in GC and Gen2 spikes under load, help me diagnose with dotnet-counters and dotnet-gcdump", "should_trigger": true},
+  {"query": "eliminate Large Object Heap byte array churn when streaming 20 MB downloads from our Minimal API", "should_trigger": true},
+  {"query": "this VB.NET loop concatenates 50,000 strings with &= and uses an ArrayList, profile and optimize the allocations", "should_trigger": true},
+  {"query": "analyze SQL Server SET STATISTICS IO logical reads and implicit conversion warnings on our slow ledger query", "should_trigger": true},
+  {"query": "replace OFFSET 100000 ROWS slow pagination with keyset seek pagination for high throughput", "should_trigger": true},
+  {"query": "why does our WinForms form take 6 seconds to add 200 dynamic controls and call AutoResizeColumns(AllCells)?", "should_trigger": true},
+  {"query": "use ArrayPool<byte>.Shared and GeneratedRegex to cut allocations in our TCP packet decoder", "should_trigger": true},
+  {"query": "our ThreadPool Queue Length keeps climbing under load in dotnet-counters, find what is starving threads", "should_trigger": true},
+  {"query": "remove premature .ToList() calls and boxing allocations in our hot pricing engine", "should_trigger": true},
+  {"query": "fix Crystal Reports crashing with maximum report processing jobs limit after 75 prints", "should_trigger": false},
+  {"query": "build a new Razor MVC view with Tag Helpers and anti-forgery validation for editing suppliers", "should_trigger": false},
+  {"query": "audit our ASP.NET Core controllers for IDOR tenant isolation leaks and hardcoded secrets", "should_trigger": false},
+  {"query": "create an EF Core migration to add a nullable Notes column and deploy via Migration Bundle", "should_trigger": false},
+  {"query": "write xUnit + Testcontainers integration tests for our Orders API", "should_trigger": false},
+  {"query": "build a custom MCP server in C# using the official ModelContextProtocol SDK and Ollama", "should_trigger": false},
+  {"query": "fix Visual Studio Designer refusing to open FrmCustomer.Designer.vb", "should_trigger": false},
+  {"query": "set up a multi-stage Linux Docker chiseled image and GitHub Actions YAML pipeline", "should_trigger": false},
+  {"query": "convert a legacy .NET Framework 4.7.2 VB.NET .vbproj from packages.config to SDK-style", "should_trigger": false},
+  {"query": "diagnose why IIS returns HTTP Error 500.30 ANCM In-Process Start Failure on startup", "should_trigger": false}
+]

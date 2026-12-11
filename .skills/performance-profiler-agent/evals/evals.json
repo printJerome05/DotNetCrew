@@ -1,0 +1,37 @@
+{
+  "skill_name": "performance-profiler-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our C# .NET 9 CSV batch parser processes 500,000 invoice rows using line.Split(','), new Regex(...) per line, and string += accumulation, causing 4 GB of Gen0/Gen2 allocations and 35% time in GC. Write a BenchmarkDotNet [MemoryDiagnoser] harness comparing baseline vs a zero-allocation ReadOnlySpan/GeneratedRegex/StringBuilder refactor.",
+      "expected_output": "BenchmarkDotNet class with [MemoryDiagnoser], Baseline vs Optimized methods using ReadOnlySpan<char>, [GeneratedRegex], and pre-sized StringBuilder, plus Release run instructions.",
+      "files": [],
+      "expectations": [
+        "Uses BenchmarkDotNet with [MemoryDiagnoser] and instructs running in Release configuration",
+        "Replaces per-line new Regex with [GeneratedRegex] or static compiled Regex",
+        "Eliminates line.Split allocations using ReadOnlySpan<char> slicing and replaces loop string concatenation with pre-sized StringBuilder"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our ASP.NET Core 9 endpoint has rising ThreadPool Queue Length and 22% Time in GC under 200 concurrent requests while exporting 15 MB JSON/CSV payloads via MemoryStream.ToArray(). Diagnose using dotnet-counters signals and refactor to stream directly without LOH pressure.",
+      "expected_output": "Diagnosis connecting LOH >= 85KB arrays to Gen2 GC spikes, direct streaming to HttpResponse.Body/PipeWriter, and elimination of blocking calls.",
+      "files": [],
+      "expectations": [
+        "Identifies >= 85,000 byte MemoryStream.ToArray() allocations as Large Object Heap (LOH) Gen2 GC triggers",
+        "Streams directly to the HTTP response stream asynchronously with CancellationToken instead of buffering full multi-MB byte arrays",
+        "Correlates growing ThreadPool Queue Length with sync-over-async or heavy synchronous CPU/GC contention"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A WinForms reporting grid freezes for 10 seconds whenever the user filters 25,000 rows because it loops Items.Add without BeginUpdate and calls DataGridView.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells). Optimize it cleanly.",
+      "expected_output": "Replaces AllCells with DisplayedCells/fixed widths, wraps bulk updates in SuspendLayout/ResumeLayout and BeginUpdate/EndUpdate or VirtualMode.",
+      "files": [],
+      "expectations": [
+        "Flags AutoResizeColumns(AllCells) as an O(N) font-measurement UI stall and replaces it with DisplayedCells or explicit column widths",
+        "Wraps bulk UI mutations in SuspendLayout/ResumeLayout or BeginUpdate/EndUpdate (or VirtualMode for >5k rows)"
+      ]
+    }
+  ]
+}
