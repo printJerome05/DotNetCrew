@@ -1,0 +1,239 @@
+<Window x:Class="MeridianLedger.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:MeridianLedger.Desktop.Views"
+        Title="Meridian Ledger - Institutional Trade Blotter"
+        Width="1360"
+        Height="820"
+        MinWidth="1024"
+        MinHeight="680"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        AutomationProperties.AutomationId="meridian-main-window"
+        AutomationProperties.Name="Meridian Financial Ledger">
+
+    <Window.InputBindings>
+        <KeyBinding Key="K" Modifiers="Control" Command="{Binding FocusGlobalSearchCommand}" />
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewTradeTicketCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding PostActiveTradeCommand}" />
+        <KeyBinding Key="T" Modifiers="Control+Shift" Command="{Binding CycleThemeModeCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CancelOrCloseDrawerCommand}" />
+    </Window.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="28" />
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Quiet Top Command & Environment Chrome -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource ColorNeutralBackground2Brush}"
+                BorderBrush="{DynamicResource ColorNeutralStroke2Brush}"
+                BorderThickness="0,0,0,1"
+                Padding="12,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Nav Collapse Toggle + Product Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="NavToggleButton"
+                            Style="{StaticResource CompactSecondaryButtonStyle}"
+                            Width="32"
+                            Padding="0"
+                            Margin="0,0,8,0"
+                            Content="&#xE700;"
+                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                            Command="{Binding ToggleNavRailCommand}"
+                            ToolTip="Toggle navigation rail"
+                            KeyboardNavigation.TabIndex="1"
+                            AutomationProperties.AutomationId="shell-nav-toggle"
+                            AutomationProperties.Name="Toggle navigation pane" />
+
+                    <TextBlock Text="Meridian Ledger"
+                               Style="{StaticResource LedgerBodyStrongTextStyle}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Period & Base Currency Indicator -->
+                <Border Grid.Column="1"
+                        Margin="12,0,0,0"
+                        Padding="8,2"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource ColorStatusInfoBackgroundBrush}"
+                        BorderBrush="{DynamicResource ColorStatusInfoForegroundBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource RadiusControl}">
+                    <TextBlock Text="Period 2026-Q4 | USD Base"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ColorStatusInfoForegroundBrush}"
+                               AutomationProperties.AutomationId="shell-period-badge" />
+                </Border>
+
+                <!-- Global Search Input -->
+                <TextBox Grid.Column="2"
+                         x:Name="GlobalSearchBox"
+                         Style="{StaticResource CompactTextBoxStyle}"
+                         MaxWidth="360"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Margin="16,0"
+                         Text="{Binding GlobalQuery, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Jump to trade ID, ticker, or account (Ctrl+K)"
+                         KeyboardNavigation.TabIndex="2"
+                         AutomationProperties.AutomationId="shell-global-search"
+                         AutomationProperties.Name="Search ledger or jump to trade (Ctrl+K)" />
+
+                <!-- Right Controls: Density Posture + Native .NET 9 ThemeMode Switcher -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ToggleButton x:Name="CompactDensityToggle"
+                                  Height="28"
+                                  Padding="8,0"
+                                  Margin="0,0,8,0"
+                                  IsChecked="{Binding IsCompactDensity, Mode=TwoWay}"
+                                  Content="Compact density"
+                                  FontSize="12"
+                                  ToolTip="Toggle compact (30px row) vs standard (40px row) grid density"
+                                  KeyboardNavigation.TabIndex="3"
+                                  AutomationProperties.AutomationId="shell-density-toggle"
+                                  AutomationProperties.Name="Compact data density" />
+
+                    <Label Content="_Theme:"
+                           Target="{Binding ElementName=ThemeModeCombo}"
+                           Style="{StaticResource LedgerFieldLabelStyle}"
+                           Padding="0"
+                           Margin="0,0,6,0" />
+
+                    <ComboBox x:Name="ThemeModeCombo"
+                              Style="{StaticResource CompactComboBoxStyle}"
+                              Width="104"
+                              SelectedItem="{Binding SelectedThemeMode, Mode=TwoWay}"
+                              ItemsSource="{Binding AvailableThemeModes}"
+                              ToolTip="Switch native WPF ThemeMode (System, Light, Dark) - Ctrl+Shift+T"
+                              KeyboardNavigation.TabIndex="4"
+                              AutomationProperties.AutomationId="shell-theme-selector"
+                              AutomationProperties.Name="Application theme mode" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Row 1: Navigation Rail + Active Workspace -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{Binding NavRailWidth}" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Navigation Rail -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource ColorNeutralBackground2Brush}"
+                    BorderBrush="{DynamicResource ColorNeutralStroke2Brush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="8,12">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <Border Height="1"
+                                Background="{DynamicResource ColorNeutralStroke2Brush}"
+                                Margin="0,0,0,8" />
+                        <Button Style="{StaticResource CompactSecondaryButtonStyle}"
+                                HorizontalContentAlignment="Left"
+                                Content="Ledger settings"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Settings"
+                                KeyboardNavigation.TabIndex="12"
+                                AutomationProperties.AutomationId="nav-settings"
+                                AutomationProperties.Name="Ledger settings" />
+                    </StackPanel>
+
+                    <ListBox ItemsSource="{Binding NavigationItems}"
+                             SelectedItem="{Binding ActiveNavItem, Mode=TwoWay}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             KeyboardNavigation.TabIndex="5"
+                             AutomationProperties.AutomationId="shell-nav-list"
+                             AutomationProperties.Name="Primary ledger modules">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="32" Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="4" />
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                                            Width="3"
+                                            Height="18"
+                                            CornerRadius="2"
+                                            Background="{DynamicResource ColorBrandBackgroundBrush}"
+                                            Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Glyph}"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource ColorNeutralForeground1Brush}" />
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Label}"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"
+                                               Margin="8,0,0,0"
+                                               Foreground="{DynamicResource ColorNeutralForeground1Brush}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Active Screen Content Host -->
+            <Border Grid.Column="1"
+                    Background="{DynamicResource ColorNeutralBackground1Brush}">
+                <views:TradeEntryView DataContext="{Binding TradeEntryViewModel}" />
+            </Border>
+        </Grid>
+
+        <!-- Row 2: Compact Operational Status Bar -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource ColorNeutralBackground2Brush}"
+                BorderBrush="{DynamicResource ColorNeutralStroke2Brush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding LedgerHealthSummary}"
+                           Style="{StaticResource LedgerCaptionTextStyle}"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="status-ledger-health"
+                           AutomationProperties.LiveSetting="Polite" />
+
+                <TextBlock Grid.Column="2"
+                           Text="Ctrl+K Search | Ctrl+N New trade | Ctrl+S Post trade | Ctrl+Shift+T Theme | Esc Cancel"
+                           Style="{StaticResource LedgerCaptionTextStyle}"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="status-shortcuts-hint" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

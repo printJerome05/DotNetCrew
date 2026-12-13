@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-density="compact" data-surface="win-1280">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warehouse Inventory (.NET 10 WinForms) — Fluent 2 Prototype Canvas</title>
+  <style>
+    :root {
+      --font-base: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', monospace;
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-s-nudge: 6px;
+      --space-s: 8px;
+      --space-m-nudge: 10px;
+      --space-m: 12px;
+      --space-l: 16px;
+      --space-xl: 20px;
+      --space-xxl: 24px;
+      --radius-none: 0px;
+      --radius-control: 4px;
+      --radius-overlay: 8px;
+
+      /* Standard Density Tokens */
+      --control-height: 32px;
+      --row-height: 36px;
+      --container-pad: 16px;
+
+      /* Light Theme (exact 1:1 mirror of tokens.json) */
+      --color-bg-1: #FFFFFF;
+      --color-bg-2: #F5F5F5;
+      --color-bg-3: #EBEBEB;
+      --color-bg-elevated: #FFFFFF;
+      --color-grid-header: #F5F5F5;
+      --color-grid-alt: #FAFAFA;
+      --color-grid-sel-bg: #EBF3FC;
+      --color-grid-sel-fg: #242424;
+      --color-fg-1: #242424;
+      --color-fg-2: #5C5C5C;
+      --color-fg-disabled: #767676;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #8A8A8A;
+      --color-stroke-2: #E0E0E0;
+      --color-focus: #0F6CBD;
+      --color-brand: #0F6CBD;
+      --color-brand-hover: #115EA3;
+      --color-brand-pressed: #0C3B5E;
+      --color-brand-fg: #0F6CBD;
+      --color-success-bg: #DFF6DD;
+      --color-success-fg: #0E700E;
+      --color-warning-bg: #FFF4CE;
+      --color-warning-fg: #7A4E00;
+      --color-danger-bg: #FDE7E9;
+      --color-danger-fg: #B10E1C;
+      --color-info-bg: #EBF3FC;
+      --color-info-fg: #0F548C;
+      --titlebar-bg: #F5F5F5;
+    }
+
+    html[data-theme="dark"] {
+      --color-bg-1: #1F1F1F;
+      --color-bg-2: #292929;
+      --color-bg-3: #141414;
+      --color-bg-elevated: #2E2E2E;
+      --color-grid-header: #292929;
+      --color-grid-alt: #242424;
+      --color-grid-sel-bg: #183552;
+      --color-grid-sel-fg: #FFFFFF;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #C7C7C7;
+      --color-fg-disabled: #949494;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #757575;
+      --color-stroke-2: #3D3D3D;
+      --color-focus: #479EF5;
+      --color-brand: #115EA3;
+      --color-brand-hover: #0F6CBD;
+      --color-brand-pressed: #0C3B5E;
+      --color-brand-fg: #479EF5;
+      --color-success-bg: #133117;
+      --color-success-fg: #77D97B;
+      --color-warning-bg: #3A2B07;
+      --color-warning-fg: #FCE100;
+      --color-danger-bg: #3F1317;
+      --color-danger-fg: #F48C94;
+      --color-info-bg: #102B42;
+      --color-info-fg: #7DC0FF;
+      --titlebar-bg: #202020;
+    }
+
+    html[data-theme="highContrast"] {
+      --color-bg-1: #000000;
+      --color-bg-2: #000000;
+      --color-bg-3: #000000;
+      --color-bg-elevated: #000000;
+      --color-grid-header: #000000;
+      --color-grid-alt: #000000;
+      --color-grid-sel-bg: #1AEBFF;
+      --color-grid-sel-fg: #000000;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #FFFF00;
+      --color-fg-disabled: #3FF23F;
+      --color-fg-on-brand: #000000;
+      --color-stroke-1: #FFFFFF;
+      --color-stroke-2: #FFFFFF;
+      --color-focus: #FFFF00;
+      --color-brand: #1AEBFF;
+      --color-brand-hover: #FFFF00;
+      --color-brand-pressed: #FFFFFF;
+      --color-brand-fg: #1AEBFF;
+      --color-success-bg: #000000;
+      --color-success-fg: #3FF23F;
+      --color-warning-bg: #000000;
+      --color-warning-fg: #FFFF00;
+      --color-danger-bg: #000000;
+      --color-danger-fg: #FF7A85;
+      --color-info-bg: #000000;
+      --color-info-fg: #1AEBFF;
+      --titlebar-bg: #000000;
+    }
+
+    html[data-density="compact"] {
+      --control-height: 28px;
+      --row-height: 30px;
+      --container-pad: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-base);
+      font-size: 14px;
+      line-height: 20px;
+      background: var(--color-bg-3);
+      color: var(--color-fg-1);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 1px;
+    }
+
+    /* Prototype Studio Bar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-s) var(--space-l);
+      background: var(--color-bg-2);
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    .studio-bar__title {
+      font-weight: 600;
+      margin-right: auto;
+      font-size: 13px;
+    }
+    .studio-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 12px;
+      color: var(--color-fg-2);
+    }
+    .studio-control select {
+      height: 28px;
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Desktop Stage */
+    .stage {
+      padding: var(--space-l);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 48px);
+      overflow-x: auto;
+    }
+
+    .frame-shell {
+      width: 1280px;
+      max-width: 100%;
+      background: var(--color-bg-1);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-overlay);
+      overflow: hidden;
+      transform-origin: top center;
+    }
+    html[data-surface="win-1024"] .frame-shell { width: 1024px; }
+    html[data-surface="win-1440"] .frame-shell { width: 1440px; }
+
+    /* Windows 11 Native Title Bar */
+    .win-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      padding-left: var(--space-m);
+      background: var(--titlebar-bg);
+      border-bottom: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-1);
+    }
+    .win-titlebar__left {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .win-app-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--color-brand);
+      display: inline-block;
+    }
+    .win-caption-buttons {
+      display: flex;
+      height: 100%;
+    }
+    .win-caption-btn {
+      width: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--color-fg-1);
+      font-size: 12px;
+      cursor: default;
+    }
+
+    /* Main SplitContainer Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      min-height: 600px;
+      background: var(--color-bg-1);
+    }
+    html[data-surface="win-1024"] .app-shell {
+      grid-template-columns: 56px 1fr;
+    }
+
+    /* Left Navigation Rail (SplitContainer.Panel1) */
+    .nav-rail {
+      background: var(--color-bg-2);
+      border-right: 1px solid var(--color-stroke-2);
+      padding: var(--space-m) var(--space-s);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      height: 32px;
+      padding: 0 var(--space-s);
+      border-radius: var(--radius-control);
+      color: var(--color-fg-1);
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-item:hover {
+      background: var(--color-bg-3);
+    }
+    .nav-item[aria-current="page"] {
+      background: var(--color-bg-1);
+      border-color: var(--color-stroke-2);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--color-brand);
+    }
+    .nav-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      width: 22px;
+      text-align: center;
+      color: var(--color-fg-2);
+    }
+    .nav-item[aria-current="page"] .nav-code {
+      color: var(--color-brand-fg);
+    }
+    .nav-spacer { margin-top: auto; }
+    html[data-surface="win-1024"] .nav-label { display: none; }
+
+    /* Workspace Container */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: var(--container-pad) var(--space-l);
+      gap: var(--space-m);
+    }
+
+    /* Compact Header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+      padding-bottom: var(--space-s);
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+    }
+    .page-subtitle {
+      margin: 0;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-2);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    /* Inline Non-Blocking Banner */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+      padding: var(--space-s) var(--space-m);
+      border-radius: var(--radius-control);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .banner-danger {
+      background: var(--color-danger-bg);
+      color: var(--color-danger-fg);
+      border: 1px solid var(--color-danger-fg);
+    }
+    .banner-success {
+      background: var(--color-success-bg);
+      color: var(--color-success-fg);
+      border: 1px solid var(--color-success-fg);
+    }
+
+    /* Quick-Scan & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-s);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-grow { flex: 1 1 260px; }
+    .field label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+    }
+    .kbd {
+      display: inline-block;
+      padding: 0 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--color-stroke-2);
+      border-radius: 2px;
+      background: var(--color-bg-2);
+      color: var(--color-fg-2);
+    }
+
+    .input, .select {
+      height: var(--control-height);
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .input-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .input-error {
+      border-color: var(--color-danger-fg);
+      background: var(--color-danger-bg);
+    }
+
+    .btn {
+      height: var(--control-height);
+      padding: 0 var(--space-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-stroke-1);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--color-bg-2);
+    }
+    .btn-primary {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: var(--color-fg-on-brand);
+      min-width: 148px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-brand-hover);
+      border-color: var(--color-brand-hover);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Split Content: Ledger Grid + Quick-Adjust Inspector */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: 1fr 312px;
+      gap: var(--space-m);
+      flex: 1;
+      min-height: 0;
+      align-items: start;
+    }
+    html[data-surface="win-1024"] .split-workspace {
+      grid-template-columns: 1fr 280px;
+    }
+
+    /* DataGridView Surface */
+    .grid-wrap {
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-control);
+      overflow-x: auto;
+      background: var(--color-bg-1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      height: var(--row-height);
+      padding: 0 var(--space-s);
+      text-align: left;
+      border-bottom: 1px solid var(--color-stroke-2);
+      white-space: nowrap;
+    }
+    th {
+      height: 32px;
+      background: var(--color-grid-header);
+      color: var(--color-fg-2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--color-grid-alt);
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr.is-selected {
+      background: var(--color-grid-sel-bg);
+      color: var(--color-grid-sel-fg);
+    }
+    tbody tr.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--color-brand);
+    }
+
+    .mono-left {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    /* Semantic Badges (always icon/glyph + text, never color alone) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: var(--radius-control);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      border: 1px solid currentColor;
+    }
+    .badge-success { background: var(--color-success-bg); color: var(--color-success-fg); }
+    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning-fg); }
+    .badge-danger  { background: var(--color-danger-bg);  color: var(--color-danger-fg); }
+    .badge-info    { background: var(--color-info-bg);    color: var(--color-info-fg); }
+
+    /* Quick-Adjust Inspector Pane (SplitContainer.Panel2) */
+    .inspector {
+      background: var(--color-bg-2);
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-control);
+      padding: var(--container-pad);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+    .inspector-head {
+      border-bottom: 1px solid var(--color-stroke-2);
+      padding-bottom: var(--space-s);
+    }
+    .inspector-sku {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-brand-fg);
+    }
+    .inspector-title {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-s);
+      padding: var(--space-s);
+      background: var(--color-bg-1);
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-control);
+    }
+    .meta-cell-label {
+      font-size: 11px;
+      color: var(--color-fg-2);
+      display: block;
+    }
+    .meta-cell-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .field-error-text {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-danger-fg);
+      font-weight: 600;
+    }
+    .inspector-actions {
+      display: flex;
+      gap: var(--space-s);
+      padding-top: var(--space-xs);
+    }
+
+    /* Loading & Empty States */
+    .progress-track {
+      height: 3px;
+      background: var(--color-bg-2);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 35%;
+      background: var(--color-brand);
+    }
+    .skeleton-line {
+      height: 12px;
+      border-radius: 2px;
+      background: var(--color-bg-3);
+      width: 78%;
+    }
+    .empty-state {
+      padding: var(--space-xxl);
+      text-align: center;
+      border: 1px dashed var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-2);
+    }
+    .empty-state h2 {
+      margin: 0 0 var(--space-xs);
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-m);
+      font-size: 13px;
+      color: var(--color-fg-2);
+    }
+
+    /* Bottom StatusStrip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-xs) var(--space-m);
+      background: var(--color-bg-2);
+      border-top: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-2);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="studio-bar" aria-label="Prototype Canvas Controls">
+    <span class="studio-bar__title">Warehouse Inventory (.NET 10 WinForms) — Fluent 2 Prototype Studio</span>
+
+    <label class="studio-control" for="surface-select">Window Size
+      <select id="surface-select">
+        <option value="win-1280" selected>Win11 Desktop (1280px)</option>
+        <option value="win-1024">Compact Terminal (1024px)</option>
+        <option value="win-1440">Wide Monitor (1440px)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="dpi-select">DPI Scale
+      <select id="dpi-select">
+        <option value="1" selected>100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="theme-select">Color Mode
+      <select id="theme-select">
+        <option value="dark" selected>Dark (SystemColorMode.Dark)</option>
+        <option value="light">Light (SystemColorMode.Classic)</option>
+        <option value="highContrast">Windows High Contrast</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="density-select">Density
+      <select id="density-select">
+        <option value="compact" selected>Compact (Warehouse Default)</option>
+        <option value="standard">Standard (36px Rows)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="state-select">UI State
+      <select id="state-select">
+        <option value="populated" selected>1. Populated</option>
+        <option value="loading">2. Loading</option>
+        <option value="empty-zero">3a. Empty (Zero Data)</option>
+        <option value="empty-filter">3b. Empty (No Matches)</option>
+        <option value="error">4. Validation Error</option>
+        <option value="submitting">5. Submitting / Busy</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="stage">
+    <div id="frame-shell" class="frame-shell">
+      <div class="win-titlebar" aria-hidden="true">
+        <span class="win-titlebar__left">
+          <span class="win-app-dot"></span>
+          <span>Northwind Warehouse Inventory — WH-01 North (.NET 10)</span>
+        </span>
+        <div class="win-caption-buttons">
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2212;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x25A1;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2715;</button>
+        </div>
+      </div>
+
+      <div class="app-shell">
+        <nav class="nav-rail" aria-label="Warehouse modules">
+          <a class="nav-item" href="#ledger" aria-current="page" title="Stock ledger (Alt+1)">
+            <span class="nav-code">SL</span><span class="nav-label">Stock ledger</span>
+          </a>
+          <a class="nav-item" href="#receiving" title="Receiving dock (Alt+2)">
+            <span class="nav-code">RC</span><span class="nav-label">Receiving dock</span>
+          </a>
+          <a class="nav-item" href="#cycle" title="Cycle counts (Alt+3)">
+            <span class="nav-code">CC</span><span class="nav-label">Cycle counts</span>
+          </a>
+          <a class="nav-item" href="#transfers" title="Transfers & history (Alt+4)">
+            <span class="nav-code">TR</span><span class="nav-label">Transfers</span>
+          </a>
+          <a class="nav-item nav-spacer" href="#settings" title="Theme & shortcuts (Alt+0)">
+            <span class="nav-code">ST</span><span class="nav-label">Settings</span>
+          </a>
+        </nav>
+
+        <main class="workspace">
+          <div class="page-header">
+            <div>
+              <h1>Stock ledger</h1>
+              <p class="page-subtitle">Scan SKU or bin code to inspect availability and post rapid adjustments without leaving the keyboard.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn">Export CSV</button>
+              <button type="button" class="btn">New SKU <span class="kbd">Ctrl+N</span></button>
+            </div>
+          </div>
+
+          <div id="error-banner" class="banner banner-danger hidden" role="alert">
+            <span>Adjustment (-25) exceeds available stock (12) in bin B-02-01. Enter -12 or select "Cycle-count override".</span>
+          </div>
+
+          <div id="toast-banner" class="banner banner-success hidden" role="status">
+            <span id="toast-text">Posted adjustment.</span>
+          </div>
+
+          <div id="loading-bar" class="progress-track hidden" aria-hidden="true">
+            <div class="progress-bar"></div>
+          </div>
+
+          <div class="toolbar" role="search" aria-label="Barcode scan and inventory filters">
+            <div class="field field-grow">
+              <label for="sku-scan">Scan barcode / SKU / Bin <span class="kbd">Ctrl+K</span></label>
+              <input id="sku-scan" class="input input-mono" type="search" placeholder="Scan or type SKU-4418 and press Enter" />
+            </div>
+            <div class="field">
+              <label for="warehouse-filter">Warehouse</label>
+              <select id="warehouse-filter" class="select">
+                <option value="WH-01">WH-01 North</option>
+                <option value="WH-02">WH-02 Central</option>
+                <option value="WH-03">WH-03 Cold Bay</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status-filter">Stock status</label>
+              <select id="status-filter" class="select">
+                <option value="all">All (1,284)</option>
+                <option value="low">Low stock (14)</option>
+                <option value="out">Out of stock (3)</option>
+                <option value="order">On order (22)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="state-populated" class="split-workspace">
+            <section class="grid-wrap" aria-label="Warehouse stock ledger grid">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Item description</th>
+                    <th scope="col">Bin</th>
+                    <th scope="col" class="num">On-hand</th>
+                    <th scope="col" class="num">Reserved</th>
+                    <th scope="col" class="num">Available</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-body">
+                  <tr data-sku="SKU-4410" data-name="Hex Bolt M10x40 Zinc (Box 100)" data-bin="A-04-02" data-onhand="148" data-reserved="28" data-avail="120" class="is-selected">
+                    <td class="mono-left">SKU-4410</td>
+                    <td>Hex Bolt M10x40 Zinc (Box 100)</td>
+                    <td class="mono-left">A-04-02</td>
+                    <td class="num">148</td>
+                    <td class="num">28</td>
+                    <td class="num">120</td>
+                    <td><span class="badge badge-success">&#x2713; In stock</span></td>
+                  </tr>
+                  <tr data-sku="SKU-4418" data-name="Stretch Pallet Wrap 18in x 1500ft" data-bin="B-02-01" data-onhand="18" data-reserved="6" data-avail="12">
+                    <td class="mono-left">SKU-4418</td>
+                    <td>Stretch Pallet Wrap 18in x 1500ft</td>
+                    <td class="mono-left">B-02-01</td>
+                    <td class="num">18</td>
+                    <td class="num">6</td>
+                    <td class="num">12</td>
+                    <td><span class="badge badge-warning">&#x25B2; Low stock</span></td>
+                  </tr>
+                  <tr data-sku="SKU-4425" data-name="Thermal Shipping Labels 4x6 Roll" data-bin="C-01-04" data-onhand="0" data-reserved="0" data-avail="0">
+                    <td class="mono-left">SKU-4425</td>
+                    <td>Thermal Shipping Labels 4x6 Roll</td>
+                    <td class="mono-left">C-01-04</td>
+                    <td class="num">0</td>
+                    <td class="num">0</td>
+                    <td class="num">0</td>
+                    <td><span class="badge badge-danger">&#x2715; Out of stock</span></td>
+                  </tr>
+                  <tr data-sku="SKU-4431" data-name="Rubber Dock Bumper 12x24 Heavy" data-bin="D-03-02" data-onhand="42" data-reserved="0" data-avail="42">
+                    <td class="mono-left">SKU-4431</td>
+                    <td>Rubber Dock Bumper 12x24 Heavy</td>
+                    <td class="mono-left">D-03-02</td>
+                    <td class="num">42</td>
+                    <td class="num">0</td>
+                    <td class="num">42</td>
+                    <td><span class="badge badge-info">&#x21BB; On order</span></td>
+                  </tr>
+                  <tr data-sku="SKU-4440" data-name="Nitrile Work Gloves Large (Case)" data-bin="A-02-06" data-onhand="310" data-reserved="20" data-avail="290">
+                    <td class="mono-left">SKU-4440</td>
+                    <td>Nitrile Work Gloves Large (Case)</td>
+                    <td class="mono-left">A-02-06</td>
+                    <td class="num">310</td>
+                    <td class="num">20</td>
+                    <td class="num">290</td>
+                    <td><span class="badge badge-success">&#x2713; In stock</span></td>
+                  </tr>
+                  <tr data-sku="SKU-4452" data-name="Corrugated Carton 18x14x12 (Bundle)" data-bin="B-05-03" data-onhand="24" data-reserved="10" data-avail="14">
+                    <td class="mono-left">SKU-4452</td>
+                    <td>Corrugated Carton 18x14x12 (Bundle)</td>
+                    <td class="mono-left">B-05-03</td>
+                    <td class="num">24</td>
+                    <td class="num">10</td>
+                    <td class="num">14</td>
+                    <td><span class="badge badge-warning">&#x25B2; Low stock</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <aside class="inspector" aria-label="Quick-Adjust Inspector">
+              <div class="inspector-head">
+                <div id="insp-sku" class="inspector-sku">SKU-4410 · Bin A-04-02</div>
+                <h2 id="insp-name" class="inspector-title">Hex Bolt M10x40 Zinc (Box 100)</h2>
+              </div>
+
+              <div class="inspector-meta">
+                <div><span class="meta-cell-label">On-hand</span><span id="insp-onhand" class="meta-cell-val">148</span></div>
+                <div><span class="meta-cell-label">Reserved</span><span id="insp-reserved" class="meta-cell-val">28</span></div>
+                <div><span class="meta-cell-label">Available</span><span id="insp-avail" class="meta-cell-val">120</span></div>
+              </div>
+
+              <div class="field">
+                <label for="qty-delta">Quantity delta (+/-) <span class="kbd">F2</span></label>
+                <input id="qty-delta" class="input input-mono" type="text" value="-5" />
+                <span id="qty-error" class="field-error-text hidden">Must be &ge; -12 (current available stock).</span>
+              </div>
+
+              <div class="field">
+                <label for="reason-code">Reason code</label>
+                <select id="reason-code" class="select">
+                  <option value="cycle">Cycle count adjustment</option>
+                  <option value="damaged">Damaged in bay</option>
+                  <option value="receive">Manual dock receipt</option>
+                  <option value="transfer">Bin transfer out</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="ref-code">Reference / PO # (optional)</label>
+                <input id="ref-code" class="input input-mono" type="text" value="CC-2026-089" />
+              </div>
+
+              <div class="inspector-actions">
+                <button id="primary-cta" type="button" class="btn btn-primary">Post adjustment</button>
+                <button id="cancel-btn" type="button" class="btn">Cancel</button>
+              </div>
+            </aside>
+          </div>
+
+          <section id="state-loading" class="grid-wrap hidden" aria-busy="true" aria-label="Loading warehouse stock ledger">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Item description</th>
+                  <th scope="col">Bin</th>
+                  <th scope="col" class="num">On-hand</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="state-empty-zero" class="empty-state hidden" aria-label="No inventory items yet">
+            <h2>No inventory items in WH-01 North yet</h2>
+            <p>Add your first SKU or import a bin balance CSV to start tracking stock.</p>
+            <button type="button" class="btn btn-primary">Add first SKU</button>
+          </section>
+
+          <section id="state-empty-filter" class="empty-state hidden" aria-label="No matching SKUs">
+            <h2>No SKUs match "WH-02 + Out of stock"</h2>
+            <p>Clear active filters or scan another barcode to return to the full ledger.</p>
+            <button id="clear-filters-btn" type="button" class="btn">Clear filters</button>
+          </section>
+        </main>
+      </div>
+
+      <footer class="status-strip">
+        <span id="status-left">1,284 SKUs · 14 low · 3 out of stock · Synced 12:08</span>
+        <span>Shortcuts: Ctrl+K Scan · F2 Qty Delta · Ctrl+Enter Post · Esc Cancel · F1 Help</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const frame = document.getElementById('frame-shell');
+      const surfaceSel = document.getElementById('surface-select');
+      const dpiSel = document.getElementById('dpi-select');
+      const themeSel = document.getElementById('theme-select');
+      const densitySel = document.getElementById('density-select');
+      const stateSel = document.getElementById('state-select');
+      const primaryCta = document.getElementById('primary-cta');
+      const errorBanner = document.getElementById('error-banner');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+      const loadingBar = document.getElementById('loading-bar');
+      const qtyInput = document.getElementById('qty-delta');
+      const qtyError = document.getElementById('qty-error');
+      const scanInput = document.getElementById('sku-scan');
+
+      const panels = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        emptyZero: document.getElementById('state-empty-zero'),
+        emptyFilter: document.getElementById('state-empty-filter')
+      };
+
+      function selectRow(tr) {
+        document.querySelectorAll('#ledger-body tr').forEach(r => r.classList.remove('is-selected'));
+        tr.classList.add('is-selected');
+        document.getElementById('insp-sku').textContent = tr.dataset.sku + ' · Bin ' + tr.dataset.bin;
+        document.getElementById('insp-name').textContent = tr.dataset.name;
+        document.getElementById('insp-onhand').textContent = tr.dataset.onhand;
+        document.getElementById('insp-reserved').textContent = tr.dataset.reserved;
+        document.getElementById('insp-avail').textContent = tr.dataset.avail;
+      }
+
+      document.querySelectorAll('#ledger-body tr').forEach(tr => {
+        tr.addEventListener('click', () => selectRow(tr));
+      });
+
+      function applyState() {
+        const mode = stateSel.value;
+        const isError = mode === 'error';
+        const isSubmitting = mode === 'submitting';
+        toastBanner.classList.add('hidden');
+        errorBanner.classList.toggle('hidden', !isError);
+        loadingBar.classList.toggle('hidden', mode !== 'loading' && !isSubmitting);
+        panels.populated.classList.toggle('hidden', !(mode === 'populated' || isError || isSubmitting));
+        panels.loading.classList.toggle('hidden', mode !== 'loading');
+        panels.emptyZero.classList.toggle('hidden', mode !== 'empty-zero');
+        panels.emptyFilter.classList.toggle('hidden', mode !== 'empty-filter');
+
+        qtyInput.classList.toggle('input-error', isError);
+        qtyError.classList.toggle('hidden', !isError);
+        if (isError) {
+          const lowRow = document.querySelector('tr[data-sku="SKU-4418"]');
+          if (lowRow) selectRow(lowRow);
+          qtyInput.value = '-25';
+        } else if (mode === 'populated') {
+          qtyInput.value = '-5';
+        }
+
+        primaryCta.disabled = isSubmitting;
+        primaryCta.textContent = isSubmitting ? 'Posting adjustment...' : 'Post adjustment';
+      }
+
+      surfaceSel.addEventListener('change', () => root.setAttribute('data-surface', surfaceSel.value));
+      dpiSel.addEventListener('change', () => { frame.style.zoom = String(parseFloat(dpiSel.value) || 1); });
+      themeSel.addEventListener('change', () => root.setAttribute('data-theme', themeSel.value));
+      densitySel.addEventListener('change', () => root.setAttribute('data-density', densitySel.value));
+      stateSel.addEventListener('change', applyState);
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        stateSel.value = 'populated';
+        applyState();
+        scanInput.focus();
+      });
+
+      primaryCta.addEventListener('click', () => {
+        if (stateSel.value === 'error') return;
+        const skuLabel = document.getElementById('insp-sku').textContent.split(' ')[0];
+        toastText.textContent = 'Posted ' + qtyInput.value + ' on ' + skuLabel + ' — press Ctrl+Z to undo. Focus returned to Scan box.';
+        toastBanner.classList.remove('hidden');
+        scanInput.focus();
+        scanInput.select();
+      });
+
+      document.getElementById('cancel-btn').addEventListener('click', () => {
+        qtyInput.value = '0';
+        scanInput.focus();
+      });
+
+      // Warehouse keyboard shortcuts inside prototype
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          scanInput.focus();
+          scanInput.select();
+        } else if (e.key === 'F2') {
+          e.preventDefault();
+          qtyInput.focus();
+          qtyInput.select();
+        } else if (e.ctrlKey && e.key === 'Enter') {
+          e.preventDefault();
+          primaryCta.click();
+        } else if (e.key === 'Escape') {
+          toastBanner.classList.add('hidden');
+          scanInput.focus();
+        }
+      });
+
+      applyState();
+    })();
+  </script>
+</body>
+</html>

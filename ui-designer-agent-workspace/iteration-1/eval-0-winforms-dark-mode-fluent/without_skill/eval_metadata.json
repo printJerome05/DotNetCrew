@@ -1,0 +1,12 @@
+{
+  "eval_id": 0,
+  "eval_name": "eval-0-winforms-dark-mode-fluent",
+  "prompt": "Modernize our legacy C# WinForms inventory app (upgraded to .NET 10) with a clean Windows 11 Fluent look and native Dark Mode support, while keeping high-density keyboard entry fast for warehouse clerks. Don't edit the .Designer.cs directly yet—design the token system, AppTheme helper, wireframe, and handoff spec for our desktop engineer.",
+  "assertions": [
+    "Uses Fluent 2 / Windows 11 design tokens (Segoe UI Variable type ramp and 4px/8px/12px spacing scale) stored in a structured tokens.json",
+    "Uses Application.SetColorMode(SystemColorMode.System) before form creation for .NET 10 WinForms dark mode without experimental WFO5001 suppression",
+    "Produces a valid C# WinForms AppTheme.cs helper with semantic light/dark palettes and GDI+ Font disposal guidance (never called inside InitializeComponent)",
+    "Documents all 5 UI states (Populated, Loading, Empty, Validation Error, Submitting), keyboard TabIndex/shortcuts, and a Nielsen 10 heuristics audit",
+    "Runs a WCAG contrast / conformance check verifying >= 4.5:1 body text contrast across themes and produces a clean handoff spec for the desktop engineer without editing .Designer.cs"
+  ]
+}

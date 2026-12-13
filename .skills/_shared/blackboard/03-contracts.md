@@ -7,3 +7,6 @@ _(none active)_
 
 ## API / Service / Presenter Signatures
 _(none active)_
+
+## Design Tokens & Screen Contracts
+_(Populated by `ui-designer-agent`: token source path, generated `tokens.css` / `ThemeTokens.*.xaml` / `AppTheme` paths, density posture, 5-state spec, and keyboard/accessibility hooks)_

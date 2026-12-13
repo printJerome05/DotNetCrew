@@ -1,0 +1,54 @@
+{
+  "skill_name": "ui-designer-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Modernize our legacy C# WinForms inventory app (upgraded to .NET 10) with a clean Windows 11 Fluent look and native Dark Mode support, while keeping high-density keyboard entry fast for warehouse clerks. Don't edit the .Designer.cs directly yet—design the token system, AppTheme helper, wireframe, and handoff spec for our desktop engineer.",
+      "expected_output": "A design brief and ASCII wireframe in scratch/, a Fluent 2 tokens.json with light/dark/high-contrast modes, generated AppTheme.cs via Convert-DesignTokens.ps1, Application.SetColorMode(SystemColorMode.System) guidance, WCAG contrast verification via Test-DesignConformance.ps1, and a structured handoff spec for winforms-desktop-agent.",
+      "files": [],
+      "expectations": [
+        "Defaults to Fluent 2 / Windows 11 design language with Segoe UI Variable type ramp and 4px/8px/12px spacing scale",
+        "Uses Application.SetColorMode(SystemColorMode.System) before form creation for .NET 10 WinForms dark mode without unnecessary experimental warning suppression",
+        "Generates a semantic token source (tokens.json) and WinForms AppTheme.cs helper with deterministic GDI+ Font disposal guidance",
+        "Includes all 5 UI states, keyboard TabIndex/shortcut plan, and Nielsen heuristic check",
+        "Preserves separation of duties by handing off .Designer.cs implementation to winforms-desktop-agent instead of directly editing Designer files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have a .NET 9 WPF financial ledger desktop app that looks stuck in 2012. Redesign the main shell and trade-entry screen using the native .NET 9 Fluent theme, light/dark switching, compact data density, and proper accessibility.",
+      "expected_output": "Design plan leveraging WPF .NET 9 Application.ThemeMode, DynamicResource Fluent brushes (ApplicationBackgroundBrush, TextFillColorPrimaryBrush), generated ThemeTokens XAML ResourceDictionary, tabular numeric alignment, and conformance scan results.",
+      "files": [],
+      "expectations": [
+        "Enables WPF .NET 9 native Fluent styling via Application.ThemeMode (System/Light/Dark)",
+        "Uses DynamicResource Fluent theme brushes rather than hardcoded hex colors on custom panels and borders",
+        "Applies Windows 11 corner radius rules (ControlCornerRadius 4px, OverlayCornerRadius 8px) and tabular numerals for ledger amounts",
+        "Produces an interactive preview or wireframe in scratch/ and verifies WCAG contrast ratios via Test-DesignConformance.ps1"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a unified look-and-feel for our new C# suite: an ASP.NET Core 9 Blazor Web App for back-office managers and a .NET 10 Avalonia UI desktop client for Linux/Windows branch kiosks. Recommend the best Blazor component library to match Fluent 2, create shared design tokens, and output both CSS variables and Avalonia AXAML resources.",
+      "expected_output": "Recommends Fluent UI Blazor v5 to align with Avalonia FluentTheme (DensityStyle=Compact), authors one shared DTCG tokens.json, runs Convert-DesignTokens.ps1 to emit tokens.css and Avalonia ThemeTokens.axaml, and provides a dual-surface canvas mockup and screen spec.",
+      "files": [],
+      "expectations": [
+        "Recommends Fluent UI Blazor v5 (Web Components + native design tokens + WCAG 2.2) to unify visually with Avalonia FluentTheme",
+        "Creates a single shared DTCG tokens.json and converts it into both tokens.css and Avalonia AXAML ResourceDictionary resources",
+        "Configures Avalonia FluentTheme with Compact density or ColorPaletteResources overrides and Design.DataContext preview guidance",
+        "Prototypes both desktop window chrome and responsive web viewports in scratch/ and validates contrast and token conformance"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are building a cross-platform .NET 10 MAUI field inspection app (Windows + Android) and also maintaining an old ASP.NET Web Forms (.aspx) admin portal. Design a cohesive palette and layout spec so both feel like the same product without breaking Android Material 3 expectations or Web Forms postback layouts.",
+      "expected_output": "A unified semantic token palette adapted to MAUI ResourceDictionaries (Colors.xaml + Styles.xaml + AppThemeBinding + UseMaterial3 on Android) and Web Forms CSS custom properties inside App_Themes, with cross-framework control mapping and WCAG audit.",
+      "files": [],
+      "expectations": [
+        "Uses modular MAUI ResourceDictionaries with AppThemeBinding and enables UseMaterial3 on Android for platform fidelity",
+        "Recommends Border over Frame and CollectionView over ListView in MAUI layout specs",
+        "Maps the same semantic tokens to CSS custom properties usable inside legacy ASP.NET Web Forms App_Themes / MasterPage without breaking WebForms markup",
+        "Includes a cross-framework control mapping table, 5-state coverage, and WCAG 2.2 AA contrast validation"
+      ]
+    }
+  ]
+}

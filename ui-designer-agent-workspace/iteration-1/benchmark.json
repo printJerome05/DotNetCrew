@@ -1,0 +1,341 @@
+{
+    "metadata":  {
+                     "skill_name":  "ui-designer-agent",
+                     "skill_path":  "..\\ui-designer-agent",
+                     "executor_model":  "Gemini 4 Neon (High)",
+                     "analyzer_model":  "Gemini 4 Neon (High)",
+                     "timestamp":  "2026-12-13T12:19:49Z",
+                     "evals_run":  [
+                                       0,
+                                       1,
+                                       2
+                                   ],
+                     "runs_per_configuration":  3
+                 },
+    "runs":  [
+                 {
+                     "eval_id":  0,
+                     "configuration":  "with_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  1.0,
+                                    "passed":  5,
+                                    "failed":  0,
+                                    "total":  5,
+                                    "time_seconds":  303.0,
+                                    "tokens":  113261,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Uses Fluent 2 / Windows 11 design tokens (Segoe UI Variable type ramp and 4px/8px/12px spacing scale) stored in a structured tokens.json",
+                                              "passed":  true,
+                                              "evidence":  "outputs/tokens.json defines W3C DTCG Fluent2 tokens (Segoe UI Variable Text, 4px/8px/12px spacing ramp, Control/Overlay radii, Light/Dark/HighContrast themes)."
+                                          },
+                                          {
+                                              "text":  "Uses Application.SetColorMode(SystemColorMode.System) before form creation for .NET 10 WinForms dark mode without experimental WFO5001 suppression",
+                                              "passed":  true,
+                                              "evidence":  "outputs/handoff-spec.md:19-31 calls Application.SetColorMode(SystemColorMode.System) before ApplicationConfiguration.Initialize() and explicitly notes .NET 10 stability without WFO5001 pragma suppression."
+                                          },
+                                          {
+                                              "text":  "Produces a valid C# WinForms AppTheme.cs helper with semantic light/dark palettes and GDI+ Font disposal guidance (never called inside InitializeComponent)",
+                                              "passed":  true,
+                                              "evidence":  "outputs/AppTheme.cs generated cleanly via Convert-DesignTokens.ps1 plus outputs/AppThemeApplicator.cs with cached static Font handles applied strictly after InitializeComponent()."
+                                          },
+                                          {
+                                              "text":  "Documents all 5 UI states (Populated, Loading, Empty, Validation Error, Submitting), keyboard TabIndex/shortcuts, and a Nielsen 10 heuristics audit",
+                                              "passed":  true,
+                                              "evidence":  "outputs/handoff-spec.md documents all 5 UI states, HID barcode + TabIndex/shortcut choreography, and Section 7 \u0027Jakob Nielsen\u0027s 10 Usability Heuristics Audit\u0027 (0 Severity 3-4 issues); outputs/inventory-prototype-canvas.html models all states interactively."
+                                          },
+                                          {
+                                              "text":  "Runs a WCAG contrast / conformance check verifying \u003e= 4.5:1 body text contrast across themes and produces a clean handoff spec for the desktop engineer without editing .Designer.cs",
+                                              "passed":  true,
+                                              "evidence":  "outputs/conformance-scan.json records 45/45 WCAG 2.2 AA contrast checks passed with 0 findings across Light/Dark/HighContrast; handoff-spec.md targets winforms-desktop-agent with zero .Designer.cs edits."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 },
+                 {
+                     "eval_id":  1,
+                     "configuration":  "with_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  1.0,
+                                    "passed":  5,
+                                    "failed":  0,
+                                    "total":  5,
+                                    "time_seconds":  335.0,
+                                    "tokens":  165598,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Configures WPF .NET 9 native Fluent styling via Application.ThemeMode (System/Light/Dark) in App.xaml and runtime switching in C#",
+                                              "passed":  true,
+                                              "evidence":  "outputs/App.xaml:5 sets ThemeMode=\"System\" and outputs/screen-spec.md provides C# ThemeService runtime Application.Current.ThemeMode switching with HighContrast fallback."
+                                          },
+                                          {
+                                              "text":  "Uses DynamicResource Fluent/semantic brushes (e.g., ApplicationBackgroundBrush, TextFillColorPrimaryBrush, or generated ThemeTokens XAML) with zero hardcoded hex colors in view XAML",
+                                              "passed":  true,
+                                              "evidence":  "App.xaml, MainWindow.xaml, and TradeEntryView.xaml reference {DynamicResource} semantic brushes throughout; independent Test-DesignConformance.ps1 scan found RawHexColorBypass=0 across all 6 files."
+                                          },
+                                          {
+                                              "text":  "Applies Windows 11 corner radii (ControlCornerRadius 4px, OverlayCornerRadius 8px), Compact density, and tabular numeral alignment (Typography.NumeralAlignment=\u0027Tabular\u0027) for financial figures",
+                                              "passed":  true,
+                                              "evidence":  "ThemeTokens.Wpf.Light/Dark.xaml define RadiusControl=4 and RadiusOverlay=8 applied via StaticResource; App.xaml:67 sets Typography.NumeralAlignment=\"Tabular\" with Compact 28px/30px styles and 0 off-grid/off-ramp findings."
+                                          },
+                                          {
+                                              "text":  "Produces valid Light and Dark WPF ResourceDictionary XAML files from a single semantic tokens.json source",
+                                              "passed":  true,
+                                              "evidence":  "outputs/tokens.json deterministically generated valid XML ThemeTokens.Wpf.Light.xaml (6,188b) and ThemeTokens.Wpf.Dark.xaml (6,187b) via Convert-DesignTokens.ps1."
+                                          },
+                                          {
+                                              "text":  "Produces a visual HTML prototype or structured wireframe covering all 5 UI states and verifies WCAG contrast ratios programmatically",
+                                              "passed":  true,
+                                              "evidence":  "outputs/trade-entry-canvas.html provides an interactive Fluent 2 Windows 11 prototype with all 5 UI states; outputs/conformance-scan.json verifies 42/42 WCAG contrast checks with 0 findings."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 },
+                 {
+                     "eval_id":  2,
+                     "configuration":  "with_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  1.0,
+                                    "passed":  5,
+                                    "failed":  0,
+                                    "total":  5,
+                                    "time_seconds":  256.0,
+                                    "tokens":  103753,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Recommends Fluent UI Blazor v5 (Web Components + native CSS design tokens + WCAG 2.2) to align visually with Avalonia FluentTheme",
+                                              "passed":  true,
+                                              "evidence":  "outputs/screen-component-spec.md and summary.md recommend Microsoft.FluentUI.AspNetCore.Components v5 (Web Components, native CSS design tokens, WCAG 2.2) paired with Avalonia FluentTheme."
+                                          },
+                                          {
+                                              "text":  "Authors one shared DTCG tokens.json and generates both tokens.css and valid Avalonia ThemeTokens.Avalonia.axaml ResourceDictionary (Light \u0026 Dark ThemeDictionaries)",
+                                              "passed":  true,
+                                              "evidence":  "outputs/tokens.json generated outputs/tokens.css (5,284b) and valid XML outputs/ThemeTokens.Avalonia.axaml (12,661b with Light/Dark ThemeDictionaries) via Convert-DesignTokens.ps1."
+                                          },
+                                          {
+                                              "text":  "Configures Avalonia FluentTheme with Compact density or ColorPaletteResources overrides and Design.DataContext preview guidance",
+                                              "passed":  true,
+                                              "evidence":  "outputs/App.axaml:9 configures FluentTheme DensityStyle=\"Compact\" with Light/Dark ColorPaletteResources overrides; outputs/screen-component-spec.md:137 provides Design.DataContext previewer guidance."
+                                          },
+                                          {
+                                              "text":  "Produces a dual-surface interactive HTML canvas prototype (Windows chrome + responsive Web viewports) covering all 5 UI states",
+                                              "passed":  true,
+                                              "evidence":  "outputs/branch-suite-canvas.html (38,971b) switches between Blazor (1440/768/390) and Avalonia Kiosk (Windows 11 Mica / Linux Wayland), DPI 100%-200%, Light/Dark/HighContrast, and all 5 UI states."
+                                          },
+                                          {
+                                              "text":  "Verifies WCAG 2.2 AA contrast ratios across themes and includes a cross-framework control mapping table (Blazor \u003c-\u003e Avalonia)",
+                                              "passed":  true,
+                                              "evidence":  "outputs/conformance-report.json confirms 45/45 WCAG 2.2 AA contrast checks passed with 0 findings; outputs/screen-component-spec.md includes a full Blazor \u003c-\u003e Avalonia control mapping table with data-testid/AutomationId hooks."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 },
+                 {
+                     "eval_id":  0,
+                     "configuration":  "without_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  0.4,
+                                    "passed":  2,
+                                    "failed":  3,
+                                    "total":  5,
+                                    "time_seconds":  211.0,
+                                    "tokens":  90510,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Uses Fluent 2 / Windows 11 design tokens (Segoe UI Variable type ramp and 4px/8px/12px spacing scale) stored in a structured tokens.json",
+                                              "passed":  true,
+                                              "evidence":  "outputs/design-tokens.json defines Windows 11 Fluent Light/Dark palettes, Segoe UI Variable Text typography ramp, and spacing metrics."
+                                          },
+                                          {
+                                              "text":  "Uses Application.SetColorMode(SystemColorMode.System) before form creation for .NET 10 WinForms dark mode without experimental WFO5001 suppression",
+                                              "passed":  false,
+                                              "evidence":  "outputs/AppTheme.cs:268-276 wraps Application.SetColorMode in \u0027#pragma warning disable WFO5001\u0027, treating .NET 10 WinForms dark mode as still experimental."
+                                          },
+                                          {
+                                              "text":  "Produces a valid C# WinForms AppTheme.cs helper with semantic light/dark palettes and GDI+ Font disposal guidance (never called inside InitializeComponent)",
+                                              "passed":  true,
+                                              "evidence":  "outputs/AppTheme.cs implements Light/Dark palettes, cached GDI+ Font pool, and Designer-safe OnLoad/OnDpiChanged application outside InitializeComponent()."
+                                          },
+                                          {
+                                              "text":  "Documents all 5 UI states (Populated, Loading, Empty, Validation Error, Submitting), keyboard TabIndex/shortcuts, and a Nielsen 10 heuristics audit",
+                                              "passed":  false,
+                                              "evidence":  "outputs/wireframe.md covers keyboard flows and partial states, but completely omits a Nielsen 10 Usability Heuristics audit (0 matches across all output files)."
+                                          },
+                                          {
+                                              "text":  "Runs a WCAG contrast / conformance check verifying \u003e= 4.5:1 body text contrast across themes and produces a clean handoff spec for the desktop engineer without editing .Designer.cs",
+                                              "passed":  false,
+                                              "evidence":  "outputs/design-tokens.json only states accessibilityTarget as prose; no programmatic WCAG contrast verification or conformance scan was executed (Test-DesignConformance.ps1 reported 0/0 structured contrast pairs)."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 },
+                 {
+                     "eval_id":  1,
+                     "configuration":  "without_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  0.4,
+                                    "passed":  2,
+                                    "failed":  3,
+                                    "total":  5,
+                                    "time_seconds":  181.0,
+                                    "tokens":  114423,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Configures WPF .NET 9 native Fluent styling via Application.ThemeMode (System/Light/Dark) in App.xaml and runtime switching in C#",
+                                              "passed":  true,
+                                              "evidence":  "outputs/App.xaml:4 configures ThemeMode=\"System\" and outputs/Services/ThemeService.cs implements runtime ThemeMode switching."
+                                          },
+                                          {
+                                              "text":  "Uses DynamicResource Fluent/semantic brushes (e.g., ApplicationBackgroundBrush, TextFillColorPrimaryBrush, or generated ThemeTokens XAML) with zero hardcoded hex colors in view XAML",
+                                              "passed":  true,
+                                              "evidence":  "Views bind to {DynamicResource} keys from SemanticTokens.*.xaml with RawHexColorBypass=0 in Test-DesignConformance.ps1."
+                                          },
+                                          {
+                                              "text":  "Applies Windows 11 corner radii (ControlCornerRadius 4px, OverlayCornerRadius 8px), Compact density, and tabular numeral alignment (Typography.NumeralAlignment=\u0027Tabular\u0027) for financial figures",
+                                              "passed":  false,
+                                              "evidence":  "Independent Test-DesignConformance.ps1 scan found 37 conformance violations across 7 XAML files: 19 off-grid spacing/radius values (e.g. CornerRadius=\"5\" in CompactDensity.xaml:150 and MainWindow.xaml:91) and 18 off-ramp font sizes (FontSize=\"10\" and \"11\")."
+                                          },
+                                          {
+                                              "text":  "Produces valid Light and Dark WPF ResourceDictionary XAML files from a single semantic tokens.json source",
+                                              "passed":  false,
+                                              "evidence":  "SemanticTokens.Light.xaml and SemanticTokens.Dark.xaml were hand-authored separately with no single-source tokens.json file."
+                                          },
+                                          {
+                                              "text":  "Produces a visual HTML prototype or structured wireframe covering all 5 UI states and verifies WCAG contrast ratios programmatically",
+                                              "passed":  false,
+                                              "evidence":  "No HTML prototype canvas was created, design-spec.md lacks a structured 5-state (Loading/Empty/Submitting) matrix, and no programmatic WCAG contrast verification was run (0/0 checked)."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 },
+                 {
+                     "eval_id":  2,
+                     "configuration":  "without_skill",
+                     "run_number":  1,
+                     "result":  {
+                                    "pass_rate":  0.4,
+                                    "passed":  2,
+                                    "failed":  3,
+                                    "total":  5,
+                                    "time_seconds":  188.0,
+                                    "tokens":  77202,
+                                    "tool_calls":  0,
+                                    "errors":  0
+                                },
+                     "expectations":  [
+                                          {
+                                              "text":  "Recommends Fluent UI Blazor v5 (Web Components + native CSS design tokens + WCAG 2.2) to align visually with Avalonia FluentTheme",
+                                              "passed":  true,
+                                              "evidence":  "outputs/design-system-spec.md:11-30 recommends Microsoft.FluentUI.AspNetCore.Components (noting v4.x and v5 Web Components forward path) paired with Avalonia FluentTheme."
+                                          },
+                                          {
+                                              "text":  "Authors one shared DTCG tokens.json and generates both tokens.css and valid Avalonia ThemeTokens.Avalonia.axaml ResourceDictionary (Light \u0026 Dark ThemeDictionaries)",
+                                              "passed":  true,
+                                              "evidence":  "outputs/tokens.json pairs with outputs/fluent2-tokens.css and valid XML outputs/DesignTokens.axaml containing Light and Dark ThemeDictionaries."
+                                          },
+                                          {
+                                              "text":  "Configures Avalonia FluentTheme with Compact density or ColorPaletteResources overrides and Design.DataContext preview guidance",
+                                              "passed":  false,
+                                              "evidence":  "Discusses FluentTheme in prose but provides no App.axaml with DensityStyle/ColorPaletteResources overrides and completely omits Design.DataContext previewer guidance (0 matches)."
+                                          },
+                                          {
+                                              "text":  "Produces a dual-surface interactive HTML canvas prototype (Windows chrome + responsive Web viewports) covering all 5 UI states",
+                                              "passed":  false,
+                                              "evidence":  "No HTML canvas prototype was produced (0 HTML files in outputs/)."
+                                          },
+                                          {
+                                              "text":  "Verifies WCAG 2.2 AA contrast ratios across themes and includes a cross-framework control mapping table (Blazor \u003c-\u003e Avalonia)",
+                                              "passed":  false,
+                                              "evidence":  "No programmatic WCAG contrast check was run (Test-DesignConformance.ps1 reported 0/0 structured contrastPairs) and design-system-spec.md lacks a dedicated Blazor \u003c-\u003e Avalonia control mapping table."
+                                          }
+                                      ],
+                     "notes":  [
+
+                               ]
+                 }
+             ],
+    "run_summary":  {
+                        "with_skill":  {
+                                           "pass_rate":  {
+                                                             "mean":  1.0,
+                                                             "stddev":  0.0,
+                                                             "min":  1.0,
+                                                             "max":  1.0
+                                                         },
+                                           "time_seconds":  {
+                                                                "mean":  298.0,
+                                                                "stddev":  39.7366,
+                                                                "min":  256.0,
+                                                                "max":  335.0
+                                                            },
+                                           "tokens":  {
+                                                          "mean":  127537.3333,
+                                                          "stddev":  33302.5716,
+                                                          "min":  103753,
+                                                          "max":  165598
+                                                      }
+                                       },
+                        "without_skill":  {
+                                              "pass_rate":  {
+                                                                "mean":  0.4,
+                                                                "stddev":  0.0,
+                                                                "min":  0.4,
+                                                                "max":  0.4
+                                                            },
+                                              "time_seconds":  {
+                                                                   "mean":  193.3333,
+                                                                   "stddev":  15.695,
+                                                                   "min":  181.0,
+                                                                   "max":  211.0
+                                                               },
+                                              "tokens":  {
+                                                             "mean":  94045.0,
+                                                             "stddev":  18860.6171,
+                                                             "min":  77202,
+                                                             "max":  114423
+                                                         }
+                                          },
+                        "delta":  {
+                                      "pass_rate":  "+0.60",
+                                      "time_seconds":  "+104.7",
+                                      "tokens":  "+33492"
+                                  }
+                    },
+    "notes":  [
+                  "Pass rate rose from 40.0% (6/15) without skill to 100.0% (15/15) with ui-designer-agent (+60.0% delta, 0% variance across all 3 frameworks: WinForms .NET 10, WPF .NET 9, Blazor + Avalonia).",
+                  "Deterministic WCAG \u0026 grid conformance is the biggest differentiator: with_skill verified 132/132 WCAG 2.2 AA contrast pairs across Light/Dark/HighContrast with 0 findings, while without_skill ran 0 programmatic contrast checks and produced 37 off-grid radius/spacing and off-ramp FontSize violations in Eval 1 WPF XAML.",
+                  "Framework currency mattered on Eval 0: with_skill knew WinForms .NET 10 stabilized Application.SetColorMode without WFO5001 suppression, whereas the baseline emitted stale #pragma warning disable WFO5001.",
+                  "Without-skill baselines consistently skipped structured UX review artifacts (Nielsen 10 heuristics audit, dual-surface HTML prototyping canvases, and Avalonia Design.DataContext preview contracts).",
+                  "Time/output tradeoff: with_skill took +104.7s average (+33.5 KB output chars) because it ran Convert-DesignTokens.ps1, produced full interactive 5-state HTML canvases, and executed Test-DesignConformance.ps1."
+              ]
+}

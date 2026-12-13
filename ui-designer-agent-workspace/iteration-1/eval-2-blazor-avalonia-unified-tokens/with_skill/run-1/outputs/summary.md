@@ -1,0 +1,25 @@
+## UI Design Delivery Summary (`ui-designer-agent`)
+
+- **Design Language & Density:** `Fluent 2 / Windows 11` — Dual-posture density (`Standard` default for ASP.NET Core 9 Blazor Web back-office managers; `Compact` default for `.NET 10` Avalonia UI Linux/Windows branch kiosks)
+- **Target Frameworks Covered:**
+  - **Web:** ASP.NET Core 9 Blazor Web App (`net9.0`) using **Fluent UI Blazor v5** (`Microsoft.FluentUI.AspNetCore.Components`)
+  - **Desktop:** `.NET 10` Avalonia UI (`net10.0`) on Linux (Wayland/X11) and Windows 11 using native **`FluentTheme`** (`DensityStyle="Compact"`) + `ColorPaletteResources`
+- **Recommended Blazor Component Library:** **Fluent UI Blazor v5 (`Microsoft.FluentUI.AspNetCore.Components`)**
+  - Matches Avalonia's built-in `FluentTheme` out of the box (4px control / 8px overlay corner radii, Fluent 2 typography ramp, neutral layering, focus rings) without Material overrides.
+  - Exposes W3C Web Components + native CSS design tokens that bridge directly from our generated `tokens.css`, delivering WCAG 2.2 AA compliance and low Blazor circuit overhead.
+  - Compared against MudBlazor (Material-shaped, requires heavy visual overrides for Fluent parity), Radzen.Blazor (strong CRUD grids, divergent styling grammar), and Bootstrap/Tailwind + QuickGrid (requires building drawers, dialogs, and comboboxes manually).
+- **Design Artifacts Produced:**
+  - Single-Source W3C DTCG Tokens: [tokens.json](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/tokens.json)
+  - Generated Web CSS Variables (Light / Dark / High Contrast / Compact): [tokens.css](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/tokens.css)
+  - Generated Avalonia AXAML ResourceDictionary (`ThemeDictionaries` Light/Dark + CornerRadii): [ThemeTokens.Avalonia.axaml](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/ThemeTokens.Avalonia.axaml)
+  - Avalonia Theme Root Snippet (`FluentTheme`, `ColorPaletteResources`, cross-platform Linux/Windows font fallback, semantic class styles): [App.axaml](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/App.axaml)
+  - Dual-Surface Interactive Prototype Canvas (Blazor 1440/768/390 + Avalonia Windows 11 & Linux Wayland + DPI 100%–200% + Light/Dark/High-Contrast + 5 UI States + Interactive Inspector Drawer): [branch-suite-canvas.html](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/branch-suite-canvas.html)
+  - Screen & Component Spec (Brief, Library Decision Matrix, Blazor <-> Avalonia Component Map, `Design.DataContext` & Fluent Bridge Snippets, 5-State Matrix, Keyboard Map, Nielsen 10 Audit): [screen-component-spec.md](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/screen-component-spec.md)
+  - Conformance Scan Report: [conformance-report.json](file:///c:/Users/Jerome/.agents/skills/DotNetCrew/ui-designer-agent-workspace/iteration-1/eval-2-blazor-avalonia-unified-tokens/with_skill/outputs/conformance-report.json)
+- **Heuristic & Conformance Audit:**
+  - **Nielsen 10 Heuristics:** `0` Severity 3–4 findings (all 10 heuristics verified at Severity `0`, covering offline sync visibility, domain vocabulary, Escape focus restoration, shortcut parity, and actionable error recovery).
+  - **`Test-DesignConformance.ps1`:** **PASS** — `4` files scanned (`tokens.json`, `tokens.css`, `ThemeTokens.Avalonia.axaml`, `App.axaml`), **`45 / 45` WCAG 2.2 AA contrast pairs passed** across Light, Dark, and High Contrast themes, **`0` total findings** (`0` `ContrastRatioFailure`, `0` `RawHexColorBypass`, `0` `OffGridSpacingOrRadius`, `0` `OffRampFontSize`).
+- **Next Engineering Handoff:**
+  - **ASP.NET Core 9 Blazor Web App:** Hand off `tokens.css`, `fluent-bridge.css` mapping, `branch-suite-canvas.html`, and `screen-component-spec.md` to `web-frontend-agent` (Pod 05) for Fluent UI Blazor v5 component wiring, render-mode discipline, and antiforgery verification.
+  - **.NET 10 Avalonia UI Kiosk:** Apply `ThemeTokens.Avalonia.axaml` and `App.axaml` directly in the cross-platform XAML project with `Design.DataContext` viewmodels and virtualized `DataGrid` `*` row layouts, then verify `dotnet build` and Linux/Windows DPI scaling.
+  - **Automated Testing:** Hand off stable `data-testid` and `AutomationProperties.AutomationId` contracts to `qa-testing-agent` (Pod 08).

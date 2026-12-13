@@ -1,0 +1,58 @@
+{
+    "expectations":  [
+                         {
+                             "text":  "Recommends Fluent UI Blazor v5 (Web Components + native CSS design tokens + WCAG 2.2) to align visually with Avalonia FluentTheme",
+                             "passed":  true,
+                             "evidence":  "outputs/screen-component-spec.md and summary.md recommend Microsoft.FluentUI.AspNetCore.Components v5 (Web Components, native CSS design tokens, WCAG 2.2) paired with Avalonia FluentTheme."
+                         },
+                         {
+                             "text":  "Authors one shared DTCG tokens.json and generates both tokens.css and valid Avalonia ThemeTokens.Avalonia.axaml ResourceDictionary (Light \u0026 Dark ThemeDictionaries)",
+                             "passed":  true,
+                             "evidence":  "outputs/tokens.json generated outputs/tokens.css (5,284b) and valid XML outputs/ThemeTokens.Avalonia.axaml (12,661b with Light/Dark ThemeDictionaries) via Convert-DesignTokens.ps1."
+                         },
+                         {
+                             "text":  "Configures Avalonia FluentTheme with Compact density or ColorPaletteResources overrides and Design.DataContext preview guidance",
+                             "passed":  true,
+                             "evidence":  "outputs/App.axaml:9 configures FluentTheme DensityStyle=\"Compact\" with Light/Dark ColorPaletteResources overrides; outputs/screen-component-spec.md:137 provides Design.DataContext previewer guidance."
+                         },
+                         {
+                             "text":  "Produces a dual-surface interactive HTML canvas prototype (Windows chrome + responsive Web viewports) covering all 5 UI states",
+                             "passed":  true,
+                             "evidence":  "outputs/branch-suite-canvas.html (38,971b) switches between Blazor (1440/768/390) and Avalonia Kiosk (Windows 11 Mica / Linux Wayland), DPI 100%-200%, Light/Dark/HighContrast, and all 5 UI states."
+                         },
+                         {
+                             "text":  "Verifies WCAG 2.2 AA contrast ratios across themes and includes a cross-framework control mapping table (Blazor \u003c-\u003e Avalonia)",
+                             "passed":  true,
+                             "evidence":  "outputs/conformance-report.json confirms 45/45 WCAG 2.2 AA contrast checks passed with 0 findings; outputs/screen-component-spec.md includes a full Blazor \u003c-\u003e Avalonia control mapping table with data-testid/AutomationId hooks."
+                         }
+                     ],
+    "summary":  {
+                    "passed":  5,
+                    "failed":  0,
+                    "total":  5,
+                    "pass_rate":  1.0
+                },
+    "timing":  {
+                   "executor_duration_seconds":  256.0,
+                   "total_duration_seconds":  256.0
+               },
+    "claims":  [
+                   {
+                       "claim":  "45/45 WCAG 2.2 AA contrast checks passed with 0 conformance findings across 4 files",
+                       "type":  "factual",
+                       "verified":  true,
+                       "evidence":  "Independent re-run of Test-DesignConformance.ps1 on outputs/ confirmed files=4, totalFindings=0, contrast=45/45."
+                   }
+               ],
+    "eval_feedback":  {
+                          "suggestions":  [
+
+                                          ],
+                          "overall":  "Full cross-surface parity verified end-to-end across Blazor and Avalonia."
+                      },
+    "execution_metrics":  {
+                              "output_chars":  103753,
+                              "errors_encountered":  0,
+                              "total_tool_calls":  0
+                          }
+}

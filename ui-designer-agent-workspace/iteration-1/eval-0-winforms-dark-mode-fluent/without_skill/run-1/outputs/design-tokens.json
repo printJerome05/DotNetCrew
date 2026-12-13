@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "name": "Warehouse Inventory WinForms Fluent Theme",
+    "version": "1.0.0",
+    "platform": "Windows 11 / .NET 10 WinForms",
+    "designLanguage": "Windows 11 Fluent (High-Density Operational)",
+    "accessibilityTarget": "WCAG 2.1 AA (>= 4.5:1 normal text, >= 3:1 UI borders/icons)"
+  },
+  "color": {
+    "light": {
+      "surface": {
+        "canvas": "#F3F3F3",
+        "layerPrimary": "#FFFFFF",
+        "layerSecondary": "#F9F9F9",
+        "layerTertiary": "#EFEFEF",
+        "commandBar": "#F6F6F6",
+        "statusBar": "#EBEBEB",
+        "input": "#FFFFFF",
+        "inputDisabled": "#F5F5F5",
+        "gridHeader": "#F4F5F7",
+        "gridRowEven": "#FFFFFF",
+        "gridRowOdd": "#F8F9FA",
+        "gridRowHover": "#EEF4FB",
+        "gridRowSelected": "#CCE4F7",
+        "gridRowSelectedInactive": "#E5E5E5"
+      },
+      "text": {
+        "primary": "#1A1A1A",
+        "secondary": "#5C5C5C",
+        "tertiary": "#767676",
+        "disabled": "#A0A0A0",
+        "onAccent": "#FFFFFF",
+        "onSelection": "#001A33",
+        "link": "#005FB8"
+      },
+      "border": {
+        "subtle": "#E5E5E5",
+        "default": "#D1D1D1",
+        "strong": "#8A8A8A",
+        "inputBottom": "#868686",
+        "focusRing": "#005FB8",
+        "gridLine": "#E6E8EB",
+        "divider": "#E0E0E0"
+      },
+      "accent": {
+        "default": "#005FB8",
+        "hover": "#1975C5",
+        "pressed": "#004C94",
+        "subtleFill": "#EBF3FC"
+      },
+      "semantic": {
+        "successBg": "#DFF6DD",
+        "successFg": "#0F5E1A",
+        "successBorder": "#9FD89F",
+        "warningBg": "#FFF4CE",
+        "warningFg": "#7A5200",
+        "warningBorder": "#F2D06B",
+        "dangerBg": "#FDE7E9",
+        "dangerFg": "#A4262C",
+        "dangerBorder": "#F1A7AE",
+        "infoBg": "#EBF3FC",
+        "infoFg": "#004E8C",
+        "infoBorder": "#A6C8EC"
+      },
+      "control": {
+        "buttonBg": "#FBFBFB",
+        "buttonHover": "#F3F3F3",
+        "buttonPressed": "#EAEAEA",
+        "buttonBorder": "#CFCFCF",
+        "scrollbarTrack": "#F3F3F3",
+        "scrollbarThumb": "#C2C2C2"
+      }
+    },
+    "dark": {
+      "surface": {
+        "canvas": "#202020",
+        "layerPrimary": "#2B2B2B",
+        "layerSecondary": "#262626",
+        "layerTertiary": "#1C1C1C",
+        "commandBar": "#252525",
+        "statusBar": "#1A1A1A",
+        "input": "#2D2D2D",
+        "inputDisabled": "#242424",
+        "gridHeader": "#252526",
+        "gridRowEven": "#202020",
+        "gridRowOdd": "#252526",
+        "gridRowHover": "#2E343D",
+        "gridRowSelected": "#1E3A5F",
+        "gridRowSelectedInactive": "#333333"
+      },
+      "text": {
+        "primary": "#F3F3F3",
+        "secondary": "#C5C5C5",
+        "tertiary": "#9A9A9A",
+        "disabled": "#6D6D6D",
+        "onAccent": "#000000",
+        "onSelection": "#FFFFFF",
+        "link": "#60CDFF"
+      },
+      "border": {
+        "subtle": "#333333",
+        "default": "#434343",
+        "strong": "#757575",
+        "inputBottom": "#9A9A9A",
+        "focusRing": "#60CDFF",
+        "gridLine": "#323234",
+        "divider": "#383838"
+      },
+      "accent": {
+        "default": "#60CDFF",
+        "hover": "#7DD7FF",
+        "pressed": "#42B8EE",
+        "subtleFill": "#1B2E40"
+      },
+      "semantic": {
+        "successBg": "#1C3522",
+        "successFg": "#6CCB5F",
+        "successBorder": "#2F5E39",
+        "warningBg": "#3D3115",
+        "warningFg": "#FCE100",
+        "warningBorder": "#6E581E",
+        "dangerBg": "#442024",
+        "dangerFg": "#FF99A4",
+        "dangerBorder": "#7A343B",
+        "infoBg": "#1B2E40",
+        "infoFg": "#60CDFF",
+        "infoBorder": "#2C4F6E"
+      },
+      "control": {
+        "buttonBg": "#323232",
+        "buttonHover": "#3B3B3B",
+        "buttonPressed": "#2A2A2A",
+        "buttonBorder": "#474747",
+        "scrollbarTrack": "#202020",
+        "scrollbarThumb": "#5A5A5A"
+      }
+    }
+  },
+  "typography": {
+    "families": {
+      "uiPrimary": "Segoe UI Variable Text",
+      "uiDisplay": "Segoe UI Variable Display",
+      "uiFallback": "Segoe UI",
+      "monoSku": "Cascadia Mono",
+      "monoFallback": "Consolas"
+    },
+    "scalePt": {
+      "caption": { "size": 8.25, "weight": "Regular", "usage": "Status bar, shortcut hints, metadata" },
+      "bodyCompact": { "size": 9.0, "weight": "Regular", "usage": "Default controls, DataGridView cells (warehouse compact)" },
+      "bodyStrong": { "size": 9.0, "weight": "Semibold", "usage": "Grid headers, active labels, key totals" },
+      "subtitle": { "size": 10.5, "weight": "Semibold", "usage": "Panel/group headers, inspector title" },
+      "title": { "size": 13.5, "weight": "Semibold", "usage": "Screen header / modal dialog title" },
+      "kpiValue": { "size": 15.0, "weight": "Bold", "usage": "Compact KPI badges (On Hand, Low Stock)" },
+      "monoCell": { "size": 9.0, "weight": "Regular", "usage": "SKU codes, bin locations, barcodes, quantities" }
+    }
+  },
+  "density": {
+    "warehouseCompact": {
+      "description": "Default mode for keyboard-heavy warehouse clerks maximizing visible rows and scan throughput",
+      "gridRowHeightPx": 24,
+      "gridHeaderHeightPx": 28,
+      "inputHeightPx": 26,
+      "buttonHeightPx": 28,
+      "toolbarHeightPx": 34,
+      "statusBarHeightPx": 24,
+      "panelPaddingPx": 8,
+      "controlGapPx": 6,
+      "sectionGapPx": 10,
+      "cellPaddingPx": { "horizontal": 6, "vertical": 2 }
+    },
+    "standard": {
+      "description": "Touch-friendly / supervisor review mode with extra breathing room",
+      "gridRowHeightPx": 32,
+      "gridHeaderHeightPx": 34,
+      "inputHeightPx": 32,
+      "buttonHeightPx": 32,
+      "toolbarHeightPx": 40,
+      "statusBarHeightPx": 28,
+      "panelPaddingPx": 12,
+      "controlGapPx": 8,
+      "sectionGapPx": 16,
+      "cellPaddingPx": { "horizontal": 10, "vertical": 4 }
+    }
+  },
+  "shape": {
+    "windowCornerPreference": "Round",
+    "controlCornerRadiusPx": 4,
+    "cardCornerRadiusPx": 6,
+    "focusBorderWidthPx": 2,
+    "accentUnderlineWidthPx": 2
+  },
+  "keyboard": {
+    "globalShortcuts": {
+      "Ctrl+K": "Focus Quick SKU / Barcode Search bar",
+      "F2": "Begin inline edit on selected grid cell (Quantity / Bin)",
+      "F3": "Jump to Scan / Quick-Receive strip",
+      "F4": "Toggle Stock Detail / History right drawer",
+      "F5": "Refresh inventory data from server",
+      "F6": "Cycle focus regions (Toolbar -> Scan Strip -> Grid -> Inspector)",
+      "F8": "Toggle Compact / Standard density",
+      "F9": "Cycle Light / Dark / System theme",
+      "Ctrl+N": "New SKU / Receive Stock entry",
+      "Ctrl+S": "Commit pending batch adjustments",
+      "Ctrl+Shift+A": "Quick Stock Adjustment (+/-) for selected SKU",
+      "Ctrl+F": "Open/focus column filter row",
+      "Alt+L": "Filter: Low Stock & Out-of-Stock only",
+      "Esc": "Cancel inline edit or clear active search filter"
+    },
+    "gridNavigation": {
+      "Enter": "Commit cell edit and advance to next editable column or next row (configurable for scanner CR)",
+      "Tab": "Move to next editable cell; Shift+Tab moves to previous",
+      "PlusKey": "Quick +1 quantity on selected row (when not editing text)",
+      "MinusKey": "Quick -1 quantity on selected row (when not editing text)"
+    }
+  }
+}

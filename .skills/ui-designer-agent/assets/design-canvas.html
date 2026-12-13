@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="standard" data-surface="windows">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DotNetCrew UI Designer Canvas — Windows &amp; Web Prototyping Studio</title>
+  <style>
+    :root {
+      --font-base: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', monospace;
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-s-nudge: 6px;
+      --space-s: 8px;
+      --space-m-nudge: 10px;
+      --space-m: 12px;
+      --space-l: 16px;
+      --space-xl: 20px;
+      --space-xxl: 24px;
+      --radius-none: 0px;
+      --radius-control: 4px;
+      --radius-overlay: 8px;
+      --control-height: 32px;
+      --row-height: 40px;
+      --container-pad: 16px;
+
+      --color-bg-1: #FFFFFF;
+      --color-bg-2: #F5F5F5;
+      --color-bg-3: #EBEBEB;
+      --color-bg-elevated: #FFFFFF;
+      --color-fg-1: #242424;
+      --color-fg-2: #5C5C5C;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #8A8A8A;
+      --color-stroke-2: #E0E0E0;
+      --color-focus: #0F6CBD;
+      --color-brand: #0F6CBD;
+      --color-brand-hover: #115EA3;
+      --color-success-bg: #DFF6DD;
+      --color-success-fg: #0E700E;
+      --color-warning-bg: #FFF4CE;
+      --color-warning-fg: #7A4E00;
+      --color-danger-bg: #FDE7E9;
+      --color-danger-fg: #B10E1C;
+      --color-info-bg: #EBF3FC;
+      --color-info-fg: #0F548C;
+      --mica-tint: linear-gradient(135deg, rgba(15, 108, 189, 0.06), rgba(245, 245, 245, 0.96));
+    }
+
+    html[data-theme="dark"] {
+      --color-bg-1: #1F1F1F;
+      --color-bg-2: #292929;
+      --color-bg-3: #141414;
+      --color-bg-elevated: #2E2E2E;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #C7C7C7;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #757575;
+      --color-stroke-2: #3D3D3D;
+      --color-focus: #479EF5;
+      --color-brand: #115EA3;
+      --color-brand-hover: #0F6CBD;
+      --color-success-bg: #133117;
+      --color-success-fg: #77D97B;
+      --color-warning-bg: #3A2B07;
+      --color-warning-fg: #FCE100;
+      --color-danger-bg: #3F1317;
+      --color-danger-fg: #F48C94;
+      --color-info-bg: #102B42;
+      --color-info-fg: #7DC0FF;
+      --mica-tint: linear-gradient(135deg, rgba(71, 158, 245, 0.08), rgba(31, 31, 31, 0.97));
+    }
+
+    html[data-theme="highContrast"] {
+      --color-bg-1: #000000;
+      --color-bg-2: #000000;
+      --color-bg-3: #000000;
+      --color-bg-elevated: #000000;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #FFFF00;
+      --color-fg-on-brand: #000000;
+      --color-stroke-1: #FFFFFF;
+      --color-stroke-2: #FFFFFF;
+      --color-focus: #FFFF00;
+      --color-brand: #1AEBFF;
+      --color-brand-hover: #FFFF00;
+      --color-success-bg: #000000;
+      --color-success-fg: #3FF23F;
+      --color-warning-bg: #000000;
+      --color-warning-fg: #FFFF00;
+      --color-danger-bg: #000000;
+      --color-danger-fg: #FF7A85;
+      --color-info-bg: #000000;
+      --color-info-fg: #1AEBFF;
+      --mica-tint: #000000;
+    }
+
+    html[data-density="compact"] {
+      --control-height: 28px;
+      --row-height: 32px;
+      --container-pad: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-base);
+      font-size: 14px;
+      line-height: 20px;
+      background: var(--color-bg-3);
+      color: var(--color-fg-1);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    /* Studio Toolbar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-s) var(--space-l);
+      background: var(--color-bg-1);
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    .studio-bar__title {
+      font-weight: 600;
+      margin-right: auto;
+    }
+    .studio-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 12px;
+      color: var(--color-fg-2);
+    }
+    .studio-control select {
+      height: 28px;
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Stage Wrapper */
+    .stage {
+      padding: var(--space-xxl);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 52px);
+      overflow-x: auto;
+    }
+
+    .frame-shell {
+      width: 1180px;
+      max-width: 100%;
+      background: var(--color-bg-1);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-overlay);
+      overflow: hidden;
+      transform-origin: top center;
+    }
+
+    html[data-surface="web-1440"] .frame-shell { width: 1440px; }
+    html[data-surface="web-768"] .frame-shell { width: 768px; }
+    html[data-surface="web-390"] .frame-shell { width: 390px; }
+
+    /* Windows 11 Chrome Title Bar */
+    .win-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding-left: var(--space-m);
+      background: var(--mica-tint);
+      border-bottom: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    html[data-surface^="web-"] .win-titlebar { display: none; }
+
+    .win-caption-buttons {
+      display: flex;
+      height: 100%;
+    }
+    .win-caption-btn {
+      width: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--color-fg-1);
+      font-size: 12px;
+      cursor: default;
+    }
+
+    /* App Layout */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      min-height: 620px;
+      background: var(--mica-tint);
+    }
+    html[data-surface="web-768"] .app-grid { grid-template-columns: 60px 1fr; }
+    html[data-surface="web-390"] .app-grid { grid-template-columns: 1fr; }
+
+    .nav-rail {
+      padding: var(--space-m) var(--space-s);
+      border-right: 1px solid var(--color-stroke-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    html[data-surface="web-390"] .nav-rail {
+      flex-direction: row;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-stroke-2);
+      overflow-x: auto;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      padding: var(--space-s) var(--space-m);
+      border-radius: var(--radius-control);
+      color: var(--color-fg-1);
+      text-decoration: none;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .nav-item[aria-current="page"] {
+      background: var(--color-bg-1);
+      font-weight: 600;
+      border: 1px solid var(--color-stroke-2);
+      box-shadow: inset 3px 0 0 var(--color-brand);
+    }
+    html[data-surface="web-768"] .nav-item span { display: none; }
+
+    .workspace {
+      background: var(--color-bg-1);
+      padding: var(--container-pad) var(--space-xxl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-l);
+    }
+    html[data-surface="web-390"] .workspace { padding: var(--space-m); }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 600;
+    }
+    .page-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--color-fg-2);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-s);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+    }
+    .input, .select {
+      height: var(--control-height);
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn {
+      height: var(--control-height);
+      padding: 0 var(--space-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-stroke-1);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: var(--color-fg-on-brand);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-brand-hover);
+      border-color: var(--color-brand-hover);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: var(--space-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-danger-fg);
+      background: var(--color-danger-bg);
+      color: var(--color-danger-fg);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-overlay);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      height: var(--row-height);
+      padding: 0 var(--space-m);
+      text-align: left;
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    th {
+      background: var(--color-bg-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-s);
+      border-radius: var(--radius-control);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      border: 1px solid currentColor;
+    }
+    .badge-success { background: var(--color-success-bg); color: var(--color-success-fg); }
+    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning-fg); }
+    .badge-info { background: var(--color-info-bg); color: var(--color-info-fg); }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-bg-3);
+      width: 70%;
+    }
+    .empty-state {
+      padding: var(--space-xxl);
+      text-align: center;
+      border: 1px dashed var(--color-stroke-1);
+      border-radius: var(--radius-overlay);
+      background: var(--color-bg-2);
+    }
+    .empty-state h2 {
+      margin: 0 0 var(--space-xs);
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-m);
+      color: var(--color-fg-2);
+    }
+
+    .status-bar {
+      padding: var(--space-xs) var(--space-l);
+      background: var(--color-bg-2);
+      border-top: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      color: var(--color-fg-2);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="studio-bar" aria-label="Prototype Canvas Controls">
+    <span class="studio-bar__title">UI Designer Canvas (Fluent 2 Baseline)</span>
+
+    <label class="studio-control" for="surface-select">Surface
+      <select id="surface-select">
+        <option value="windows">Windows 11 Chrome (1180px)</option>
+        <option value="web-1440">Web Desktop (1440px)</option>
+        <option value="web-768">Web Tablet (768px)</option>
+        <option value="web-390">Web Mobile (390px)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="dpi-select">DPI Scale
+      <select id="dpi-select">
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="theme-select">Theme
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="density-select">Density
+      <select id="density-select">
+        <option value="standard">Standard</option>
+        <option value="compact">Compact (ERP/POS)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="state-select">UI State
+      <select id="state-select">
+        <option value="populated">1. Populated</option>
+        <option value="loading">2. Loading</option>
+        <option value="empty-zero">3a. Empty (Zero Data)</option>
+        <option value="empty-filter">3b. Empty (No Matches)</option>
+        <option value="error">4. Validation Error</option>
+        <option value="submitting">5. Submitting</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="stage">
+    <div id="frame-shell" class="frame-shell">
+      <div class="win-titlebar" aria-hidden="true">
+        <span>Northwind Operations — Purchase Orders</span>
+        <div class="win-caption-buttons">
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2212;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x25A1;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2715;</button>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        <nav class="nav-rail" aria-label="Primary modules">
+          <a class="nav-item" href="#orders" aria-current="page"><strong>PO</strong><span>Purchase orders</span></a>
+          <a class="nav-item" href="#receiving"><strong>RC</strong><span>Receiving dock</span></a>
+          <a class="nav-item" href="#vendors"><strong>VN</strong><span>Vendors</span></a>
+          <a class="nav-item" href="#settings"><strong>ST</strong><span>Settings</span></a>
+        </nav>
+
+        <main class="workspace" id="main-content">
+          <div class="page-header">
+            <div>
+              <h1>Purchase orders</h1>
+              <p class="page-subtitle">Review pending branch replenishments and approve warehouse receipts.</p>
+            </div>
+            <button id="primary-cta" type="button" class="btn btn-primary">Create purchase order</button>
+          </div>
+
+          <div id="error-banner" class="alert hidden" role="alert">
+            Warehouse code "WH-99" is inactive. Select an active receiving warehouse before approving.
+          </div>
+
+          <div class="toolbar" role="search" aria-label="Filter purchase orders">
+            <div class="field">
+              <label for="po-search">Search order or vendor</label>
+              <input id="po-search" class="input" type="search" placeholder="PO-2026-0412" />
+            </div>
+            <div class="field">
+              <label for="po-status">Status</label>
+              <select id="po-status" class="select">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending receipt</option>
+                <option value="approved">Approved</option>
+              </select>
+            </div>
+            <button type="button" class="btn">Export CSV</button>
+          </div>
+
+          <section id="state-populated" class="table-wrap" aria-label="Purchase orders list">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Order #</th>
+                  <th scope="col">Vendor</th>
+                  <th scope="col">Warehouse</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Total (USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">PO-2026-0412</td>
+                  <td>Pacific Fasteners Co.</td>
+                  <td>WH-01 North</td>
+                  <td><span class="badge badge-warning">Pending receipt</span></td>
+                  <td class="num">14,820.50</td>
+                </tr>
+                <tr>
+                  <td class="num">PO-2026-0411</td>
+                  <td>Apex Packaging Supply</td>
+                  <td>WH-02 Central</td>
+                  <td><span class="badge badge-success">Approved</span></td>
+                  <td class="num">6,340.00</td>
+                </tr>
+                <tr>
+                  <td class="num">PO-2026-0409</td>
+                  <td>Kestrel Industrial Tools</td>
+                  <td>WH-01 North</td>
+                  <td><span class="badge badge-info">In transit</span></td>
+                  <td class="num">22,195.75</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="state-loading" class="table-wrap hidden" aria-busy="true" aria-label="Loading purchase orders">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Order #</th>
+                  <th scope="col">Vendor</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Total (USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="state-empty-zero" class="empty-state hidden" aria-label="No purchase orders yet">
+            <h2>No purchase orders yet</h2>
+            <p>Create your first replenishment order to start tracking vendor deliveries.</p>
+            <button type="button" class="btn btn-primary">Create purchase order</button>
+          </section>
+
+          <section id="state-empty-filter" class="empty-state hidden" aria-label="No matching purchase orders">
+            <h2>No orders match the current filters</h2>
+            <p>Try clearing the status filter or checking the order number spelling.</p>
+            <button type="button" class="btn">Clear filters</button>
+          </section>
+        </main>
+      </div>
+
+      <footer class="status-bar">
+        <span>3 orders shown · Fluent 2 semantic tokens active</span>
+        <span>Shortcuts: Ctrl+K Search · Ctrl+N New · Esc Close</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const frame = document.getElementById('frame-shell');
+      const surfaceSel = document.getElementById('surface-select');
+      const dpiSel = document.getElementById('dpi-select');
+      const themeSel = document.getElementById('theme-select');
+      const densitySel = document.getElementById('density-select');
+      const stateSel = document.getElementById('state-select');
+      const primaryCta = document.getElementById('primary-cta');
+      const errorBanner = document.getElementById('error-banner');
+      const panels = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        emptyZero: document.getElementById('state-empty-zero'),
+        emptyFilter: document.getElementById('state-empty-filter')
+      };
+
+      function applyState() {
+        const mode = stateSel.value;
+        errorBanner.classList.toggle('hidden', mode !== 'error');
+        panels.populated.classList.toggle('hidden', !(mode === 'populated' || mode === 'error' || mode === 'submitting'));
+        panels.loading.classList.toggle('hidden', mode !== 'loading');
+        panels.emptyZero.classList.toggle('hidden', mode !== 'empty-zero');
+        panels.emptyFilter.classList.toggle('hidden', mode !== 'empty-filter');
+        primaryCta.disabled = mode === 'submitting';
+        primaryCta.textContent = mode === 'submitting' ? 'Saving purchase order...' : 'Create purchase order';
+      }
+
+      surfaceSel.addEventListener('change', function () {
+        root.setAttribute('data-surface', surfaceSel.value);
+      });
+      dpiSel.addEventListener('change', function () {
+        const scale = parseFloat(dpiSel.value) || 1;
+        frame.style.zoom = String(scale);
+      });
+      themeSel.addEventListener('change', function () {
+        root.setAttribute('data-theme', themeSel.value);
+      });
+      densitySel.addEventListener('change', function () {
+        root.setAttribute('data-density', densitySel.value);
+      });
+      stateSel.addEventListener('change', applyState);
+      applyState();
+    })();
+  </script>
+</body>
+</html>

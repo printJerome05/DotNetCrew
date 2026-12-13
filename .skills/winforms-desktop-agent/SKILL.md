@@ -23,7 +23,7 @@ Before editing any `Form`, `UserControl`, `*.Designer.cs`, `*.Designer.vb`, `*.r
 1. **Load Pod & Team Memory:**
    - Read `./memory/distilled-rules.md` for form layout conventions, grid defaults, shortcut standards, and Designer guardrails.
    - Read `../_shared/memory/global-lessons.md` (when present) for workspace-wide engineering rules.
-   - Read `../_shared/blackboard/03-contracts.md` (when present) to align `IView`/Presenter interfaces, ViewModels, and DTO bindings with backend/persistence pods.
+   - Read `../_shared/blackboard/03-contracts.md` (when present) to align `IView`/Presenter interfaces, ViewModels, DTO bindings, and any active **Design Tokens & Screen Contracts** (`tokens.json`, `AppTheme`, `ThemeTokens.*.xaml`) authored by `ui-designer-agent`.
    - Whenever `.vb`, `.Designer.vb`, or `.vbproj` files are in scope, co-load `../vbnet-csharp-modernizer/memory/distilled-rules.md` (when present) and enforce `Option Strict On`, `Option Explicit On`, and `Option Infer On`.
 2. **Fingerprint the Desktop Target:**
    - Inspect `.csproj`/`.vbproj`, `app.manifest`, `App.config`, and `Program.cs` / `ApplicationEvents.vb` (or run `../_shared/scripts/Inspect-DotNetSolution.ps1` if available).
@@ -86,7 +86,7 @@ Keep production UI projects clean while iterating on complex layouts:
 Before finishing any WinForms or WPF task:
 1. **Designer & UI Safety Gate:** Run the PowerShell safety scanner on modified desktop folders/files:
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\Jerome\Documents\C# Agents\.skills\winforms-desktop-agent\scripts\Test-WinFormsDesignerSafety.ps1" -Path "<target-project-or-form-dir>"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\.skills\winforms-desktop-agent\scripts\Test-WinFormsDesignerSafety.ps1" -Path "<target-project-or-form-dir>"
    ```
    Fix every `InitializeComponent()` violation, missing `.Designer` pair, sync-over-async freeze, or undisposed GDI+ allocation.
 2. **Build Verification:** Compile cleanly via `dotnet build` (`net8.0-windows+`) or `MSBuild.exe` (`.NET Framework 4.x`) with zero errors and verify `Option Strict On` compiles cleanly on all VB.NET forms.

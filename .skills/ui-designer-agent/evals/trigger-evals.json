@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Design a cohesive Windows 11 Fluent dark and light theme for both our WinForms desktop POS and our Blazor admin dashboard using shared design tokens.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you wireframe and mock up a modern high-density dashboard for our WPF .NET 9 app using the new built-in Fluent ThemeMode before we touch any XAML?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're starting a new Avalonia UI desktop app (.axaml) and want a compact FluentTheme color palette with custom brand accent tokens and a visual prototype.",
+    "should_trigger": true
+  },
+  {
+    "query": "Help us pick between Fluent UI Blazor v5, MudBlazor, and Radzen for our enterprise ERP portal and generate our design token architecture.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a Nielsen usability heuristic evaluation and WCAG contrast audit on our WinUI 3 settings screens and propose a cleaner visual hierarchy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Modernize the look and feel of our legacy ASP.NET Web Forms (.aspx) portal and our .NET MAUI companion app so they share the same typography, spacing, and color system.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up a design system for our Uno Platform app with Hot Design previews, semantic light/dark ResourceDictionaries, and responsive navigation specs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our ASP.NET Core Razor Pages app looks like generic AI SaaS cards. Redesign the layout, typography scale, and status badges with intentional craft.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add native dark mode theming guidance and a reusable AppTheme class for our .NET 10 WinForms application.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit our XAML and CSS files for hardcoded hex colors, off-grid spacing, and low-contrast text pairs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the SynchronizationContext deadlock in FrmOrders.cs where calling GetOrdersAsync().Result freezes the WinForms UI thread.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an EF Core migration and Dapper read projection for the Invoices and InvoiceLines SQL Server tables.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our ASP.NET Core MVC POST action returns 400 Bad Request because ValidateAntiForgeryToken is failing on the form submission.",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a GitHub Actions pipeline to publish our WPF app with Velopack and sign the installer with Authenticode.",
+    "should_trigger": false
+  },
+  {
+    "query": "Profile high Gen2 GC allocations and LOH spikes in our ASP.NET Core Web API using BenchmarkDotNet and dotnet-gcdump.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert our legacy VB.NET .NET Framework 4.7.2 class library from packages.config to SDK-style net8.0 with Option Strict On.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write xUnit integration tests with WebApplicationFactory and Testcontainers.MsSql for the BillingController endpoints.",
+    "should_trigger": false
+  },
+  {
+    "query": "Perform a strict read-only OWASP security review of our Controllers/ and Data/ folders for SQL injection and IDOR.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix Crystal Reports crashing after 75 print jobs with missing ReportDocument disposal in our WinForms reporting module.",
+    "should_trigger": false
+  },
+  {
+    "query": "Wire up Microsoft.Extensions.AI IChatClient with local Ollama and expose an internal SQL lookup tool via the official MCP C# SDK.",
+    "should_trigger": false
+  }
+]

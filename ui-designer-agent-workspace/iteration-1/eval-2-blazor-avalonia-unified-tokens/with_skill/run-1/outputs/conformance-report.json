@@ -1,0 +1,16 @@
+{
+    "scannedPath":  "C:\\Users\\Jerome\\.agents\\skills\\DotNetCrew\\ui-designer-agent-workspace\\iteration-1\\eval-2-blazor-avalonia-unified-tokens\\with_skill\\outputs",
+    "filesScanned":  4,
+    "totalFindings":  0,
+    "countsByRule":  {
+                         "ContrastRatioFailure":  0,
+                         "RawHexColorBypass":  0,
+                         "OffGridSpacingOrRadius":  0,
+                         "OffRampFontSize":  0
+                     },
+    "contrastPassed":  45,
+    "contrastTotal":  45,
+    "findings":  [
+
+                 ]
+}

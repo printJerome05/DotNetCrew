@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="standard" data-surface="web-1440">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Branch Operations Suite — Dual-Surface Fluent 2 Prototype Canvas</title>
+  <style>
+    :root {
+      --font-family-base: 'Segoe UI Variable', 'Segoe UI', 'Inter', system-ui, -apple-system, 'Noto Sans', sans-serif;
+      --font-family-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', 'DejaVu Sans Mono', monospace;
+      --spacing-xxs: 2px;
+      --spacing-xs: 4px;
+      --spacing-s-nudge: 6px;
+      --spacing-s: 8px;
+      --spacing-m-nudge: 10px;
+      --spacing-m: 12px;
+      --spacing-l: 16px;
+      --spacing-xl: 20px;
+      --spacing-xxl: 24px;
+      --spacing-xxxl: 32px;
+      --radius-none: 0px;
+      --radius-control: 4px;
+      --radius-overlay: 8px;
+      --radius-pill: 9999px;
+      --control-height: 32px;
+      --grid-row-height: 40px;
+      --container-padding: 16px;
+
+      --color-neutral-background-1: #FFFFFF;
+      --color-neutral-background-2: #F5F5F5;
+      --color-neutral-background-3: #EBEBEB;
+      --color-neutral-background-elevated: #FFFFFF;
+      --color-neutral-background-selected: #EBF3FC;
+      --color-neutral-foreground-1: #242424;
+      --color-neutral-foreground-2: #5C5C5C;
+      --color-neutral-foreground-disabled: #767676;
+      --color-neutral-foreground-on-brand: #FFFFFF;
+      --color-neutral-stroke-1: #8A8A8A;
+      --color-neutral-stroke-2: #E0E0E0;
+      --color-stroke-focus-2: #0F6CBD;
+      --color-brand-background: #0F6CBD;
+      --color-brand-background-hover: #115EA3;
+      --color-brand-background-pressed: #0C3B5E;
+      --color-brand-background-subtle: #EBF3FC;
+      --color-brand-foreground-1: #0F6CBD;
+      --color-status-success-background: #DFF6DD;
+      --color-status-success-foreground: #0E700E;
+      --color-status-success-border: #107C10;
+      --color-status-warning-background: #FFF4CE;
+      --color-status-warning-foreground: #7A4E00;
+      --color-status-warning-border: #8A5600;
+      --color-status-danger-background: #FDE7E9;
+      --color-status-danger-foreground: #B10E1C;
+      --color-status-danger-border: #C50F1F;
+      --color-status-info-background: #EBF3FC;
+      --color-status-info-foreground: #0F548C;
+      --color-status-info-border: #0F6CBD;
+      --mica-tint: linear-gradient(135deg, rgba(15, 108, 189, 0.06), rgba(245, 245, 245, 0.96));
+    }
+
+    html[data-theme="dark"] {
+      --color-neutral-background-1: #1F1F1F;
+      --color-neutral-background-2: #292929;
+      --color-neutral-background-3: #141414;
+      --color-neutral-background-elevated: #2E2E2E;
+      --color-neutral-background-selected: #102B42;
+      --color-neutral-foreground-1: #FFFFFF;
+      --color-neutral-foreground-2: #C7C7C7;
+      --color-neutral-foreground-disabled: #949494;
+      --color-neutral-foreground-on-brand: #FFFFFF;
+      --color-neutral-stroke-1: #757575;
+      --color-neutral-stroke-2: #3D3D3D;
+      --color-stroke-focus-2: #479EF5;
+      --color-brand-background: #115EA3;
+      --color-brand-background-hover: #0F6CBD;
+      --color-brand-background-pressed: #0C3B5E;
+      --color-brand-background-subtle: #102B42;
+      --color-brand-foreground-1: #479EF5;
+      --color-status-success-background: #133117;
+      --color-status-success-foreground: #77D97B;
+      --color-status-success-border: #54B054;
+      --color-status-warning-background: #3A2B07;
+      --color-status-warning-foreground: #FCE100;
+      --color-status-warning-border: #DAA300;
+      --color-status-danger-background: #3F1317;
+      --color-status-danger-foreground: #F48C94;
+      --color-status-danger-border: #DC626D;
+      --color-status-info-background: #102B42;
+      --color-status-info-foreground: #7DC0FF;
+      --color-status-info-border: #479EF5;
+      --mica-tint: linear-gradient(135deg, rgba(71, 158, 245, 0.08), rgba(31, 31, 31, 0.97));
+    }
+
+    html[data-theme="highContrast"] {
+      --color-neutral-background-1: #000000;
+      --color-neutral-background-2: #000000;
+      --color-neutral-background-3: #000000;
+      --color-neutral-background-elevated: #000000;
+      --color-neutral-background-selected: #000000;
+      --color-neutral-foreground-1: #FFFFFF;
+      --color-neutral-foreground-2: #FFFF00;
+      --color-neutral-foreground-disabled: #3FF23F;
+      --color-neutral-foreground-on-brand: #000000;
+      --color-neutral-stroke-1: #FFFFFF;
+      --color-neutral-stroke-2: #FFFFFF;
+      --color-stroke-focus-2: #FFFF00;
+      --color-brand-background: #1AEBFF;
+      --color-brand-background-hover: #FFFF00;
+      --color-brand-background-pressed: #FFFFFF;
+      --color-brand-background-subtle: #000000;
+      --color-brand-foreground-1: #1AEBFF;
+      --color-status-success-background: #000000;
+      --color-status-success-foreground: #3FF23F;
+      --color-status-success-border: #3FF23F;
+      --color-status-warning-background: #000000;
+      --color-status-warning-foreground: #FFFF00;
+      --color-status-warning-border: #FFFF00;
+      --color-status-danger-background: #000000;
+      --color-status-danger-foreground: #FF7A85;
+      --color-status-danger-border: #FF7A85;
+      --color-status-info-background: #000000;
+      --color-status-info-foreground: #1AEBFF;
+      --color-status-info-border: #1AEBFF;
+      --mica-tint: #000000;
+    }
+
+    html[data-density="compact"] {
+      --control-height: 28px;
+      --grid-row-height: 32px;
+      --container-padding: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family-base);
+      font-size: 14px;
+      line-height: 20px;
+      background: var(--color-neutral-background-3);
+      color: var(--color-neutral-foreground-1);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-stroke-focus-2);
+      outline-offset: 2px;
+    }
+
+    /* Studio Toolbar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s) var(--spacing-l);
+      background: var(--color-neutral-background-1);
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+    }
+    .studio-bar__title {
+      font-weight: 600;
+      margin-right: auto;
+    }
+    .studio-bar__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--spacing-s);
+      border-radius: var(--radius-control);
+      background: var(--color-brand-background-subtle);
+      color: var(--color-brand-foreground-1);
+      border: 1px solid var(--color-status-info-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .studio-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: 12px;
+      color: var(--color-neutral-foreground-2);
+    }
+    .studio-control select {
+      height: 28px;
+      padding: 0 var(--spacing-s);
+      border: 1px solid var(--color-neutral-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-neutral-background-1);
+      color: var(--color-neutral-foreground-1);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Stage */
+    .stage {
+      padding: var(--spacing-xxl);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 52px);
+      overflow-x: auto;
+    }
+
+    .frame-shell {
+      width: 1440px;
+      max-width: 100%;
+      background: var(--color-neutral-background-1);
+      border: 1px solid var(--color-neutral-stroke-1);
+      border-radius: var(--radius-overlay);
+      overflow: hidden;
+      transform-origin: top center;
+    }
+
+    html[data-surface="avalonia-win"] .frame-shell,
+    html[data-surface="avalonia-linux"] .frame-shell { width: 1180px; }
+    html[data-surface="web-1440"] .frame-shell { width: 1440px; }
+    html[data-surface="web-768"] .frame-shell { width: 768px; }
+    html[data-surface="web-390"] .frame-shell { width: 390px; }
+
+    /* Desktop Title Bar (Avalonia Windows 11 vs Linux Wayland) */
+    .desktop-titlebar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding-left: var(--spacing-m);
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    html[data-surface="avalonia-win"] .desktop-titlebar {
+      display: flex;
+      background: var(--mica-tint);
+    }
+    html[data-surface="avalonia-linux"] .desktop-titlebar {
+      display: flex;
+      background: var(--color-neutral-background-2);
+    }
+
+    .titlebar-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      font-weight: 600;
+    }
+    .kiosk-pill {
+      padding: 2px var(--spacing-s);
+      border-radius: var(--radius-control);
+      background: var(--color-status-success-background);
+      color: var(--color-status-success-foreground);
+      border: 1px solid var(--color-status-success-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .win-caption-buttons {
+      display: flex;
+      height: 100%;
+    }
+    .win-caption-btn {
+      width: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--color-neutral-foreground-1);
+      font-size: 12px;
+      cursor: default;
+    }
+
+    /* Blazor Web Top Bar */
+    .web-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-m);
+      height: 48px;
+      padding: 0 var(--spacing-l);
+      background: var(--color-neutral-background-2);
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+    }
+    html[data-surface^="avalonia-"] .web-topbar { display: none; }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      font-weight: 600;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-control);
+      background: var(--color-brand-background);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      font-size: 12px;
+      color: var(--color-neutral-foreground-2);
+    }
+
+    /* App Shell Layout */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      min-height: 620px;
+      background: var(--color-neutral-background-2);
+      position: relative;
+    }
+    html[data-surface="avalonia-win"] .app-grid { background: var(--mica-tint); }
+    html[data-surface="web-768"] .app-grid { grid-template-columns: 60px 1fr; }
+    html[data-surface="web-390"] .app-grid { grid-template-columns: 1fr; }
+
+    .nav-rail {
+      padding: var(--spacing-m) var(--spacing-s);
+      border-right: 1px solid var(--color-neutral-stroke-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+    html[data-surface="web-390"] .nav-rail {
+      flex-direction: row;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+      overflow-x: auto;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      padding: var(--spacing-s) var(--spacing-m);
+      border-radius: var(--radius-control);
+      color: var(--color-neutral-foreground-1);
+      text-decoration: none;
+      font-weight: 400;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .nav-item[aria-current="page"] {
+      background: var(--color-neutral-background-1);
+      font-weight: 600;
+      border-color: var(--color-neutral-stroke-2);
+      box-shadow: inset 3px 0 0 var(--color-brand-background);
+    }
+    html[data-surface="web-768"] .nav-item span { display: none; }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--color-neutral-background-1);
+    }
+    .workspace-split.drawer-open {
+      grid-template-columns: 1fr 380px;
+    }
+    html[data-surface="web-768"] .workspace-split.drawer-open,
+    html[data-surface="web-390"] .workspace-split.drawer-open {
+      grid-template-columns: 1fr;
+    }
+
+    .workspace {
+      padding: var(--container-padding) var(--spacing-xxl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-l);
+      min-width: 0;
+    }
+    html[data-surface="web-390"] .workspace { padding: var(--spacing-m); }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spacing-m);
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 600;
+    }
+    .page-subtitle {
+      margin: var(--spacing-xs) 0 0;
+      color: var(--color-neutral-foreground-2);
+    }
+
+    /* Quiet inline KPI strip (not shadow card soup) */
+    .metric-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-l);
+      padding: var(--spacing-m) var(--spacing-l);
+      border: 1px solid var(--color-neutral-stroke-2);
+      border-radius: var(--radius-overlay);
+      background: var(--color-neutral-background-2);
+    }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xxs);
+      min-width: 140px;
+    }
+    .metric-label {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-neutral-foreground-2);
+    }
+    .metric-value {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-family-mono);
+    }
+    .metric-value--focus {
+      color: var(--color-brand-foreground-1);
+    }
+
+    /* Command / Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--spacing-s);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+    .field label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--color-neutral-foreground-2);
+    }
+    .input, .select {
+      height: var(--control-height);
+      padding: 0 var(--spacing-s);
+      border: 1px solid var(--color-neutral-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-neutral-background-1);
+      color: var(--color-neutral-foreground-1);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn {
+      height: var(--control-height);
+      padding: 0 var(--spacing-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-neutral-stroke-1);
+      background: var(--color-neutral-background-1);
+      color: var(--color-neutral-foreground-1);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--color-brand-background);
+      border-color: var(--color-brand-background);
+      color: var(--color-neutral-foreground-on-brand);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-brand-background-hover);
+      border-color: var(--color-brand-background-hover);
+    }
+    .btn-danger {
+      background: var(--color-status-danger-background);
+      border-color: var(--color-status-danger-border);
+      color: var(--color-status-danger-foreground);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: var(--spacing-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-status-danger-border);
+      background: var(--color-status-danger-background);
+      color: var(--color-status-danger-foreground);
+      font-weight: 600;
+    }
+
+    /* Data Grid */
+    .table-wrap {
+      border: 1px solid var(--color-neutral-stroke-2);
+      border-radius: var(--radius-overlay);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      height: var(--grid-row-height);
+      padding: 0 var(--spacing-m);
+      text-align: left;
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--color-neutral-background-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-neutral-foreground-2);
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr.selected {
+      background: var(--color-neutral-background-selected);
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-family-mono);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: 2px var(--spacing-s);
+      border-radius: var(--radius-control);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-success {
+      background: var(--color-status-success-background);
+      color: var(--color-status-success-foreground);
+      border-color: var(--color-status-success-border);
+    }
+    .badge-warning {
+      background: var(--color-status-warning-background);
+      color: var(--color-status-warning-foreground);
+      border-color: var(--color-status-warning-border);
+    }
+    .badge-danger {
+      background: var(--color-status-danger-background);
+      color: var(--color-status-danger-foreground);
+      border-color: var(--color-status-danger-border);
+    }
+    .badge-info {
+      background: var(--color-status-info-background);
+      color: var(--color-status-info-foreground);
+      border-color: var(--color-status-info-border);
+    }
+
+    /* Slide-Over Detail Drawer */
+    .detail-drawer {
+      border-left: 1px solid var(--color-neutral-stroke-2);
+      background: var(--color-neutral-background-elevated);
+      padding: var(--spacing-l);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-m);
+    }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-s);
+      padding-bottom: var(--spacing-s);
+      border-bottom: 1px solid var(--color-neutral-stroke-2);
+    }
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+    }
+    .detail-kv {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: var(--spacing-xs) var(--spacing-m);
+      font-size: 14px;
+    }
+    .detail-kv dt {
+      color: var(--color-neutral-foreground-2);
+      font-size: 12px;
+      line-height: 20px;
+    }
+    .detail-kv dd {
+      margin: 0;
+      font-weight: 600;
+    }
+    .drawer-actions {
+      margin-top: auto;
+      padding-top: var(--spacing-m);
+      border-top: 1px solid var(--color-neutral-stroke-2);
+      display: flex;
+      gap: var(--spacing-s);
+      justify-content: flex-end;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-neutral-background-3);
+      width: 72%;
+    }
+    .empty-state {
+      padding: var(--spacing-xxl);
+      text-align: center;
+      border: 1px dashed var(--color-neutral-stroke-1);
+      border-radius: var(--radius-overlay);
+      background: var(--color-neutral-background-2);
+    }
+    .empty-state h2 {
+      margin: 0 0 var(--spacing-xs);
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .empty-state p {
+      margin: 0 0 var(--spacing-m);
+      color: var(--color-neutral-foreground-2);
+    }
+
+    .status-bar {
+      padding: var(--spacing-xs) var(--spacing-l);
+      background: var(--color-neutral-background-2);
+      border-top: 1px solid var(--color-neutral-stroke-2);
+      font-size: 12px;
+      color: var(--color-neutral-foreground-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--spacing-m);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="studio-bar" aria-label="Dual-Surface Prototype Canvas Controls">
+    <span class="studio-bar__title">Meridian Branch Ops — Dual-Surface Fluent 2 Studio</span>
+    <span id="surface-pill" class="studio-bar__badge">ASP.NET Core 9 Blazor (Fluent UI v5)</span>
+
+    <label class="studio-control" for="surface-select">Surface
+      <select id="surface-select">
+        <option value="web-1440">Blazor Back-Office (1440px Desktop)</option>
+        <option value="web-768">Blazor Back-Office (768px Tablet)</option>
+        <option value="web-390">Blazor Back-Office (390px Mobile)</option>
+        <option value="avalonia-win">Avalonia Kiosk — Windows 11 (1180px)</option>
+        <option value="avalonia-linux">Avalonia Kiosk — Linux Wayland (1180px)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="dpi-select">DPI Scale
+      <select id="dpi-select">
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="theme-select">Theme
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="density-select">Density
+      <select id="density-select">
+        <option value="standard">Standard (Web Manager)</option>
+        <option value="compact">Compact (Kiosk Counter)</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="state-select">UI State
+      <select id="state-select">
+        <option value="populated">1. Populated</option>
+        <option value="loading">2. Loading</option>
+        <option value="empty-zero">3a. Empty (Zero Data)</option>
+        <option value="empty-filter">3b. Empty (No Matches)</option>
+        <option value="error">4. Validation Error</option>
+        <option value="submitting">5. Submitting</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="stage">
+    <div id="frame-shell" class="frame-shell">
+      <!-- Avalonia Desktop Window Chrome (Windows 11 Mica / Linux Solid Fallback) -->
+      <div class="desktop-titlebar" aria-hidden="true">
+        <div class="titlebar-meta">
+          <span id="desktop-window-title">Meridian Branch Kiosk (.NET 10 Avalonia) — Terminal BR-04-LNX</span>
+          <span class="kiosk-pill">Online · Sync 2s ago</span>
+        </div>
+        <div class="win-caption-buttons">
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2212;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x25A1;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2715;</button>
+        </div>
+      </div>
+
+      <!-- Blazor Web App Header Chrome -->
+      <div class="web-topbar">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Meridian Back-Office</span>
+        </div>
+        <div class="topbar-right">
+          <span>Region: Midwest Branches (14 kiosks online)</span>
+          <span>Manager: R. Alvarez</span>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        <nav class="nav-rail" aria-label="Primary modules">
+          <a class="nav-item" href="#dispatch" aria-current="page"><strong>DQ</strong><span>Dispatch queue</span></a>
+          <a class="nav-item" href="#kiosks"><strong>KT</strong><span>Kiosk terminals</span></a>
+          <a class="nav-item" href="#reconciliation"><strong>RC</strong><span>Shift reconciliation</span></a>
+          <a class="nav-item" href="#settings"><strong>ST</strong><span>Theme &amp; settings</span></a>
+        </nav>
+
+        <div id="workspace-split" class="workspace-split drawer-open">
+          <main class="workspace" id="main-content">
+            <div class="page-header">
+              <div>
+                <h1 id="page-title">Branch dispatch queue</h1>
+                <p id="page-subtitle" class="page-subtitle">Approve exception holds across regional branches and verify counter pickup releases.</p>
+              </div>
+              <button id="primary-cta" type="button" class="btn btn-primary" data-testid="release-dispatch-btn">Release selected pickup</button>
+            </div>
+
+            <div class="metric-strip" aria-label="Live queue summary">
+              <div class="metric-item">
+                <span class="metric-label">Ready at counter</span>
+                <span class="metric-value metric-value--focus">18</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Exception holds</span>
+                <span class="metric-value">3</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Queue value (USD)</span>
+                <span class="metric-value">24,615.40</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Avg counter release</span>
+                <span class="metric-value">01m 42s</span>
+              </div>
+            </div>
+
+            <div id="error-banner" class="alert hidden" role="alert" data-testid="validation-summary">
+              Hold DSP-8842 requires manager override PIN because variance exceeds $250.00. Enter an override reason in the detail panel before releasing.
+            </div>
+
+            <div class="toolbar" role="search" aria-label="Filter branch dispatches">
+              <div class="field">
+                <label for="dispatch-search">Barcode, order #, or customer</label>
+                <input id="dispatch-search" class="input" type="search" placeholder="Scan or type DSP-8842" data-testid="dispatch-search-input" />
+              </div>
+              <div class="field">
+                <label for="branch-filter">Branch terminal</label>
+                <select id="branch-filter" class="select" data-testid="branch-filter-select">
+                  <option value="all">All branches (14)</option>
+                  <option value="br-04">BR-04-LNX (Chicago North)</option>
+                  <option value="br-01">BR-01-WIN (Milwaukee Central)</option>
+                  <option value="br-09">BR-09-LNX (Madison West)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="status-filter">Status</label>
+                <select id="status-filter" class="select" data-testid="status-filter-select">
+                  <option value="all">All statuses</option>
+                  <option value="hold">Exception hold</option>
+                  <option value="ready">Ready for pickup</option>
+                  <option value="released">Released</option>
+                </select>
+              </div>
+              <button type="button" class="btn" id="toggle-drawer-btn">Toggle inspector</button>
+              <button type="button" class="btn">Export CSV</button>
+            </div>
+
+            <section id="state-populated" class="table-wrap" aria-label="Branch dispatch queue">
+              <table data-testid="dispatch-grid">
+                <thead>
+                  <tr>
+                    <th scope="col">Dispatch #</th>
+                    <th scope="col">Branch / OS</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="num">Items</th>
+                    <th scope="col" class="num">Total (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="selected" tabindex="0" data-id="DSP-8842" data-branch="BR-04-LNX (Linux)" data-customer="Northstar Electrical" data-status="Exception hold" data-total="1,420.50">
+                    <td class="num">DSP-8842</td>
+                    <td>BR-04-LNX</td>
+                    <td>Northstar Electrical</td>
+                    <td><span class="badge badge-danger">&#x26A0; Exception hold</span></td>
+                    <td class="num">14</td>
+                    <td class="num">1,420.50</td>
+                  </tr>
+                  <tr tabindex="0" data-id="DSP-8841" data-branch="BR-01-WIN (Windows 11)" data-customer="Halcyon Mechanical" data-status="Ready for pickup" data-total="685.00">
+                    <td class="num">DSP-8841</td>
+                    <td>BR-01-WIN</td>
+                    <td>Halcyon Mechanical</td>
+                    <td><span class="badge badge-warning">&#x25CF; Ready for pickup</span></td>
+                    <td class="num">6</td>
+                    <td class="num">685.00</td>
+                  </tr>
+                  <tr tabindex="0" data-id="DSP-8839" data-branch="BR-09-LNX (Linux)" data-customer="Redwood Facilities" data-status="Released" data-total="3,190.25">
+                    <td class="num">DSP-8839</td>
+                    <td>BR-09-LNX</td>
+                    <td>Redwood Facilities</td>
+                    <td><span class="badge badge-success">&#x2713; Released</span></td>
+                    <td class="num">22</td>
+                    <td class="num">3,190.25</td>
+                  </tr>
+                  <tr tabindex="0" data-id="DSP-8837" data-branch="BR-04-LNX (Linux)" data-customer="Boreal HVAC Supply" data-status="Synced offline" data-total="512.00">
+                    <td class="num">DSP-8837</td>
+                    <td>BR-04-LNX</td>
+                    <td>Boreal HVAC Supply</td>
+                    <td><span class="badge badge-info">&#x21BB; Queued sync</span></td>
+                    <td class="num">4</td>
+                    <td class="num">512.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="state-loading" class="table-wrap hidden" aria-busy="true" aria-label="Loading dispatch queue">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Dispatch #</th>
+                    <th scope="col">Branch / OS</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="num">Total (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="state-empty-zero" class="empty-state hidden" aria-label="No branch dispatches queued">
+              <h2>No branch dispatches in this shift</h2>
+              <p>Scan a pick ticket barcode or create a counter pickup to open the shift queue.</p>
+              <button type="button" class="btn btn-primary">Create counter pickup</button>
+            </section>
+
+            <section id="state-empty-filter" class="empty-state hidden" aria-label="No matching dispatches">
+              <h2>No dispatches match "BR-04-LNX + Exception hold"</h2>
+              <p>Clear active filters or verify the dispatch number scanned at the counter.</p>
+              <button type="button" class="btn">Clear filters</button>
+            </section>
+          </main>
+
+          <aside id="detail-drawer" class="detail-drawer" aria-label="Dispatch inspector" data-testid="dispatch-detail-drawer">
+            <div class="drawer-header">
+              <h2 id="drawer-id">DSP-8842</h2>
+              <button id="close-drawer-btn" type="button" class="btn" aria-label="Close inspector">Close</button>
+            </div>
+            <dl class="detail-kv">
+              <dt>Branch terminal</dt>
+              <dd id="drawer-branch">BR-04-LNX (Linux)</dd>
+              <dt>Customer</dt>
+              <dd id="drawer-customer">Northstar Electrical</dd>
+              <dt>Status</dt>
+              <dd id="drawer-status">Exception hold</dd>
+              <dt>Total (USD)</dt>
+              <dd id="drawer-total" class="num">1,420.50</dd>
+            </dl>
+            <div class="field">
+              <label for="override-note">Override / counter release note</label>
+              <input id="override-note" class="input" type="text" value="Verified signed PO addendum at counter" />
+            </div>
+            <div class="drawer-actions">
+              <button type="button" class="btn btn-danger">Hold pickup</button>
+              <button type="button" class="btn btn-primary">Approve &amp; release</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="status-bar">
+        <span id="status-left">4 dispatches shown · Shared Fluent 2 tokens.json active</span>
+        <span>Shortcuts: Ctrl+K Search · F2 Scan · Ctrl+Enter Release · Esc Close inspector</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const frame = document.getElementById('frame-shell');
+      const surfaceSel = document.getElementById('surface-select');
+      const dpiSel = document.getElementById('dpi-select');
+      const themeSel = document.getElementById('theme-select');
+      const densitySel = document.getElementById('density-select');
+      const stateSel = document.getElementById('state-select');
+      const surfacePill = document.getElementById('surface-pill');
+      const desktopTitle = document.getElementById('desktop-window-title');
+      const pageTitle = document.getElementById('page-title');
+      const pageSubtitle = document.getElementById('page-subtitle');
+      const primaryCta = document.getElementById('primary-cta');
+      const errorBanner = document.getElementById('error-banner');
+      const split = document.getElementById('workspace-split');
+      const drawer = document.getElementById('detail-drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const toggleDrawerBtn = document.getElementById('toggle-drawer-btn');
+      const panels = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        emptyZero: document.getElementById('state-empty-zero'),
+        emptyFilter: document.getElementById('state-empty-filter')
+      };
+
+      function applySurface() {
+        const s = surfaceSel.value;
+        root.setAttribute('data-surface', s);
+        if (s === 'avalonia-linux') {
+          surfacePill.textContent = '.NET 10 Avalonia Kiosk (Linux Wayland · FluentTheme)';
+          desktopTitle.textContent = 'Meridian Branch Kiosk (.NET 10 Avalonia) — Terminal BR-04-LNX (Ubuntu Wayland)';
+          pageTitle.textContent = 'Counter pickup queue';
+          pageSubtitle.textContent = 'Scan pick ticket barcodes, verify ID, and release counter orders.';
+          densitySel.value = 'compact';
+          root.setAttribute('data-density', 'compact');
+        } else if (s === 'avalonia-win') {
+          surfacePill.textContent = '.NET 10 Avalonia Kiosk (Windows 11 · FluentTheme)';
+          desktopTitle.textContent = 'Meridian Branch Kiosk (.NET 10 Avalonia) — Terminal BR-01-WIN (Windows 11)';
+          pageTitle.textContent = 'Counter pickup queue';
+          pageSubtitle.textContent = 'Scan pick ticket barcodes, verify ID, and release counter orders.';
+          densitySel.value = 'compact';
+          root.setAttribute('data-density', 'compact');
+        } else {
+          surfacePill.textContent = 'ASP.NET Core 9 Blazor (Fluent UI Blazor v5)';
+          pageTitle.textContent = 'Branch dispatch queue';
+          pageSubtitle.textContent = 'Approve exception holds across regional branches and verify counter pickup releases.';
+        }
+      }
+
+      function applyState() {
+        const mode = stateSel.value;
+        errorBanner.classList.toggle('hidden', mode !== 'error');
+        panels.populated.classList.toggle('hidden', !(mode === 'populated' || mode === 'error' || mode === 'submitting'));
+        panels.loading.classList.toggle('hidden', mode !== 'loading');
+        panels.emptyZero.classList.toggle('hidden', mode !== 'empty-zero');
+        panels.emptyFilter.classList.toggle('hidden', mode !== 'empty-filter');
+        primaryCta.disabled = mode === 'submitting';
+        primaryCta.textContent = mode === 'submitting' ? 'Releasing pickup...' : 'Release selected pickup';
+      }
+
+      function setDrawerOpen(open) {
+        drawer.classList.toggle('hidden', !open);
+        split.classList.toggle('drawer-open', open);
+      }
+
+      document.querySelectorAll('#state-populated tbody tr').forEach(function (row) {
+        row.addEventListener('click', function () {
+          document.querySelectorAll('#state-populated tbody tr').forEach(function (r) { r.classList.remove('selected'); });
+          row.classList.add('selected');
+          document.getElementById('drawer-id').textContent = row.dataset.id;
+          document.getElementById('drawer-branch').textContent = row.dataset.branch;
+          document.getElementById('drawer-customer').textContent = row.dataset.customer;
+          document.getElementById('drawer-status').textContent = row.dataset.status;
+          document.getElementById('drawer-total').textContent = row.dataset.total;
+          setDrawerOpen(true);
+        });
+      });
+
+      closeDrawerBtn.addEventListener('click', function () { setDrawerOpen(false); });
+      toggleDrawerBtn.addEventListener('click', function () { setDrawerOpen(drawer.classList.contains('hidden')); });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !drawer.classList.contains('hidden')) {
+          setDrawerOpen(false);
+        }
+      });
+
+      surfaceSel.addEventListener('change', applySurface);
+      dpiSel.addEventListener('change', function () {
+        const scale = parseFloat(dpiSel.value) || 1;
+        frame.style.zoom = String(scale);
+      });
+      themeSel.addEventListener('change', function () {
+        root.setAttribute('data-theme', themeSel.value);
+      });
+      densitySel.addEventListener('change', function () {
+        root.setAttribute('data-density', densitySel.value);
+      });
+      stateSel.addEventListener('change', applyState);
+
+      applySurface();
+      applyState();
+    })();
+  </script>
+</body>
+</html>

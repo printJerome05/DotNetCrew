@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="compact" data-surface="windows">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Ledger — .NET 9 WPF Fluent 2 Interactive Prototype</title>
+  <style>
+    :root {
+      --font-base: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', monospace;
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-s-nudge: 6px;
+      --space-s: 8px;
+      --space-m-nudge: 10px;
+      --space-m: 12px;
+      --space-l: 16px;
+      --space-xl: 20px;
+      --space-xxl: 24px;
+      --radius-none: 0px;
+      --radius-control: 4px;
+      --radius-overlay: 8px;
+
+      /* Standard Density */
+      --control-height: 32px;
+      --row-height: 40px;
+      --container-pad: 16px;
+
+      /* Light Semantic Tokens (mirrors tokens.json) */
+      --color-bg-1: #FFFFFF;
+      --color-bg-2: #F5F5F5;
+      --color-bg-3: #EBEBEB;
+      --color-bg-elevated: #FFFFFF;
+      --color-fg-1: #242424;
+      --color-fg-2: #5C5C5C;
+      --color-fg-disabled: #767676;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #8A8A8A;
+      --color-stroke-2: #E0E0E0;
+      --color-focus: #0F6CBD;
+      --color-brand: #0F6CBD;
+      --color-brand-hover: #115EA3;
+      --color-brand-pressed: #0C3B5E;
+      --color-success-bg: #DFF6DD;
+      --color-success-fg: #0E700E;
+      --color-warning-bg: #FFF4CE;
+      --color-warning-fg: #7A4E00;
+      --color-danger-bg: #FDE7E9;
+      --color-danger-fg: #B10E1C;
+      --color-info-bg: #EBF3FC;
+      --color-info-fg: #0F548C;
+      --color-buy-bg: #DFF6DD;
+      --color-buy-fg: #0E700E;
+      --color-sell-bg: #FDE7E9;
+      --color-sell-fg: #B10E1C;
+      --mica-tint: linear-gradient(135deg, rgba(15, 108, 189, 0.05), rgba(245, 245, 245, 0.96));
+    }
+
+    html[data-theme="dark"] {
+      --color-bg-1: #1F1F1F;
+      --color-bg-2: #292929;
+      --color-bg-3: #141414;
+      --color-bg-elevated: #2E2E2E;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #C7C7C7;
+      --color-fg-disabled: #949494;
+      --color-fg-on-brand: #FFFFFF;
+      --color-stroke-1: #757575;
+      --color-stroke-2: #3D3D3D;
+      --color-focus: #479EF5;
+      --color-brand: #115EA3;
+      --color-brand-hover: #0F6CBD;
+      --color-brand-pressed: #0C3B5E;
+      --color-success-bg: #133117;
+      --color-success-fg: #77D97B;
+      --color-warning-bg: #3A2B07;
+      --color-warning-fg: #FCE100;
+      --color-danger-bg: #3F1317;
+      --color-danger-fg: #F48C94;
+      --color-info-bg: #102B42;
+      --color-info-fg: #7DC0FF;
+      --color-buy-bg: #133117;
+      --color-buy-fg: #77D97B;
+      --color-sell-bg: #3F1317;
+      --color-sell-fg: #F48C94;
+      --mica-tint: linear-gradient(135deg, rgba(71, 158, 245, 0.08), rgba(31, 31, 31, 0.97));
+    }
+
+    html[data-theme="highContrast"] {
+      --color-bg-1: #000000;
+      --color-bg-2: #000000;
+      --color-bg-3: #000000;
+      --color-bg-elevated: #000000;
+      --color-fg-1: #FFFFFF;
+      --color-fg-2: #FFFF00;
+      --color-fg-disabled: #3FF23F;
+      --color-fg-on-brand: #000000;
+      --color-stroke-1: #FFFFFF;
+      --color-stroke-2: #FFFFFF;
+      --color-focus: #FFFF00;
+      --color-brand: #1AEBFF;
+      --color-brand-hover: #FFFF00;
+      --color-brand-pressed: #FFFFFF;
+      --color-success-bg: #000000;
+      --color-success-fg: #3FF23F;
+      --color-warning-bg: #000000;
+      --color-warning-fg: #FFFF00;
+      --color-danger-bg: #000000;
+      --color-danger-fg: #FF7A85;
+      --color-info-bg: #000000;
+      --color-info-fg: #1AEBFF;
+      --color-buy-bg: #000000;
+      --color-buy-fg: #3FF23F;
+      --color-sell-bg: #000000;
+      --color-sell-fg: #FF7A85;
+      --mica-tint: #000000;
+    }
+
+    html[data-density="compact"] {
+      --control-height: 28px;
+      --row-height: 30px;
+      --container-pad: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-base);
+      font-size: 14px;
+      line-height: 20px;
+      background: var(--color-bg-3);
+      color: var(--color-fg-1);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    /* Studio Preview Controls */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-s) var(--space-l);
+      background: var(--color-bg-1);
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    .studio-bar__title {
+      font-weight: 600;
+      margin-right: auto;
+    }
+    .studio-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 12px;
+      color: var(--color-fg-2);
+    }
+    .studio-control select {
+      height: 28px;
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Stage */
+    .stage {
+      padding: var(--space-l);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 48px);
+      overflow-x: auto;
+    }
+
+    .frame-shell {
+      width: 1320px;
+      max-width: 100%;
+      background: var(--color-bg-1);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-overlay);
+      overflow: hidden;
+      transform-origin: top center;
+    }
+    html[data-surface="windows-min"] .frame-shell { width: 1024px; }
+    html[data-surface="windows-wide"] .frame-shell { width: 1440px; }
+
+    /* Windows 11 Native Fluent Title Bar */
+    .win-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding-left: var(--space-m);
+      background: var(--mica-tint);
+      border-bottom: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .win-caption-buttons {
+      display: flex;
+      height: 100%;
+    }
+    .win-caption-btn {
+      width: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--color-fg-1);
+      font-size: 12px;
+      cursor: default;
+    }
+
+    /* Top Command Bar inside WPF Shell */
+    .shell-topbar {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      align-items: center;
+      gap: var(--space-m);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-m);
+      background: var(--color-bg-2);
+      border-bottom: 1px solid var(--color-stroke-2);
+    }
+    .shell-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      font-weight: 600;
+    }
+    .shell-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    /* Main Shell Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 204px 1fr;
+      min-height: 640px;
+      background: var(--mica-tint);
+    }
+    .app-grid.nav-collapsed {
+      grid-template-columns: 52px 1fr;
+    }
+
+    .nav-rail {
+      padding: var(--space-m) var(--space-s);
+      border-right: 1px solid var(--color-stroke-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      height: 32px;
+      padding: 0 var(--space-s);
+      border-radius: var(--radius-control);
+      color: var(--color-fg-1);
+      text-decoration: none;
+      font-size: 14px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .nav-item[aria-current="page"] {
+      background: var(--color-bg-1);
+      font-weight: 600;
+      border-color: var(--color-stroke-2);
+      box-shadow: inset 3px 0 0 var(--color-brand);
+    }
+    .nav-glyph {
+      width: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+    }
+    .app-grid.nav-collapsed .nav-label { display: none; }
+
+    /* Trade Entry Split Workspace (Blotter + Docked Ticket Drawer) */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(480px, 1fr) 372px;
+      background: var(--color-bg-1);
+    }
+
+    .blotter-pane {
+      padding: var(--container-pad) var(--space-l);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      min-width: 0;
+    }
+
+    .ticket-drawer {
+      background: var(--color-bg-2);
+      border-left: 1px solid var(--color-stroke-2);
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-none);
+    }
+    .ticket-header {
+      padding: var(--space-m) var(--space-l);
+      border-bottom: 1px solid var(--color-stroke-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .ticket-header h2 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .ticket-sub {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-2);
+    }
+    .ticket-body {
+      padding: var(--space-m) var(--space-l);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      flex: 1;
+    }
+    .ticket-footer {
+      padding: var(--space-m) var(--space-l);
+      background: var(--color-bg-1);
+      border-top: 1px solid var(--color-stroke-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+    }
+    .page-subtitle {
+      margin: var(--space-xxs) 0 0;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-2);
+    }
+
+    /* Quiet Flat KPI Hairline Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--color-bg-2);
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-overlay);
+      padding: var(--space-s) var(--space-m);
+    }
+    .kpi-cell {
+      padding-right: var(--space-m);
+    }
+    .kpi-cell + .kpi-cell {
+      padding-left: var(--space-m);
+      border-left: 1px solid var(--color-stroke-2);
+    }
+    .kpi-label {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-fg-2);
+    }
+    .kpi-value {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value--ok { color: var(--color-success-fg); }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-s);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-s);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+    }
+    .input, .select {
+      height: var(--control-height);
+      padding: 0 var(--space-s);
+      border: 1px solid var(--color-stroke-1);
+      border-radius: var(--radius-control);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 14px;
+      width: 100%;
+    }
+    .input-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .input-error {
+      border-color: var(--color-danger-fg);
+    }
+    .field-error-text {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--color-danger-fg);
+    }
+
+    .btn {
+      height: var(--control-height);
+      padding: 0 var(--space-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-stroke-1);
+      background: var(--color-bg-1);
+      color: var(--color-fg-1);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: var(--color-fg-on-brand);
+      min-width: 116px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-brand-hover);
+      border-color: var(--color-brand-hover);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--color-stroke-2);
+      margin: var(--space-xs) 0;
+    }
+    .section-heading {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Badges & Status */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xxs) var(--space-s-nudge);
+      border-radius: var(--radius-control);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+    .badge-buy { background: var(--color-buy-bg); color: var(--color-buy-fg); }
+    .badge-sell { background: var(--color-sell-bg); color: var(--color-sell-fg); }
+    .badge-success { background: var(--color-success-bg); color: var(--color-success-fg); }
+    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning-fg); }
+    .badge-info { background: var(--color-info-bg); color: var(--color-info-fg); }
+
+    .alert {
+      padding: var(--space-s) var(--space-m);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-danger-fg);
+      background: var(--color-danger-bg);
+      color: var(--color-danger-fg);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+    }
+
+    /* Balance Strip (Single Deliberate Focal Point) */
+    .balance-strip {
+      padding: var(--space-s) var(--space-m-nudge);
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-success-fg);
+      background: var(--color-success-bg);
+      color: var(--color-success-fg);
+    }
+    .balance-strip--error {
+      border-color: var(--color-danger-fg);
+      background: var(--color-danger-bg);
+      color: var(--color-danger-fg);
+    }
+    .balance-strip__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .balance-strip__notional {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .balance-strip__meta {
+      font-size: 12px;
+      margin-top: var(--space-xxs);
+    }
+
+    .ticket-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .ticket-actions .spacer { margin-right: auto; }
+
+    /* Compact DataGrid */
+    .table-wrap {
+      border: 1px solid var(--color-stroke-2);
+      border-radius: var(--radius-control);
+      overflow-x: auto;
+      background: var(--color-bg-1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      height: var(--row-height);
+      padding: 0 var(--space-s);
+      text-align: left;
+      border-bottom: 1px solid var(--color-stroke-2);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--color-bg-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-fg-2);
+      height: 32px;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:nth-child(even) { background: var(--color-bg-2); }
+    tbody tr[aria-selected="true"] {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: var(--radius-control);
+      background: var(--color-bg-3);
+      width: 76%;
+    }
+    .empty-state {
+      padding: var(--space-xxl);
+      text-align: center;
+      border: 1px dashed var(--color-stroke-1);
+      border-radius: var(--radius-overlay);
+      background: var(--color-bg-2);
+    }
+    .empty-state h2 {
+      margin: 0 0 var(--space-xs);
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-m);
+      font-size: 12px;
+      color: var(--color-fg-2);
+    }
+
+    .status-bar {
+      height: 28px;
+      padding: 0 var(--space-m);
+      background: var(--color-bg-2);
+      border-top: 1px solid var(--color-stroke-2);
+      font-size: 12px;
+      color: var(--color-fg-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="studio-bar" aria-label="Prototype Canvas Controls">
+    <span class="studio-bar__title">Meridian Ledger (.NET 9 WPF Fluent 2 Prototype)</span>
+
+    <label class="studio-control" for="surface-select">Window Size
+      <select id="surface-select">
+        <option value="windows">Desktop 1320px (Default)</option>
+        <option value="windows-wide">Desktop 1440px (Wide)</option>
+        <option value="windows-min">Min Window 1024px</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="dpi-select">DPI Scale
+      <select id="dpi-select">
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="theme-select">ThemeMode
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="highContrast">High Contrast</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="density-select">Density
+      <select id="density-select">
+        <option value="compact" selected>Compact (Default)</option>
+        <option value="standard">Standard</option>
+      </select>
+    </label>
+
+    <label class="studio-control" for="state-select">UI State
+      <select id="state-select">
+        <option value="populated">1. Populated</option>
+        <option value="loading">2. Loading</option>
+        <option value="empty-zero">3a. Empty (Zero Data)</option>
+        <option value="empty-filter">3b. Empty (No Matches)</option>
+        <option value="error">4. Validation Error</option>
+        <option value="submitting">5. Submitting</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="stage">
+    <div id="frame-shell" class="frame-shell">
+      <!-- Windows 11 Native Title Bar -->
+      <div class="win-titlebar" aria-hidden="true">
+        <span>Meridian Ledger — Institutional Trade Blotter (.NET 9 WPF Fluent)</span>
+        <div class="win-caption-buttons">
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2212;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x25A1;</button>
+          <button type="button" class="win-caption-btn" tabindex="-1">&#x2715;</button>
+        </div>
+      </div>
+
+      <!-- WPF Shell Top Bar -->
+      <div class="shell-topbar" role="banner">
+        <div class="shell-brand">
+          <button id="nav-toggle-btn" type="button" class="btn btn-icon" aria-label="Toggle navigation pane" title="Toggle navigation rail">&#x2630;</button>
+          <span>Meridian Ledger</span>
+        </div>
+
+        <span class="badge badge-info">Period 2026-Q4 | USD Base</span>
+
+        <div style="max-width: 340px; width: 100%; justify-self: center;">
+          <input id="global-search" class="input" type="search" aria-label="Search ledger or jump to trade (Ctrl+K)" placeholder="Jump to Trade ID, ISIN, or account (Ctrl+K)" />
+        </div>
+
+        <div class="shell-actions">
+          <button id="inapp-density-btn" type="button" class="btn" aria-pressed="true" title="Toggle Compact vs Standard row density">Compact density</button>
+          <label class="studio-control" for="inapp-theme-select">Theme
+            <select id="inapp-theme-select" aria-label="Application theme mode">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="highContrast">High Contrast</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Shell Grid: Navigation Rail + Trade Entry Workspace -->
+      <div id="app-grid" class="app-grid">
+        <nav class="nav-rail" aria-label="Primary ledger modules">
+          <a class="nav-item" href="#blotter" aria-current="page"><span class="nav-glyph">TB</span><span class="nav-label">Trade blotter</span></a>
+          <a class="nav-item" href="#journal"><span class="nav-glyph">GL</span><span class="nav-label">Journal ledger</span></a>
+          <a class="nav-item" href="#counterparties"><span class="nav-glyph">CP</span><span class="nav-label">Counterparties</span></a>
+          <a class="nav-item" href="#settlement"><span class="nav-glyph">SQ</span><span class="nav-label">Settlement queue</span></a>
+          <a class="nav-item" href="#reconciliation"><span class="nav-glyph">RC</span><span class="nav-label">Reconciliation</span></a>
+          <div class="divider" style="margin-top: auto;"></div>
+          <a class="nav-item" href="#settings"><span class="nav-glyph">ST</span><span class="nav-label">Ledger settings</span></a>
+        </nav>
+
+        <main class="workspace-split" id="main-content" aria-label="Trade blotter and entry workspace">
+          <!-- Left Pane: Blotter -->
+          <section class="blotter-pane">
+            <div class="page-header">
+              <div>
+                <h1>Trade blotter</h1>
+                <p class="page-subtitle">Enter fixed-income and FX executions into the double-entry general ledger.</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn">Export CSV</button>
+                <button id="new-ticket-btn" type="button" class="btn btn-primary">New trade ticket</button>
+              </div>
+            </div>
+
+            <!-- Flat Hairline KPI Strip -->
+            <div class="kpi-strip" aria-label="Daily ledger summary">
+              <div class="kpi-cell">
+                <div class="kpi-label">Net USD exposure</div>
+                <div class="kpi-value">18,425,600.00</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Posted trades today</div>
+                <div class="kpi-value">42</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Pending T+1 settlement</div>
+                <div class="kpi-value">6,190,250.00</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Ledger variance</div>
+                <div class="kpi-value kpi-value--ok">0.00</div>
+              </div>
+            </div>
+
+            <!-- Inline Error Banner (State 4) -->
+            <div id="blotter-error-banner" class="alert hidden" role="alert">
+              Settlement date (2026-12-10) cannot precede trade date (2026-12-13), and Debit/Credit GL accounts must differ before posting.
+            </div>
+
+            <!-- Compact Filter Toolbar -->
+            <div class="toolbar" role="search" aria-label="Filter blotter trades">
+              <div class="field" style="width: 196px;">
+                <label for="blotter-filter">Filter blotter</label>
+                <input id="blotter-filter" class="input" type="search" placeholder="TRD-2026-8841 or UST" />
+              </div>
+              <div class="field" style="width: 124px;">
+                <label for="book-filter">Book</label>
+                <select id="book-filter" class="select">
+                  <option>All books</option>
+                  <option>US-RATES</option>
+                  <option>G10-FX</option>
+                  <option>CORP-IG</option>
+                </select>
+              </div>
+              <div class="field" style="width: 96px;">
+                <label for="side-filter">Side</label>
+                <select id="side-filter" class="select">
+                  <option>All</option>
+                  <option>Buy</option>
+                  <option>Sell</option>
+                </select>
+              </div>
+              <div class="field" style="width: 124px;">
+                <label for="status-filter">Settlement</label>
+                <select id="status-filter" class="select">
+                  <option>All statuses</option>
+                  <option>Settled</option>
+                  <option>Pending T+1</option>
+                  <option>Staged draft</option>
+                </select>
+              </div>
+              <button type="button" class="btn">Clear</button>
+            </div>
+
+            <!-- State 1: Populated Virtualized DataGrid -->
+            <section id="state-populated" class="table-wrap" aria-label="Financial ledger trade blotter">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Trade ID</th>
+                    <th scope="col">Ticker / ISIN</th>
+                    <th scope="col">Side</th>
+                    <th scope="col">Counterparty</th>
+                    <th scope="col" class="num">Quantity</th>
+                    <th scope="col" class="num">Price</th>
+                    <th scope="col" class="num">Notional (USD)</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="blotter-tbody">
+                  <tr aria-selected="true" data-instrument="UST 4.25 10Y" data-side="Buy" data-qty="50000" data-price="99.4250" data-cp="JPMorgan Securities">
+                    <td class="num">TRD-2026-8841</td>
+                    <td>UST 4.25 10Y</td>
+                    <td><span class="badge badge-buy">&#x25B2; Buy</span></td>
+                    <td>JPMorgan Securities</td>
+                    <td class="num">50,000</td>
+                    <td class="num">99.4250</td>
+                    <td class="num">4,971,250.00</td>
+                    <td><span class="badge badge-success">&#x2713; Settled</span></td>
+                  </tr>
+                  <tr data-instrument="EUR/USD SPOT" data-side="Sell" data-qty="2500000" data-price="1.0842" data-cp="Barclays Capital">
+                    <td class="num">TRD-2026-8840</td>
+                    <td>EUR/USD SPOT</td>
+                    <td><span class="badge badge-sell">&#x25BC; Sell</span></td>
+                    <td>Barclays Capital</td>
+                    <td class="num">2,500,000</td>
+                    <td class="num">1.0842</td>
+                    <td class="num">2,710,500.00</td>
+                    <td><span class="badge badge-warning">&#x25F7; Pending T+1</span></td>
+                  </tr>
+                  <tr data-instrument="MSFT 3.70 2029" data-side="Buy" data-qty="35000" data-price="101.1800" data-cp="Citigroup Global">
+                    <td class="num">TRD-2026-8839</td>
+                    <td>MSFT 3.70 2029</td>
+                    <td><span class="badge badge-buy">&#x25B2; Buy</span></td>
+                    <td>Citigroup Global</td>
+                    <td class="num">35,000</td>
+                    <td class="num">101.1800</td>
+                    <td class="num">3,541,300.00</td>
+                    <td><span class="badge badge-success">&#x2713; Settled</span></td>
+                  </tr>
+                  <tr data-instrument="GBP/USD FWD 3M" data-side="Buy" data-qty="1800000" data-price="1.2715" data-cp="HSBC Markets">
+                    <td class="num">TRD-2026-8838</td>
+                    <td>GBP/USD FWD 3M</td>
+                    <td><span class="badge badge-buy">&#x25B2; Buy</span></td>
+                    <td>HSBC Markets</td>
+                    <td class="num">1,800,000</td>
+                    <td class="num">1.2715</td>
+                    <td class="num">2,288,700.00</td>
+                    <td><span class="badge badge-info">&#x25CB; Staged draft</span></td>
+                  </tr>
+                  <tr data-instrument="UST 4.625 2Y" data-side="Sell" data-qty="40000" data-price="100.2500" data-cp="Goldman Sachs">
+                    <td class="num">TRD-2026-8837</td>
+                    <td>UST 4.625 2Y</td>
+                    <td><span class="badge badge-sell">&#x25BC; Sell</span></td>
+                    <td>Goldman Sachs</td>
+                    <td class="num">40,000</td>
+                    <td class="num">100.2500</td>
+                    <td class="num">4,010,000.00</td>
+                    <td><span class="badge badge-warning">&#x25F7; Pending T+1</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- State 2: Loading -->
+            <section id="state-loading" class="table-wrap hidden" aria-busy="true" aria-label="Loading ledger blotter">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Trade ID</th>
+                    <th scope="col">Ticker / ISIN</th>
+                    <th scope="col">Counterparty</th>
+                    <th scope="col" class="num">Notional (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                  <tr><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td><td><div class="skeleton-line"></div></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- State 3a: Empty Zero-Data -->
+            <section id="state-empty-zero" class="empty-state hidden" aria-label="No trades recorded">
+              <h2>No trades recorded for this period</h2>
+              <p>Enter a trade ticket on the right or import a clearing CSV batch to populate the ledger.</p>
+              <button type="button" class="btn btn-primary">Start first trade ticket</button>
+            </section>
+
+            <!-- State 3b: Empty Filter Match -->
+            <section id="state-empty-filter" class="empty-state hidden" aria-label="No matching trades">
+              <h2>No trades match the active filters</h2>
+              <p>Adjust the book, side, or settlement status filter, or reset all criteria.</p>
+              <button type="button" class="btn">Clear filters</button>
+            </section>
+          </section>
+
+          <!-- Right Pane: Docked Trade Entry Ticket Drawer -->
+          <aside class="ticket-drawer" aria-label="Trade entry ticket">
+            <div class="ticket-header">
+              <div>
+                <h2 id="ticket-heading">New trade ticket</h2>
+                <div class="ticket-sub">Double-entry posting to GL period 2026-Q4</div>
+              </div>
+              <span class="badge badge-info" id="ticket-mode-badge">Draft</span>
+            </div>
+
+            <div class="ticket-body">
+              <div id="ticket-error-box" class="alert hidden" role="alert">
+                Fix 2 validation errors: Settlement date must be on or after trade date; Debit and Credit accounts cannot match.
+              </div>
+
+              <p class="section-heading">Execution terms</p>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="ticket-side">Side</label>
+                  <select id="ticket-side" class="select">
+                    <option value="Buy">Buy (Long)</option>
+                    <option value="Sell">Sell (Short)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ticket-book">Book</label>
+                  <select id="ticket-book" class="select">
+                    <option>US-RATES</option>
+                    <option>G10-FX</option>
+                    <option>CORP-IG</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ticket-instrument">Instrument (Ticker or ISIN)</label>
+                <input id="ticket-instrument" class="input" type="text" value="UST 4.25 10Y" />
+              </div>
+
+              <div class="field">
+                <label for="ticket-cp">Counterparty</label>
+                <input id="ticket-cp" class="input" type="text" value="JPMorgan Securities" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="ticket-qty">Quantity</label>
+                  <input id="ticket-qty" class="input input-num" type="text" value="50000" />
+                </div>
+                <div class="field">
+                  <label for="ticket-price">Price (USD)</label>
+                  <input id="ticket-price" class="input input-num" type="text" value="99.4250" />
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <p class="section-heading">Settlement and ledger accounts</p>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="ticket-trade-date">Trade date</label>
+                  <input id="ticket-trade-date" class="input" type="date" value="2026-12-13" />
+                </div>
+                <div class="field">
+                  <label for="ticket-settle-date">Settlement date</label>
+                  <input id="ticket-settle-date" class="input" type="date" value="2026-12-14" />
+                  <span id="settle-error" class="field-error-text hidden">Must be &ge; trade date (2026-12-13)</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ticket-debit">Debit GL account</label>
+                <select id="ticket-debit" class="select">
+                  <option value="1100">1100 — Trading Securities Inventory</option>
+                  <option value="1010">1010 — USD Clearing Cash</option>
+                  <option value="2150">2150 — Counterparty Settlement Payable</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="ticket-credit">Credit GL account</label>
+                <select id="ticket-credit" class="select">
+                  <option value="1010" selected>1010 — USD Clearing Cash</option>
+                  <option value="1100">1100 — Trading Securities Inventory</option>
+                  <option value="2150">2150 — Counterparty Settlement Payable</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ticket-footer">
+              <div id="balance-strip" class="balance-strip" aria-live="polite">
+                <div class="balance-strip__row">
+                  <span>Calculated notional (USD)</span>
+                  <span id="calc-notional" class="balance-strip__notional">4,971,250.00</span>
+                </div>
+                <div id="balance-status" class="balance-strip__meta">&#x2713; Double-entry balanced (DR 1100 / CR 1010 · 0.00 variance)</div>
+              </div>
+
+              <div class="ticket-actions">
+                <button id="cancel-ticket-btn" type="button" class="btn">Cancel</button>
+                <span class="spacer"></span>
+                <button id="stage-draft-btn" type="button" class="btn">Stage draft</button>
+                <button id="post-trade-btn" type="button" class="btn btn-primary">Post trade</button>
+              </div>
+            </div>
+          </aside>
+        </main>
+      </div>
+
+      <!-- Operational Status Bar -->
+      <footer class="status-bar">
+        <span id="status-health">Double-entry ledger balanced · 5 visible executions · Native WPF ThemeMode active</span>
+        <span>Ctrl+K Search | Ctrl+N New trade | Ctrl+S Post trade | Ctrl+Shift+T Theme | Esc Cancel</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const frame = document.getElementById('frame-shell');
+      const appGrid = document.getElementById('app-grid');
+      const surfaceSel = document.getElementById('surface-select');
+      const dpiSel = document.getElementById('dpi-select');
+      const themeSel = document.getElementById('theme-select');
+      const inAppThemeSel = document.getElementById('inapp-theme-select');
+      const densitySel = document.getElementById('density-select');
+      const inAppDensityBtn = document.getElementById('inapp-density-btn');
+      const stateSel = document.getElementById('state-select');
+
+      const blotterError = document.getElementById('blotter-error-banner');
+      const ticketError = document.getElementById('ticket-error-box');
+      const settleInput = document.getElementById('ticket-settle-date');
+      const settleError = document.getElementById('settle-error');
+      const postBtn = document.getElementById('post-trade-btn');
+      const stageBtn = document.getElementById('stage-draft-btn');
+
+      const qtyInput = document.getElementById('ticket-qty');
+      const priceInput = document.getElementById('ticket-price');
+      const debitSel = document.getElementById('ticket-debit');
+      const creditSel = document.getElementById('ticket-credit');
+      const calcNotional = document.getElementById('calc-notional');
+      const balanceStrip = document.getElementById('balance-strip');
+      const balanceStatus = document.getElementById('balance-status');
+
+      const panels = {
+        populated: document.getElementById('state-populated'),
+        loading: document.getElementById('state-loading'),
+        emptyZero: document.getElementById('state-empty-zero'),
+        emptyFilter: document.getElementById('state-empty-filter')
+      };
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeSel.value = theme;
+        inAppThemeSel.value = theme;
+      }
+
+      function setDensity(density) {
+        root.setAttribute('data-density', density);
+        densitySel.value = density;
+        const isCompact = density === 'compact';
+        inAppDensityBtn.setAttribute('aria-pressed', String(isCompact));
+        inAppDensityBtn.textContent = isCompact ? 'Compact density' : 'Standard density';
+      }
+
+      function updateBalance() {
+        const qty = parseFloat((qtyInput.value || '0').replace(/,/g, '')) || 0;
+        const price = parseFloat((priceInput.value || '0').replace(/,/g, '')) || 0;
+        const notional = qty * price;
+        calcNotional.textContent = notional.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const isErrorMode = stateSel.value === 'error';
+        const sameAccount = debitSel.value === creditSel.value;
+        if (isErrorMode || sameAccount) {
+          balanceStrip.classList.add('balance-strip--error');
+          balanceStatus.textContent = sameAccount
+            ? 'Unbalanced: Debit and Credit GL accounts must differ'
+            : 'Validation blocked: Resolve settlement date and GL leg errors';
+        } else {
+          balanceStrip.classList.remove('balance-strip--error');
+          balanceStatus.textContent = '\u2713 Double-entry balanced (DR ' + debitSel.value + ' / CR ' + creditSel.value + ' \u00B7 0.00 variance)';
+        }
+      }
+
+      function applyState() {
+        const mode = stateSel.value;
+        const isError = mode === 'error';
+        const isSubmitting = mode === 'submitting';
+
+        blotterError.classList.toggle('hidden', !isError);
+        ticketError.classList.toggle('hidden', !isError);
+        settleError.classList.toggle('hidden', !isError);
+        settleInput.classList.toggle('input-error', isError);
+
+        panels.populated.classList.toggle('hidden', !(mode === 'populated' || isError || isSubmitting));
+        panels.loading.classList.toggle('hidden', mode !== 'loading');
+        panels.emptyZero.classList.toggle('hidden', mode !== 'empty-zero');
+        panels.emptyFilter.classList.toggle('hidden', mode !== 'empty-filter');
+
+        postBtn.disabled = isSubmitting || isError;
+        stageBtn.disabled = isSubmitting;
+        postBtn.textContent = isSubmitting ? 'Posting trade...' : 'Post trade';
+        updateBalance();
+      }
+
+      surfaceSel.addEventListener('change', function () { root.setAttribute('data-surface', surfaceSel.value); });
+      dpiSel.addEventListener('change', function () { frame.style.zoom = String(parseFloat(dpiSel.value) || 1); });
+      themeSel.addEventListener('change', function () { setTheme(themeSel.value); });
+      inAppThemeSel.addEventListener('change', function () { setTheme(inAppThemeSel.value); });
+      densitySel.addEventListener('change', function () { setDensity(densitySel.value); });
+      inAppDensityBtn.addEventListener('click', function () {
+        setDensity(root.getAttribute('data-density') === 'compact' ? 'standard' : 'compact');
+      });
+      document.getElementById('nav-toggle-btn').addEventListener('click', function () {
+        appGrid.classList.toggle('nav-collapsed');
+      });
+
+      stateSel.addEventListener('change', applyState);
+      [qtyInput, priceInput, debitSel, creditSel].forEach(function (el) {
+        el.addEventListener('input', updateBalance);
+        el.addEventListener('change', updateBalance);
+      });
+
+      // Row click loads trade into ticket inspector
+      document.getElementById('blotter-tbody').addEventListener('click', function (e) {
+        const tr = e.target.closest('tr');
+        if (!tr) return;
+        document.querySelectorAll('#blotter-tbody tr').forEach(function (r) { r.removeAttribute('aria-selected'); });
+        tr.setAttribute('aria-selected', 'true');
+        document.getElementById('ticket-instrument').value = tr.dataset.instrument || '';
+        document.getElementById('ticket-side').value = tr.dataset.side || 'Buy';
+        qtyInput.value = tr.dataset.qty || '0';
+        priceInput.value = tr.dataset.price || '0';
+        document.getElementById('ticket-cp').value = tr.dataset.cp || '';
+        document.getElementById('ticket-heading').textContent = 'Inspecting ' + tr.cells[0].textContent;
+        updateBalance();
+      });
+
+      document.getElementById('new-ticket-btn').addEventListener('click', function () {
+        document.getElementById('ticket-heading').textContent = 'New trade ticket';
+        document.getElementById('ticket-instrument').focus();
+      });
+
+      // Keyboard shortcuts matching WPF InputBindings
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          document.getElementById('global-search').focus();
+        } else if (e.ctrlKey && e.key.toLowerCase() === 'n') {
+          e.preventDefault();
+          document.getElementById('ticket-instrument').focus();
+        } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 't') {
+          e.preventDefault();
+          const order = ['light', 'dark', 'highContrast'];
+          const next = order[(order.indexOf(themeSel.value) + 1) % order.length];
+          setTheme(next);
+        }
+      });
+
+      applyState();
+    })();
+  </script>
+</body>
+</html>

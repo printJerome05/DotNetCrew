@@ -99,6 +99,7 @@ Enterprise `.NET` line-of-business software succeeds on clarity, scan speed, and
 ## 3. Cross-Pod Collaboration Boundaries
 
 When working inside a multi-agent workflow coordinated via `@orchestrator.md`:
+- **With `ui-designer-agent` (Pod 14):** Consume active `tokens.css` / `AppMudTheme.cs`, screen specs, and 5-state prototypes referenced in `../_shared/blackboard/03-contracts.md` rather than inventing ad-hoc colors or spacing; return candidate design lessons if markup constraints arise.
 - **With `backend-dotnet-agent` (Pod 03):** Align form field bindings, route names, PRG `TempData` status keys, `HTMX` partial headers (`HX-Request`, `HX-Trigger`), and `ValidationProblemDetails` JSON payloads via `../_shared/blackboard/03-contracts.md`.
 - **With `data-persistence-agent` (Pod 06):** Request pre-paginated, read-only DTO projections (`PagedResult` with `TotalCount`) rather than filtering or paging `IEnumerable` collections inside Razor views.
 - **With `qa-testing-agent` (Pod 08):** Expose clean semantic ARIA roles, `<label>` associations, and stable `data-testid` hooks on complex composite widgets so Playwright E2E tests never rely on brittle CSS class chains.

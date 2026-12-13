@@ -1,0 +1,58 @@
+{
+    "expectations":  [
+                         {
+                             "text":  "Recommends Fluent UI Blazor v5 (Web Components + native CSS design tokens + WCAG 2.2) to align visually with Avalonia FluentTheme",
+                             "passed":  true,
+                             "evidence":  "outputs/design-system-spec.md:11-30 recommends Microsoft.FluentUI.AspNetCore.Components (noting v4.x and v5 Web Components forward path) paired with Avalonia FluentTheme."
+                         },
+                         {
+                             "text":  "Authors one shared DTCG tokens.json and generates both tokens.css and valid Avalonia ThemeTokens.Avalonia.axaml ResourceDictionary (Light \u0026 Dark ThemeDictionaries)",
+                             "passed":  true,
+                             "evidence":  "outputs/tokens.json pairs with outputs/fluent2-tokens.css and valid XML outputs/DesignTokens.axaml containing Light and Dark ThemeDictionaries."
+                         },
+                         {
+                             "text":  "Configures Avalonia FluentTheme with Compact density or ColorPaletteResources overrides and Design.DataContext preview guidance",
+                             "passed":  false,
+                             "evidence":  "Discusses FluentTheme in prose but provides no App.axaml with DensityStyle/ColorPaletteResources overrides and completely omits Design.DataContext previewer guidance (0 matches)."
+                         },
+                         {
+                             "text":  "Produces a dual-surface interactive HTML canvas prototype (Windows chrome + responsive Web viewports) covering all 5 UI states",
+                             "passed":  false,
+                             "evidence":  "No HTML canvas prototype was produced (0 HTML files in outputs/)."
+                         },
+                         {
+                             "text":  "Verifies WCAG 2.2 AA contrast ratios across themes and includes a cross-framework control mapping table (Blazor \u003c-\u003e Avalonia)",
+                             "passed":  false,
+                             "evidence":  "No programmatic WCAG contrast check was run (Test-DesignConformance.ps1 reported 0/0 structured contrastPairs) and design-system-spec.md lacks a dedicated Blazor \u003c-\u003e Avalonia control mapping table."
+                         }
+                     ],
+    "summary":  {
+                    "passed":  2,
+                    "failed":  3,
+                    "total":  5,
+                    "pass_rate":  0.4
+                },
+    "timing":  {
+                   "executor_duration_seconds":  188.0,
+                   "total_duration_seconds":  188.0
+               },
+    "claims":  [
+                   {
+                       "claim":  "JSON and XML syntax validated for tokens.json, DesignTokens.axaml, and KioskControlStyles.axaml",
+                       "type":  "factual",
+                       "verified":  true,
+                       "evidence":  "Test-DesignConformance.ps1 scanned 3 files with 0 raw-hex/off-grid findings, though WCAG contrastPairs were absent."
+                   }
+               ],
+    "eval_feedback":  {
+                          "suggestions":  [
+
+                                          ],
+                          "overall":  "Strong baseline tokens, but missing Design.DataContext previewing, dual-surface HTML prototyping, and automated WCAG contrast verification."
+                      },
+    "execution_metrics":  {
+                              "output_chars":  77202,
+                              "errors_encountered":  0,
+                              "total_tool_calls":  0
+                          }
+}

@@ -129,6 +129,19 @@
         "\\bollama\\b", "\\blm studio\\b", "\\bmcp server\\b", "\\bmcp c# sdk\\b",
         "\\bmodelcontextprotocol\\b", "\\bichatclient\\b", "\\bembeddings?\\b", "\\brag\\b"
       ]
+    },
+    {
+      "name": "ui-designer-agent",
+      "role": "Cross-Framework Windows & Web UI/UX Designer (Fluent 2, Tokens, XAML, Web)",
+      "readOnly": false,
+      "patterns": [
+        "\\bui ?design(er)?\\b", "\\bux ?design(er)?\\b", "\\bfrontend designer\\b", "\\bredesign\\b",
+        "\\bwireframe(s)?\\b", "\\bmockup(s)?\\b", "\\bdesign tokens?\\b", "\\bdesign system\\b",
+        "\\bdark mode\\b", "\\btheming\\b", "\\btheme ?mode\\b", "\\bfluent ?2\\b", "\\bfluent ?ui\\b",
+        "\\bmaterial ?3\\b", "\\bwinui ?3?\\b", "\\bmaui\\b", "\\bavalonia\\b", "\\.axaml\\b",
+        "\\buno platform\\b", "\\bhot design\\b", "\\bmudblazor\\b", "\\bradzen\\b",
+        "\\bweb ?forms\\b", "\\.aspx\\b", "\\bheuristics?\\b", "\\bwcag\\b", "\\bcontrast\\b"
+      ]
     }
   ]
 }

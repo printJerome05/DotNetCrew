@@ -1,0 +1,16 @@
+<Application x:Class="FinancialLedger.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Semantic financial tokens (swapped at runtime by ThemeService for Light/Dark/HighContrast) -->
+                <ResourceDictionary Source="Themes/SemanticTokens.Light.xaml" />
+                <!-- Compact data-density styles layered cleanly on top of .NET 9 native Fluent defaults -->
+                <ResourceDictionary Source="Themes/CompactDensity.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

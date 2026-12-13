@@ -1,0 +1,174 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ========================================================================
+       Suite Fluent 2 Kiosk Control Styles — .NET 10 Avalonia UI
+       Requires DesignTokens.axaml merged in Application.Resources.
+       Enforces >= 48px touch targets and Fluent 2 visual parity with Blazor.
+       ======================================================================== -->
+
+  <!-- Window Shell Defaults -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgCanvasBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource SuiteFontSans}" />
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody2Size}" />
+  </Style>
+
+  <!-- Typography Utility Classes -->
+  <Style Selector="TextBlock.title-1">
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextTitle1Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.title-2">
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextTitle2Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.subtitle-1">
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextSubtitle1Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.body-muted">
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody1Size}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgTertiaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{StaticResource SuiteFontMono}" />
+  </Style>
+
+  <!-- Elevated Fluent 2 Surface Card -->
+  <Style Selector="Border.surface-card">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteBorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusLg}" />
+    <Setter Property="Padding" Value="{StaticResource SuitePaddingCard}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource SuiteShadow2}" />
+  </Style>
+
+  <!-- Kiosk Primary Brand Button (>= 56px CTA Height) -->
+  <Style Selector="Button.kiosk-primary">
+    <Setter Property="MinHeight" Value="{StaticResource SuiteKioskPrimaryCtaHeight}" />
+    <Setter Property="Padding" Value="24,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusLg}" />
+    <Setter Property="Background" Value="{DynamicResource SuiteBgBrandBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgOnBrandBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody2Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.kiosk-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgBrandHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgOnBrandBrush}" />
+  </Style>
+
+  <Style Selector="Button.kiosk-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgBrandPressedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgOnBrandBrush}" />
+  </Style>
+
+  <Style Selector="Button.kiosk-primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgControlDisabledBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgDisabledBrush}" />
+  </Style>
+
+  <!-- Kiosk Secondary Neutral Button (>= 48px Touch Target) -->
+  <Style Selector="Button.kiosk-secondary">
+    <Setter Property="MinHeight" Value="{StaticResource SuiteKioskControlHeight}" />
+    <Setter Property="Padding" Value="20,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusLg}" />
+    <Setter Property="Background" Value="{DynamicResource SuiteBgControlBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteBorderDefaultBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody2Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.kiosk-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgSurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteBorderStrongBrush}" />
+  </Style>
+
+  <Style Selector="Button.kiosk-secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SuiteBgSurfacePressedBrush}" />
+  </Style>
+
+  <!-- Kiosk Destructive / Danger Button -->
+  <Style Selector="Button.kiosk-danger">
+    <Setter Property="MinHeight" Value="{StaticResource SuiteKioskControlHeight}" />
+    <Setter Property="Padding" Value="20,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusLg}" />
+    <Setter Property="Background" Value="{DynamicResource SuiteStatusDangerFillBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgOnBrandBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody2Size}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Kiosk Touch-Friendly TextBox -->
+  <Style Selector="TextBox.kiosk-input">
+    <Setter Property="MinHeight" Value="{StaticResource SuiteKioskControlHeight}" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusLg}" />
+    <Setter Property="Background" Value="{DynamicResource SuiteBgControlBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SuiteFgPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteBorderDefaultBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="FontSize" Value="{StaticResource SuiteTextBody2Size}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="TextBox.kiosk-input:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteBorderBrandBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThick}" />
+  </Style>
+
+  <!-- Status Pill Badges -->
+  <Style Selector="Border.badge-success">
+    <Setter Property="Background" Value="{DynamicResource SuiteStatusSuccessBgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteStatusSuccessBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusPill}" />
+    <Setter Property="Padding" Value="{StaticResource SuitePaddingBadge}" />
+  </Style>
+
+  <Style Selector="Border.badge-warning">
+    <Setter Property="Background" Value="{DynamicResource SuiteStatusWarningBgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteStatusWarningBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusPill}" />
+    <Setter Property="Padding" Value="{StaticResource SuitePaddingBadge}" />
+  </Style>
+
+  <Style Selector="Border.badge-danger">
+    <Setter Property="Background" Value="{DynamicResource SuiteStatusDangerBgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteStatusDangerBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusPill}" />
+    <Setter Property="Padding" Value="{StaticResource SuitePaddingBadge}" />
+  </Style>
+
+  <Style Selector="Border.badge-info">
+    <Setter Property="Background" Value="{DynamicResource SuiteStatusInfoBgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuiteStatusInfoBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource SuiteBorderThin}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SuiteRadiusPill}" />
+    <Setter Property="Padding" Value="{StaticResource SuitePaddingBadge}" />
+  </Style>
+
+</Styles>

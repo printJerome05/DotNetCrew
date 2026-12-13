@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "eval-1-wpf-net9-fluent-thememode",
+  "prompt": "We have a .NET 9 WPF financial ledger desktop app that looks stuck in 2012. Redesign the main shell and trade-entry screen using the native .NET 9 Fluent theme, light/dark switching, compact data density, and proper accessibility.",
+  "assertions": [
+    "Configures WPF .NET 9 native Fluent styling via Application.ThemeMode (System/Light/Dark) in App.xaml and runtime switching in C#",
+    "Uses DynamicResource Fluent/semantic brushes (e.g., ApplicationBackgroundBrush, TextFillColorPrimaryBrush, or generated ThemeTokens XAML) with zero hardcoded hex colors in view XAML",
+    "Applies Windows 11 corner radii (ControlCornerRadius 4px, OverlayCornerRadius 8px), Compact density, and tabular numeral alignment (Typography.NumeralAlignment='Tabular') for financial figures",
+    "Produces valid Light and Dark WPF ResourceDictionary XAML files from a single semantic tokens.json source",
+    "Produces a visual HTML prototype or structured wireframe covering all 5 UI states and verifies WCAG contrast ratios programmatically"
+  ]
+}

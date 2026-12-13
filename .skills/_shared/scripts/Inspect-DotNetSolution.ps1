@@ -80,8 +80,26 @@ foreach ($proj in $projFiles) {
     if ($raw -match '<UseWPF>\s*true\s*</UseWPF>' -or $raw -match 'PresentationFramework') {
         $appKinds += "WPF"
     }
-    if ($raw -match 'Microsoft\.NET\.Sdk\.BlazorWebAssembly' -or $raw -match '\.razor') {
+    if ($raw -match '<UseWinUI>\s*true\s*</UseWinUI>' -or $raw -match 'Microsoft\.WindowsAppSDK') {
+        $appKinds += "WinUI3"
+    }
+    if ($raw -match '<UseMaui>\s*true\s*</UseMaui>' -or $raw -match 'Microsoft\.Maui') {
+        $appKinds += "MAUI"
+    }
+    if ($raw -match 'Avalonia' -or (Test-Path (Join-Path $proj.DirectoryName "App.axaml"))) {
+        $appKinds += "Avalonia"
+    }
+    if ($raw -match 'Uno\.Sdk' -or $raw -match 'Uno\.WinUI') {
+        $appKinds += "UnoPlatform"
+    }
+    if ($raw -match 'Microsoft\.NET\.Sdk\.BlazorWebAssembly' -or $raw -match '\.razor' -or $raw -match 'Microsoft\.AspNetCore\.Components') {
         $appKinds += "Blazor"
+    }
+    if ((Test-Path (Join-Path $proj.DirectoryName "Pages")) -and ($appKinds -contains "Web/ASP.NET")) {
+        $appKinds += "RazorPages"
+    }
+    if ($raw -match '\.aspx' -or $raw -match 'System\.Web\.UI') {
+        $appKinds += "WebForms"
     }
     if ($raw -match 'Microsoft\.NET\.Sdk\.Worker' -or $raw -match 'BackgroundService' -or $raw -match 'ServiceBase') {
         $appKinds += "Worker/WindowsService"
@@ -93,6 +111,17 @@ foreach ($proj in $projFiles) {
         if ($raw -match '<OutputType>\s*Exe\s*</OutputType>') { $appKinds += "Console" }
         else { $appKinds += "ClassLibrary" }
     }
+
+    $uiKits = @()
+    if ($raw -match 'Microsoft\.FluentUI\.AspNetCore\.Components') { $uiKits += "FluentUI.Blazor" }
+    if ($raw -match 'MudBlazor') { $uiKits += "MudBlazor" }
+    if ($raw -match 'Radzen\.Blazor') { $uiKits += "Radzen.Blazor" }
+    if ($raw -match 'Avalonia\.Themes\.Fluent') { $uiKits += "Avalonia.FluentTheme" }
+    if ($raw -match 'WPF-UI|Wpf\.Ui') { $uiKits += "WPF-UI" }
+    if ($raw -match 'MahApps\.Metro') { $uiKits += "MahApps.Metro" }
+    if ($raw -match 'DevExpress') { $uiKits += "DevExpress" }
+    if ($raw -match 'Telerik') { $uiKits += "Telerik" }
+    if ($raw -match 'Syncfusion') { $uiKits += "Syncfusion" }
 
     $optionStrict = $null
     if ($lang -eq "VB.NET") {
@@ -115,6 +144,7 @@ foreach ($proj in $projFiles) {
         isSdkStyle        = $isSdkStyle
         targetFrameworks  = $tfms
         appKinds          = $appKinds
+        uiKits            = $uiKits
         nullable          = $nullable
         optionStrict      = $optionStrict
         hasPackagesConfig = $hasPackagesConfig

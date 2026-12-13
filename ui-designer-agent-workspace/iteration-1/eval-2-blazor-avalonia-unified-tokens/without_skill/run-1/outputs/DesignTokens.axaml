@@ -1,0 +1,327 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- ========================================================================
+       Suite Fluent 2 Unified Design Tokens — .NET 10 Avalonia UI (Linux/Windows)
+       Source of truth: tokens.json
+       Usage: Merge in App.axaml under Application.Resources.MergedDictionaries
+       ======================================================================== -->
+
+  <!-- ==================== Brand Palette Primitives ==================== -->
+  <Color x:Key="SuiteBrand10Color">#FF061724</Color>
+  <Color x:Key="SuiteBrand20Color">#FF082338</Color>
+  <Color x:Key="SuiteBrand30Color">#FF0A2E4A</Color>
+  <Color x:Key="SuiteBrand40Color">#FF0C3B5E</Color>
+  <Color x:Key="SuiteBrand50Color">#FF0E4775</Color>
+  <Color x:Key="SuiteBrand60Color">#FF0F548C</Color>
+  <Color x:Key="SuiteBrand70Color">#FF115EA3</Color>
+  <Color x:Key="SuiteBrand80Color">#FF0F6CBD</Color>
+  <Color x:Key="SuiteBrand90Color">#FF2886DE</Color>
+  <Color x:Key="SuiteBrand100Color">#FF479EF5</Color>
+  <Color x:Key="SuiteBrand110Color">#FF62ABF5</Color>
+  <Color x:Key="SuiteBrand120Color">#FF77B7F7</Color>
+  <Color x:Key="SuiteBrand130Color">#FF96C6FA</Color>
+  <Color x:Key="SuiteBrand140Color">#FFB4D6FA</Color>
+  <Color x:Key="SuiteBrand150Color">#FFCFE4FA</Color>
+  <Color x:Key="SuiteBrand160Color">#FFEBF3FC</Color>
+
+  <!-- ==================== Theme-Aware Semantic Colors & Brushes ==================== -->
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- LIGHT THEME -->
+    <ResourceDictionary x:Key="Light">
+      <!-- Surfaces & Backgrounds -->
+      <Color x:Key="SuiteBgCanvasColor">#FFF5F5F5</Color>
+      <Color x:Key="SuiteBgSurfaceColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteBgSurfaceSubtleColor">#FFFAFAFA</Color>
+      <Color x:Key="SuiteBgSurfaceHoverColor">#FFF0F0F0</Color>
+      <Color x:Key="SuiteBgSurfacePressedColor">#FFE0E0E0</Color>
+      <Color x:Key="SuiteBgSurfaceSelectedColor">#FFEBEBEB</Color>
+      <Color x:Key="SuiteBgControlColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteBgControlDisabledColor">#FFF0F0F0</Color>
+      <Color x:Key="SuiteBgBrandColor">#FF0F6CBD</Color>
+      <Color x:Key="SuiteBgBrandHoverColor">#FF115EA3</Color>
+      <Color x:Key="SuiteBgBrandPressedColor">#FF0E4775</Color>
+      <Color x:Key="SuiteBgBrandSubtleColor">#FFEBF3FC</Color>
+      <Color x:Key="SuiteBgScrimColor">#66000000</Color>
+
+      <!-- Foregrounds -->
+      <Color x:Key="SuiteFgPrimaryColor">#FF242424</Color>
+      <Color x:Key="SuiteFgSecondaryColor">#FF424242</Color>
+      <Color x:Key="SuiteFgTertiaryColor">#FF616161</Color>
+      <Color x:Key="SuiteFgDisabledColor">#FFBDBDBD</Color>
+      <Color x:Key="SuiteFgOnBrandColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteFgBrandColor">#FF115EA3</Color>
+      <Color x:Key="SuiteFgBrandHoverColor">#FF0F548C</Color>
+
+      <!-- Borders / Strokes -->
+      <Color x:Key="SuiteBorderSubtleColor">#FFEBEBEB</Color>
+      <Color x:Key="SuiteBorderDefaultColor">#FFD1D1D1</Color>
+      <Color x:Key="SuiteBorderStrongColor">#FF616161</Color>
+      <Color x:Key="SuiteBorderFocusColor">#FF000000</Color>
+      <Color x:Key="SuiteBorderBrandColor">#FF0F6CBD</Color>
+
+      <!-- Status -->
+      <Color x:Key="SuiteStatusSuccessBgColor">#FFF1FAF1</Color>
+      <Color x:Key="SuiteStatusSuccessFgColor">#FF0E700E</Color>
+      <Color x:Key="SuiteStatusSuccessBorderColor">#FF9FD89F</Color>
+
+      <Color x:Key="SuiteStatusWarningBgColor">#FFFFF9F5</Color>
+      <Color x:Key="SuiteStatusWarningFgColor">#FFBC4B09</Color>
+      <Color x:Key="SuiteStatusWarningBorderColor">#FFF4BFAB</Color>
+
+      <Color x:Key="SuiteStatusDangerBgColor">#FFFDF3F4</Color>
+      <Color x:Key="SuiteStatusDangerFgColor">#FFB10E1C</Color>
+      <Color x:Key="SuiteStatusDangerBorderColor">#FFEEACB2</Color>
+      <Color x:Key="SuiteStatusDangerFillColor">#FFC50F1F</Color>
+
+      <Color x:Key="SuiteStatusInfoBgColor">#FFEBF3FC</Color>
+      <Color x:Key="SuiteStatusInfoFgColor">#FF0F548C</Color>
+      <Color x:Key="SuiteStatusInfoBorderColor">#FFB4D6FA</Color>
+
+      <!-- Brushes -->
+      <SolidColorBrush x:Key="SuiteBgCanvasBrush" Color="{StaticResource SuiteBgCanvasColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceBrush" Color="{StaticResource SuiteBgSurfaceColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceSubtleBrush" Color="{StaticResource SuiteBgSurfaceSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceHoverBrush" Color="{StaticResource SuiteBgSurfaceHoverColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfacePressedBrush" Color="{StaticResource SuiteBgSurfacePressedColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceSelectedBrush" Color="{StaticResource SuiteBgSurfaceSelectedColor}" />
+      <SolidColorBrush x:Key="SuiteBgControlBrush" Color="{StaticResource SuiteBgControlColor}" />
+      <SolidColorBrush x:Key="SuiteBgControlDisabledBrush" Color="{StaticResource SuiteBgControlDisabledColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandBrush" Color="{StaticResource SuiteBgBrandColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandHoverBrush" Color="{StaticResource SuiteBgBrandHoverColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandPressedBrush" Color="{StaticResource SuiteBgBrandPressedColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandSubtleBrush" Color="{StaticResource SuiteBgBrandSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBgScrimBrush" Color="{StaticResource SuiteBgScrimColor}" />
+
+      <SolidColorBrush x:Key="SuiteFgPrimaryBrush" Color="{StaticResource SuiteFgPrimaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgSecondaryBrush" Color="{StaticResource SuiteFgSecondaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgTertiaryBrush" Color="{StaticResource SuiteFgTertiaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgDisabledBrush" Color="{StaticResource SuiteFgDisabledColor}" />
+      <SolidColorBrush x:Key="SuiteFgOnBrandBrush" Color="{StaticResource SuiteFgOnBrandColor}" />
+      <SolidColorBrush x:Key="SuiteFgBrandBrush" Color="{StaticResource SuiteFgBrandColor}" />
+      <SolidColorBrush x:Key="SuiteFgBrandHoverBrush" Color="{StaticResource SuiteFgBrandHoverColor}" />
+
+      <SolidColorBrush x:Key="SuiteBorderSubtleBrush" Color="{StaticResource SuiteBorderSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBorderDefaultBrush" Color="{StaticResource SuiteBorderDefaultColor}" />
+      <SolidColorBrush x:Key="SuiteBorderStrongBrush" Color="{StaticResource SuiteBorderStrongColor}" />
+      <SolidColorBrush x:Key="SuiteBorderFocusBrush" Color="{StaticResource SuiteBorderFocusColor}" />
+      <SolidColorBrush x:Key="SuiteBorderBrandBrush" Color="{StaticResource SuiteBorderBrandColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusSuccessBgBrush" Color="{StaticResource SuiteStatusSuccessBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusSuccessFgBrush" Color="{StaticResource SuiteStatusSuccessFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusSuccessBorderBrush" Color="{StaticResource SuiteStatusSuccessBorderColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusWarningBgBrush" Color="{StaticResource SuiteStatusWarningBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusWarningFgBrush" Color="{StaticResource SuiteStatusWarningFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusWarningBorderBrush" Color="{StaticResource SuiteStatusWarningBorderColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusDangerBgBrush" Color="{StaticResource SuiteStatusDangerBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerFgBrush" Color="{StaticResource SuiteStatusDangerFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerBorderBrush" Color="{StaticResource SuiteStatusDangerBorderColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerFillBrush" Color="{StaticResource SuiteStatusDangerFillColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusInfoBgBrush" Color="{StaticResource SuiteStatusInfoBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusInfoFgBrush" Color="{StaticResource SuiteStatusInfoFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusInfoBorderBrush" Color="{StaticResource SuiteStatusInfoBorderColor}" />
+
+      <!-- Elevation Shadows (Light) -->
+      <BoxShadows x:Key="SuiteShadow2">0 1 2 0 #24000000, 0 0 2 0 #1F000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow4">0 2 4 0 #24000000, 0 0 2 0 #1F000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow8">0 4 8 0 #24000000, 0 0 2 0 #1F000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow16">0 8 16 0 #24000000, 0 0 2 0 #1F000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow28">0 14 28 0 #3D000000, 0 0 8 0 #33000000</BoxShadows>
+
+      <!-- Bridge into Avalonia FluentTheme System Resources -->
+      <Color x:Key="SystemAccentColor">#FF0F6CBD</Color>
+      <Color x:Key="SystemAccentColorLight1">#FF2886DE</Color>
+      <Color x:Key="SystemAccentColorLight2">#FF479EF5</Color>
+      <Color x:Key="SystemAccentColorLight3">#FF62ABF5</Color>
+      <Color x:Key="SystemAccentColorDark1">#FF115EA3</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF0F548C</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF0E4775</Color>
+      <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="{StaticResource SuiteBgCanvasColor}" />
+    </ResourceDictionary>
+
+    <!-- DARK THEME -->
+    <ResourceDictionary x:Key="Dark">
+      <!-- Surfaces & Backgrounds -->
+      <Color x:Key="SuiteBgCanvasColor">#FF141414</Color>
+      <Color x:Key="SuiteBgSurfaceColor">#FF292929</Color>
+      <Color x:Key="SuiteBgSurfaceSubtleColor">#FF1F1F1F</Color>
+      <Color x:Key="SuiteBgSurfaceHoverColor">#FF3D3D3D</Color>
+      <Color x:Key="SuiteBgSurfacePressedColor">#FF1F1F1F</Color>
+      <Color x:Key="SuiteBgSurfaceSelectedColor">#FF333333</Color>
+      <Color x:Key="SuiteBgControlColor">#FF333333</Color>
+      <Color x:Key="SuiteBgControlDisabledColor">#FF242424</Color>
+      <Color x:Key="SuiteBgBrandColor">#FF2886DE</Color>
+      <Color x:Key="SuiteBgBrandHoverColor">#FF479EF5</Color>
+      <Color x:Key="SuiteBgBrandPressedColor">#FF115EA3</Color>
+      <Color x:Key="SuiteBgBrandSubtleColor">#FF082338</Color>
+      <Color x:Key="SuiteBgScrimColor">#99000000</Color>
+
+      <!-- Foregrounds -->
+      <Color x:Key="SuiteFgPrimaryColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteFgSecondaryColor">#FFD1D1D1</Color>
+      <Color x:Key="SuiteFgTertiaryColor">#FFADADAD</Color>
+      <Color x:Key="SuiteFgDisabledColor">#FF616161</Color>
+      <Color x:Key="SuiteFgOnBrandColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteFgBrandColor">#FF479EF5</Color>
+      <Color x:Key="SuiteFgBrandHoverColor">#FF62ABF5</Color>
+
+      <!-- Borders / Strokes -->
+      <Color x:Key="SuiteBorderSubtleColor">#FF3D3D3D</Color>
+      <Color x:Key="SuiteBorderDefaultColor">#FF525252</Color>
+      <Color x:Key="SuiteBorderStrongColor">#FF858585</Color>
+      <Color x:Key="SuiteBorderFocusColor">#FFFFFFFF</Color>
+      <Color x:Key="SuiteBorderBrandColor">#FF479EF5</Color>
+
+      <!-- Status -->
+      <Color x:Key="SuiteStatusSuccessBgColor">#FF094509</Color>
+      <Color x:Key="SuiteStatusSuccessFgColor">#FF54B054</Color>
+      <Color x:Key="SuiteStatusSuccessBorderColor">#FF107C10</Color>
+
+      <Color x:Key="SuiteStatusWarningBgColor">#FF4A1E04</Color>
+      <Color x:Key="SuiteStatusWarningFgColor">#FFFAA06B</Color>
+      <Color x:Key="SuiteStatusWarningBorderColor">#FFF7630C</Color>
+
+      <Color x:Key="SuiteStatusDangerBgColor">#FF3B0509</Color>
+      <Color x:Key="SuiteStatusDangerFgColor">#FFDC626D</Color>
+      <Color x:Key="SuiteStatusDangerBorderColor">#FFC50F1F</Color>
+      <Color x:Key="SuiteStatusDangerFillColor">#FFC50F1F</Color>
+
+      <Color x:Key="SuiteStatusInfoBgColor">#FF082338</Color>
+      <Color x:Key="SuiteStatusInfoFgColor">#FF62ABF5</Color>
+      <Color x:Key="SuiteStatusInfoBorderColor">#FF115EA3</Color>
+
+      <!-- Brushes -->
+      <SolidColorBrush x:Key="SuiteBgCanvasBrush" Color="{StaticResource SuiteBgCanvasColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceBrush" Color="{StaticResource SuiteBgSurfaceColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceSubtleBrush" Color="{StaticResource SuiteBgSurfaceSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceHoverBrush" Color="{StaticResource SuiteBgSurfaceHoverColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfacePressedBrush" Color="{StaticResource SuiteBgSurfacePressedColor}" />
+      <SolidColorBrush x:Key="SuiteBgSurfaceSelectedBrush" Color="{StaticResource SuiteBgSurfaceSelectedColor}" />
+      <SolidColorBrush x:Key="SuiteBgControlBrush" Color="{StaticResource SuiteBgControlColor}" />
+      <SolidColorBrush x:Key="SuiteBgControlDisabledBrush" Color="{StaticResource SuiteBgControlDisabledColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandBrush" Color="{StaticResource SuiteBgBrandColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandHoverBrush" Color="{StaticResource SuiteBgBrandHoverColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandPressedBrush" Color="{StaticResource SuiteBgBrandPressedColor}" />
+      <SolidColorBrush x:Key="SuiteBgBrandSubtleBrush" Color="{StaticResource SuiteBgBrandSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBgScrimBrush" Color="{StaticResource SuiteBgScrimColor}" />
+
+      <SolidColorBrush x:Key="SuiteFgPrimaryBrush" Color="{StaticResource SuiteFgPrimaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgSecondaryBrush" Color="{StaticResource SuiteFgSecondaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgTertiaryBrush" Color="{StaticResource SuiteFgTertiaryColor}" />
+      <SolidColorBrush x:Key="SuiteFgDisabledBrush" Color="{StaticResource SuiteFgDisabledColor}" />
+      <SolidColorBrush x:Key="SuiteFgOnBrandBrush" Color="{StaticResource SuiteFgOnBrandColor}" />
+      <SolidColorBrush x:Key="SuiteFgBrandBrush" Color="{StaticResource SuiteFgBrandColor}" />
+      <SolidColorBrush x:Key="SuiteFgBrandHoverBrush" Color="{StaticResource SuiteFgBrandHoverColor}" />
+
+      <SolidColorBrush x:Key="SuiteBorderSubtleBrush" Color="{StaticResource SuiteBorderSubtleColor}" />
+      <SolidColorBrush x:Key="SuiteBorderDefaultBrush" Color="{StaticResource SuiteBorderDefaultColor}" />
+      <SolidColorBrush x:Key="SuiteBorderStrongBrush" Color="{StaticResource SuiteBorderStrongColor}" />
+      <SolidColorBrush x:Key="SuiteBorderFocusBrush" Color="{StaticResource SuiteBorderFocusColor}" />
+      <SolidColorBrush x:Key="SuiteBorderBrandBrush" Color="{StaticResource SuiteBorderBrandColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusSuccessBgBrush" Color="{StaticResource SuiteStatusSuccessBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusSuccessFgBrush" Color="{StaticResource SuiteStatusSuccessFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusSuccessBorderBrush" Color="{StaticResource SuiteStatusSuccessBorderColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusWarningBgBrush" Color="{StaticResource SuiteStatusWarningBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusWarningFgBrush" Color="{StaticResource SuiteStatusWarningFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusWarningBorderBrush" Color="{StaticResource SuiteStatusWarningBorderColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusDangerBgBrush" Color="{StaticResource SuiteStatusDangerBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerFgBrush" Color="{StaticResource SuiteStatusDangerFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerBorderBrush" Color="{StaticResource SuiteStatusDangerBorderColor}" />
+      <SolidColorBrush x:Key="SuiteStatusDangerFillBrush" Color="{StaticResource SuiteStatusDangerFillColor}" />
+
+      <SolidColorBrush x:Key="SuiteStatusInfoBgBrush" Color="{StaticResource SuiteStatusInfoBgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusInfoFgBrush" Color="{StaticResource SuiteStatusInfoFgColor}" />
+      <SolidColorBrush x:Key="SuiteStatusInfoBorderBrush" Color="{StaticResource SuiteStatusInfoBorderColor}" />
+
+      <!-- Elevation Shadows (Dark) -->
+      <BoxShadows x:Key="SuiteShadow2">0 1 2 0 #47000000, 0 0 2 0 #3D000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow4">0 2 4 0 #47000000, 0 0 2 0 #3D000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow8">0 4 8 0 #47000000, 0 0 2 0 #3D000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow16">0 8 16 0 #47000000, 0 0 2 0 #3D000000</BoxShadows>
+      <BoxShadows x:Key="SuiteShadow28">0 14 28 0 #7A000000, 0 0 8 0 #66000000</BoxShadows>
+
+      <!-- Bridge into Avalonia FluentTheme System Resources -->
+      <Color x:Key="SystemAccentColor">#FF2886DE</Color>
+      <Color x:Key="SystemAccentColorLight1">#FF479EF5</Color>
+      <Color x:Key="SystemAccentColorLight2">#FF62ABF5</Color>
+      <Color x:Key="SystemAccentColorLight3">#FF77B7F7</Color>
+      <Color x:Key="SystemAccentColorDark1">#FF0F6CBD</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF115EA3</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF0F548C</Color>
+      <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="{StaticResource SuiteBgCanvasColor}" />
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- ==================== Typography ==================== -->
+  <!-- Bundle Inter (or Avalonia.Fonts.Inter) so Linux and Windows kiosks render identically -->
+  <FontFamily x:Key="SuiteFontSans">avares://Suite.Kiosk.UI/Assets/Fonts#Inter, Segoe UI Variable, Segoe UI, Noto Sans, Ubuntu, sans-serif</FontFamily>
+  <FontFamily x:Key="SuiteFontMono">avares://Suite.Kiosk.UI/Assets/Fonts#JetBrains Mono, Cascadia Code, DejaVu Sans Mono, Consolas, monospace</FontFamily>
+  <FontFamily x:Key="ContentControlThemeFontFamily">{StaticResource SuiteFontSans}</FontFamily>
+
+  <sys:Double x:Key="SuiteTextCaption2Size">10</sys:Double>
+  <sys:Double x:Key="SuiteTextCaption1Size">12</sys:Double>
+  <sys:Double x:Key="SuiteTextBody1Size">14</sys:Double>
+  <sys:Double x:Key="SuiteTextBody2Size">16</sys:Double>
+  <sys:Double x:Key="SuiteTextSubtitle2Size">16</sys:Double>
+  <sys:Double x:Key="SuiteTextSubtitle1Size">20</sys:Double>
+  <sys:Double x:Key="SuiteTextTitle3Size">24</sys:Double>
+  <sys:Double x:Key="SuiteTextTitle2Size">28</sys:Double>
+  <sys:Double x:Key="SuiteTextTitle1Size">32</sys:Double>
+  <sys:Double x:Key="SuiteTextDisplaySize">40</sys:Double>
+
+  <!-- ==================== Spacing (4px Base Grid) ==================== -->
+  <sys:Double x:Key="SuiteSpace0">0</sys:Double>
+  <sys:Double x:Key="SuiteSpace1">4</sys:Double>
+  <sys:Double x:Key="SuiteSpace2">8</sys:Double>
+  <sys:Double x:Key="SuiteSpace3">12</sys:Double>
+  <sys:Double x:Key="SuiteSpace4">16</sys:Double>
+  <sys:Double x:Key="SuiteSpace5">20</sys:Double>
+  <sys:Double x:Key="SuiteSpace6">24</sys:Double>
+  <sys:Double x:Key="SuiteSpace8">32</sys:Double>
+  <sys:Double x:Key="SuiteSpace10">40</sys:Double>
+  <sys:Double x:Key="SuiteSpace12">48</sys:Double>
+  <sys:Double x:Key="SuiteSpace16">64</sys:Double>
+
+  <Thickness x:Key="SuitePaddingCard">24</Thickness>
+  <Thickness x:Key="SuitePaddingCardCompact">16</Thickness>
+  <Thickness x:Key="SuitePaddingControl">16,12</Thickness>
+  <Thickness x:Key="SuitePaddingBadge">8,2</Thickness>
+  <Thickness x:Key="SuiteBorderThin">1</Thickness>
+  <Thickness x:Key="SuiteBorderThick">2</Thickness>
+
+  <!-- ==================== Corner Radii ==================== -->
+  <CornerRadius x:Key="SuiteRadiusNone">0</CornerRadius>
+  <CornerRadius x:Key="SuiteRadiusSm">2</CornerRadius>
+  <CornerRadius x:Key="SuiteRadiusMd">4</CornerRadius>
+  <CornerRadius x:Key="SuiteRadiusLg">8</CornerRadius>
+  <CornerRadius x:Key="SuiteRadiusXl">12</CornerRadius>
+  <CornerRadius x:Key="SuiteRadiusPill">9999</CornerRadius>
+
+  <!-- Override Avalonia FluentTheme Control Radii for Kiosk Geometry -->
+  <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+  <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+
+  <!-- ==================== Branch Kiosk Ergonomics (Touch-First) ==================== -->
+  <sys:Double x:Key="SuiteKioskControlHeight">48</sys:Double>
+  <sys:Double x:Key="SuiteKioskPrimaryCtaHeight">56</sys:Double>
+  <sys:Double x:Key="SuiteKioskListRowHeight">56</sys:Double>
+  <sys:Double x:Key="SuiteKioskHeaderHeight">64</sys:Double>
+
+  <!-- ==================== Motion Durations ==================== -->
+  <sys:TimeSpan x:Key="SuiteDurationUltraFast">0:0:0.050</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SuiteDurationFaster">0:0:0.100</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SuiteDurationFast">0:0:0.150</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SuiteDurationNormal">0:0:0.200</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SuiteDurationGentle">0:0:0.250</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SuiteDurationSlow">0:0:0.300</sys:TimeSpan>
+
+</ResourceDictionary>

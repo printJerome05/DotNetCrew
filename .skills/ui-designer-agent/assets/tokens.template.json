@@ -1,0 +1,147 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "name": "Fluent 2 Enterprise Baseline",
+    "version": "1.0.0",
+    "designLanguage": "Fluent2",
+    "density": "standard",
+    "defaultFont": "Segoe UI Variable"
+  },
+  "global": {
+    "spacing": {
+      "xxs": { "$value": "2px", "$type": "dimension" },
+      "xs": { "$value": "4px", "$type": "dimension" },
+      "sNudge": { "$value": "6px", "$type": "dimension" },
+      "s": { "$value": "8px", "$type": "dimension" },
+      "mNudge": { "$value": "10px", "$type": "dimension" },
+      "m": { "$value": "12px", "$type": "dimension" },
+      "l": { "$value": "16px", "$type": "dimension" },
+      "xl": { "$value": "20px", "$type": "dimension" },
+      "xxl": { "$value": "24px", "$type": "dimension" },
+      "xxxl": { "$value": "32px", "$type": "dimension" }
+    },
+    "radius": {
+      "none": { "$value": "0px", "$type": "dimension" },
+      "control": { "$value": "4px", "$type": "dimension" },
+      "overlay": { "$value": "8px", "$type": "dimension" },
+      "pill": { "$value": "9999px", "$type": "dimension" }
+    },
+    "typography": {
+      "fontFamilyBase": { "$value": "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif", "$type": "fontFamily" },
+      "fontFamilyDesktop": { "$value": "Segoe UI Variable Text", "$type": "fontFamily" },
+      "fontFamilyMono": { "$value": "'Cascadia Code', 'Consolas', monospace", "$type": "fontFamily" },
+      "ramp": {
+        "caption": { "size": "12px", "lineHeight": "16px", "weight": 400 },
+        "body": { "size": "14px", "lineHeight": "20px", "weight": 400 },
+        "bodyStrong": { "size": "14px", "lineHeight": "20px", "weight": 600 },
+        "bodyLarge": { "size": "18px", "lineHeight": "24px", "weight": 400 },
+        "subtitle": { "size": "20px", "lineHeight": "28px", "weight": 600 },
+        "title": { "size": "28px", "lineHeight": "36px", "weight": 600 },
+        "titleLarge": { "size": "40px", "lineHeight": "52px", "weight": 600 },
+        "display": { "size": "68px", "lineHeight": "92px", "weight": 600 }
+      }
+    },
+    "density": {
+      "standard": {
+        "controlHeight": "32px",
+        "gridRowHeight": "40px",
+        "containerPadding": "16px"
+      },
+      "compact": {
+        "controlHeight": "28px",
+        "gridRowHeight": "32px",
+        "containerPadding": "12px"
+      }
+    }
+  },
+  "themes": {
+    "light": {
+      "colorNeutralBackground1": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralBackground2": { "$value": "#F5F5F5", "$type": "color" },
+      "colorNeutralBackground3": { "$value": "#EBEBEB", "$type": "color" },
+      "colorNeutralBackgroundElevated": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralForeground1": { "$value": "#242424", "$type": "color" },
+      "colorNeutralForeground2": { "$value": "#5C5C5C", "$type": "color" },
+      "colorNeutralForegroundDisabled": { "$value": "#767676", "$type": "color" },
+      "colorNeutralForegroundOnBrand": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralStroke1": { "$value": "#8A8A8A", "$type": "color" },
+      "colorNeutralStroke2": { "$value": "#E0E0E0", "$type": "color" },
+      "colorStrokeFocus2": { "$value": "#0F6CBD", "$type": "color" },
+      "colorBrandBackground": { "$value": "#0F6CBD", "$type": "color" },
+      "colorBrandBackgroundHover": { "$value": "#115EA3", "$type": "color" },
+      "colorBrandBackgroundPressed": { "$value": "#0C3B5E", "$type": "color" },
+      "colorBrandForeground1": { "$value": "#0F6CBD", "$type": "color" },
+      "colorStatusSuccessBackground": { "$value": "#DFF6DD", "$type": "color" },
+      "colorStatusSuccessForeground": { "$value": "#0E700E", "$type": "color" },
+      "colorStatusWarningBackground": { "$value": "#FFF4CE", "$type": "color" },
+      "colorStatusWarningForeground": { "$value": "#7A4E00", "$type": "color" },
+      "colorStatusDangerBackground": { "$value": "#FDE7E9", "$type": "color" },
+      "colorStatusDangerForeground": { "$value": "#B10E1C", "$type": "color" },
+      "colorStatusInfoBackground": { "$value": "#EBF3FC", "$type": "color" },
+      "colorStatusInfoForeground": { "$value": "#0F548C", "$type": "color" }
+    },
+    "dark": {
+      "colorNeutralBackground1": { "$value": "#1F1F1F", "$type": "color" },
+      "colorNeutralBackground2": { "$value": "#292929", "$type": "color" },
+      "colorNeutralBackground3": { "$value": "#141414", "$type": "color" },
+      "colorNeutralBackgroundElevated": { "$value": "#2E2E2E", "$type": "color" },
+      "colorNeutralForeground1": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralForeground2": { "$value": "#C7C7C7", "$type": "color" },
+      "colorNeutralForegroundDisabled": { "$value": "#949494", "$type": "color" },
+      "colorNeutralForegroundOnBrand": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralStroke1": { "$value": "#757575", "$type": "color" },
+      "colorNeutralStroke2": { "$value": "#3D3D3D", "$type": "color" },
+      "colorStrokeFocus2": { "$value": "#479EF5", "$type": "color" },
+      "colorBrandBackground": { "$value": "#115EA3", "$type": "color" },
+      "colorBrandBackgroundHover": { "$value": "#0F6CBD", "$type": "color" },
+      "colorBrandBackgroundPressed": { "$value": "#0C3B5E", "$type": "color" },
+      "colorBrandForeground1": { "$value": "#479EF5", "$type": "color" },
+      "colorStatusSuccessBackground": { "$value": "#133117", "$type": "color" },
+      "colorStatusSuccessForeground": { "$value": "#77D97B", "$type": "color" },
+      "colorStatusWarningBackground": { "$value": "#3A2B07", "$type": "color" },
+      "colorStatusWarningForeground": { "$value": "#FCE100", "$type": "color" },
+      "colorStatusDangerBackground": { "$value": "#3F1317", "$type": "color" },
+      "colorStatusDangerForeground": { "$value": "#F48C94", "$type": "color" },
+      "colorStatusInfoBackground": { "$value": "#102B42", "$type": "color" },
+      "colorStatusInfoForeground": { "$value": "#7DC0FF", "$type": "color" }
+    },
+    "highContrast": {
+      "colorNeutralBackground1": { "$value": "#000000", "$type": "color" },
+      "colorNeutralBackground2": { "$value": "#000000", "$type": "color" },
+      "colorNeutralBackground3": { "$value": "#000000", "$type": "color" },
+      "colorNeutralBackgroundElevated": { "$value": "#000000", "$type": "color" },
+      "colorNeutralForeground1": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralForeground2": { "$value": "#FFFF00", "$type": "color" },
+      "colorNeutralForegroundDisabled": { "$value": "#3FF23F", "$type": "color" },
+      "colorNeutralForegroundOnBrand": { "$value": "#000000", "$type": "color" },
+      "colorNeutralStroke1": { "$value": "#FFFFFF", "$type": "color" },
+      "colorNeutralStroke2": { "$value": "#FFFFFF", "$type": "color" },
+      "colorStrokeFocus2": { "$value": "#FFFF00", "$type": "color" },
+      "colorBrandBackground": { "$value": "#1AEBFF", "$type": "color" },
+      "colorBrandBackgroundHover": { "$value": "#FFFF00", "$type": "color" },
+      "colorBrandBackgroundPressed": { "$value": "#FFFFFF", "$type": "color" },
+      "colorBrandForeground1": { "$value": "#1AEBFF", "$type": "color" },
+      "colorStatusSuccessBackground": { "$value": "#000000", "$type": "color" },
+      "colorStatusSuccessForeground": { "$value": "#3FF23F", "$type": "color" },
+      "colorStatusWarningBackground": { "$value": "#000000", "$type": "color" },
+      "colorStatusWarningForeground": { "$value": "#FFFF00", "$type": "color" },
+      "colorStatusDangerBackground": { "$value": "#000000", "$type": "color" },
+      "colorStatusDangerForeground": { "$value": "#FF7A85", "$type": "color" },
+      "colorStatusInfoBackground": { "$value": "#000000", "$type": "color" },
+      "colorStatusInfoForeground": { "$value": "#1AEBFF", "$type": "color" }
+    }
+  },
+  "contrastPairs": [
+    { "foreground": "colorNeutralForeground1", "background": "colorNeutralBackground1", "minRatio": 4.5, "label": "Primary ink on primary canvas" },
+    { "foreground": "colorNeutralForeground1", "background": "colorNeutralBackground2", "minRatio": 4.5, "label": "Primary ink on secondary chrome" },
+    { "foreground": "colorNeutralForeground2", "background": "colorNeutralBackground1", "minRatio": 4.5, "label": "Secondary ink on primary canvas" },
+    { "foreground": "colorNeutralForeground2", "background": "colorNeutralBackground2", "minRatio": 4.5, "label": "Secondary ink on secondary chrome" },
+    { "foreground": "colorNeutralForegroundOnBrand", "background": "colorBrandBackground", "minRatio": 4.5, "label": "Primary CTA text on brand fill" },
+    { "foreground": "colorBrandForeground1", "background": "colorNeutralBackground1", "minRatio": 4.5, "label": "Brand link/accent text on canvas" },
+    { "foreground": "colorNeutralStroke1", "background": "colorNeutralBackground1", "minRatio": 3.0, "label": "Interactive control border on canvas" },
+    { "foreground": "colorStatusSuccessForeground", "background": "colorStatusSuccessBackground", "minRatio": 4.5, "label": "Success badge text" },
+    { "foreground": "colorStatusWarningForeground", "background": "colorStatusWarningBackground", "minRatio": 4.5, "label": "Warning badge text" },
+    { "foreground": "colorStatusDangerForeground", "background": "colorStatusDangerBackground", "minRatio": 4.5, "label": "Danger badge text" },
+    { "foreground": "colorStatusInfoForeground", "background": "colorStatusInfoBackground", "minRatio": 4.5, "label": "Info badge text" }
+  ]
+}

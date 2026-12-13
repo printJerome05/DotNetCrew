@@ -1,0 +1,58 @@
+{
+    "expectations":  [
+                         {
+                             "text":  "Uses Fluent 2 / Windows 11 design tokens (Segoe UI Variable type ramp and 4px/8px/12px spacing scale) stored in a structured tokens.json",
+                             "passed":  true,
+                             "evidence":  "outputs/design-tokens.json defines Windows 11 Fluent Light/Dark palettes, Segoe UI Variable Text typography ramp, and spacing metrics."
+                         },
+                         {
+                             "text":  "Uses Application.SetColorMode(SystemColorMode.System) before form creation for .NET 10 WinForms dark mode without experimental WFO5001 suppression",
+                             "passed":  false,
+                             "evidence":  "outputs/AppTheme.cs:268-276 wraps Application.SetColorMode in \u0027#pragma warning disable WFO5001\u0027, treating .NET 10 WinForms dark mode as still experimental."
+                         },
+                         {
+                             "text":  "Produces a valid C# WinForms AppTheme.cs helper with semantic light/dark palettes and GDI+ Font disposal guidance (never called inside InitializeComponent)",
+                             "passed":  true,
+                             "evidence":  "outputs/AppTheme.cs implements Light/Dark palettes, cached GDI+ Font pool, and Designer-safe OnLoad/OnDpiChanged application outside InitializeComponent()."
+                         },
+                         {
+                             "text":  "Documents all 5 UI states (Populated, Loading, Empty, Validation Error, Submitting), keyboard TabIndex/shortcuts, and a Nielsen 10 heuristics audit",
+                             "passed":  false,
+                             "evidence":  "outputs/wireframe.md covers keyboard flows and partial states, but completely omits a Nielsen 10 Usability Heuristics audit (0 matches across all output files)."
+                         },
+                         {
+                             "text":  "Runs a WCAG contrast / conformance check verifying \u003e= 4.5:1 body text contrast across themes and produces a clean handoff spec for the desktop engineer without editing .Designer.cs",
+                             "passed":  false,
+                             "evidence":  "outputs/design-tokens.json only states accessibilityTarget as prose; no programmatic WCAG contrast verification or conformance scan was executed (Test-DesignConformance.ps1 reported 0/0 structured contrast pairs)."
+                         }
+                     ],
+    "summary":  {
+                    "passed":  2,
+                    "failed":  3,
+                    "total":  5,
+                    "pass_rate":  0.4
+                },
+    "timing":  {
+                   "executor_duration_seconds":  211.0,
+                   "total_duration_seconds":  211.0
+               },
+    "claims":  [
+                   {
+                       "claim":  "Windows 11 Fluent Light \u0026 Dark palettes meet WCAG AA",
+                       "type":  "quality",
+                       "verified":  false,
+                       "evidence":  "No contrast calculation or programmatic verification artifact was produced to verify palette contrast ratios."
+                   }
+               ],
+    "eval_feedback":  {
+                          "suggestions":  [
+
+                                          ],
+                          "overall":  "Baseline clearly exposes the value of .NET 10 API accuracy, Nielsen heuristic auditing, and deterministic WCAG verification."
+                      },
+    "execution_metrics":  {
+                              "output_chars":  90510,
+                              "errors_encountered":  0,
+                              "total_tool_calls":  0
+                          }
+}
