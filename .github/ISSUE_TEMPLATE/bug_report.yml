@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a broken scanner, hook, installer issue, or incorrect skill rule
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Affected Pod or Script
+      placeholder: e.g., winforms-desktop-agent, Install-DotNetCrew.ps1, Invoke-PostEditScanner.ps1
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Target .NET Runtime / Environment
+      options:
+        - ".NET 8 / 9 / 10+ (SDK-style)"
+        - ".NET Framework 4.x (MSBuild)"
+        - "Mixed C# & VB.NET Solution"
+        - "Repository Tooling / CI / Installer"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug, false positive, or unexpected behavior clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Command, prompt, or anonymized snippet that triggers the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened instead?
+    validations:
+      required: false

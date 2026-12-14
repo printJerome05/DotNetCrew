@@ -27,7 +27,7 @@ try {
 
     # Check if there are modified C#/VB.NET application files outside .skills/
     $changedDotNet = @(& git -C $repoDir status --porcelain 2>$null | Where-Object {
-        $_ -match '\.(cs|vb|csproj|vbproj)$' -and $_ -notmatch '(\.skills/|dotnet-skills-eval-workspace/)'
+        $_ -match '\.(cs|vb|csproj|vbproj)$' -and $_ -notmatch '(\.skills/|[^/]*-workspace/)'
     })
     if ($changedDotNet.Count -eq 0) {
         Write-Output '{"decision":"allow"}'

@@ -1,0 +1,15 @@
+{
+  "scannedAt": "",
+  "rootPath": ".",
+  "solutionFiles": [],
+  "projectCount": 0,
+  "hasDirectoryProps": false,
+  "tooling": {
+    "dotnetAvailable": false,
+    "dotnetSdks": [],
+    "msbuildAvailable": false,
+    "msbuildPath": ""
+  },
+  "languagesDetected": [],
+  "projects": []
+}

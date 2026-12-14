@@ -1,0 +1,26 @@
+name: New Pod or Rule Improvement
+description: Propose a new specialist pod, scanner rule, or routing enhancement
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Target Pod (or Proposed New Pod Name)
+      placeholder: e.g., data-persistence-agent or maui-mobile-agent
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Engineering Problem / Gap
+      description: What recurring C# or VB.NET pitfall should DotNetCrew guard against?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Rule, Scanner, or Pod Design
+      description: Outline the rule, deterministic check, and example bad/good fixtures.
+    validations:
+      required: true

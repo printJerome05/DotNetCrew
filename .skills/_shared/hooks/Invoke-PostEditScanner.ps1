@@ -19,8 +19,8 @@ try {
         exit 0
     }
 
-    # Skip internal customization, eval, and scratch files so authoring skills never triggers app scanners
-    if ($editedPath -match '(?i)[\\/](\.skills|\.agents|dotnet-skills-eval-workspace|bin|obj)[\\/]') {
+    # Skip internal customization, eval workspaces, build artifacts, and scratch files
+    if ($editedPath -match '(?i)[\\/](\.skills|\.agents|[^\\/]*-workspace|bin|obj|node_modules|TestResults)[\\/]') {
         Write-Output '{}'
         exit 0
     }
@@ -44,6 +44,9 @@ try {
         $scannerPath = Join-Path $skillsRoot "web-frontend-agent\scripts\Test-RazorAndWebAssets.ps1"
         $scannerLabel = "Test-RazorAndWebAssets.ps1"
         $extraArgs = @("-FailOnFindings")
+    } elseif ($ext -in @(".xaml", ".axaml")) {
+        $scannerPath = Join-Path $skillsRoot "ui-designer-agent\scripts\Test-DesignConformance.ps1"
+        $scannerLabel = "Test-DesignConformance.ps1"
     } elseif ($ext -eq ".cs") {
         $scannerPath = Join-Path $skillsRoot "data-persistence-agent\scripts\Scan-DataLayerRisks.ps1"
         $scannerLabel = "Scan-DataLayerRisks.ps1"

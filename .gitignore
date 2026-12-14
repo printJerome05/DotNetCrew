@@ -1,0 +1,38 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# .NET build artifacts (if temp test projects are ever created)
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+
+# Skill evaluation workspaces & temporary review artifacts
+dotnet-skills-eval-workspace/
+*-workspace/
+*.skill
+
+# Pod scratchpads (keep README.md and .gitkeep tracked, ignore throwaway experiments)
+.skills/*/scratch/*
+!.skills/*/scratch/README.md
+!.skills/*/scratch/.gitkeep
+
+# Per-task blackboard archives, local machine profiles & hook state
+.skills/_shared/blackboard/archive/
+.skills/_shared/blackboard/active.json
+.skills/_shared/memory/metrics.jsonl
+.skills/_shared/memory/solution-profile.json
+.hook_state.json
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

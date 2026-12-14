@@ -4,7 +4,7 @@ Antigravity dynamic workflow: Parallel read-only .NET architectural, polyglot, d
 
 Invoke from @orchestrator.md or dotnet-orchestrator via:
     run_workflow(
-        ScriptPath="c:/Users/Jerome/Documents/C# Agents/.skills/dotnet-orchestrator/scripts/audit_workflow.py",
+        ScriptPath=".skills/dotnet-orchestrator/scripts/audit_workflow.py",
         Description="Run comprehensive read-only multi-pod .NET solution audit",
         Args={
             "target_path": ".",

@@ -93,7 +93,7 @@ Keep the user's application directories spotless during exploration and design:
 Before declaring any backend task complete:
 1. **Static Anti-Pattern Gate:** Run PowerShell scanner against modified backend paths:
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "c:\Users\Jerome\Documents\C# Agents\.skills\backend-dotnet-agent\scripts\Test-BackendAntiPatterns.ps1" -Path "<target-project-or-file>"
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".skills/backend-dotnet-agent/scripts/Test-BackendAntiPatterns.ps1" -Path "<target-project-or-file>"
    ```
    Resolve every reported socket, captive-scope, sync-over-async, cancellation, or swallowed-exception finding.
 2. **Deterministic Build & Scope Validation:**

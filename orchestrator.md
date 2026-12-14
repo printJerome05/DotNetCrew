@@ -33,6 +33,9 @@ Inspect the user's goal, target files, and SDLC stage, then assign one or more p
 | **`qa-testing-agent`** | Automated Testing & TDD Engineer | `xUnit`, `NUnit`, `MSTest` (C# & VB.NET), `WebApplicationFactory`, `Testcontainers`, `Moq`/`NSubstitute`, `Playwright` E2E, WinForms Presenter test harnesses, coverage gaps. | `scratch/` (edge-case matrices), `testing/` (`dotnet test`/`vstest` runners), `memory/` |
 | **`security-auditor-agent`** | **Read-Only** AppSec & Static Analysis Gate | **Auto-assigned after code edits:** SQL injection, XSS/CSRF (`ValidateAntiForgeryToken`), IDOR/AuthZ gaps, exposed secrets in `Web.config`/`App.config`/`appsettings.json`, `BinaryFormatter`, NuGet CVEs. | `scratch/` (audit workbooks — **never edits app code**), `testing/` (secret/CVE scans), `memory/` |
 | **`devops-release-agent`** | Build, Packaging, CI/CD & Production Engineer | `Directory.Build.props`, MSBuild, GitHub Actions, Azure DevOps, Docker, IIS/Kestrel hosting, ClickOnce/MSIX/Velopack installers, EF Migration Bundles, HealthChecks/OpenTelemetry. | `scratch/` (pipeline/manifest staging), `testing/` (`dotnet publish` dry-runs), `memory/` |
+| **`reporting-printing-agent`** | Enterprise Reporting, PDF & Excel Export Specialist | RDLC / `ReportViewerCore.WinForms`, Crystal Reports, FastReport, QuestPDF invoices/statements, ClosedXML / EPPlus Excel exports, WinForms `PrintDocument`, ESC/POS thermal receipt printing. | `scratch/` (report/layout drafts), `scripts/Scan-ReportingAntiPatterns.ps1`, `memory/` |
+| **`performance-profiler-agent`** | Benchmarking, Allocation, SQL Plan & UI Perf Specialist | `BenchmarkDotNet`, `dotnet-trace`, `dotnet-counters`, `dotnet-gcdump`, `Span<T>` / `ArrayPool<T>` zero-alloc refactors, GC/LOH pressure, EF Core & SQL query plans, WinForms layout/paint latency. | `scratch/` (benchmarks & trace logs), `scripts/Scan-PerformanceHotspots.ps1`, `memory/` |
+| **`ai-integration-agent`** | .NET AI, `Microsoft.Extensions.AI`, Ollama & MCP Specialist | `IChatClient` / `IEmbeddingGenerator`, Semantic Kernel / Microsoft Agent Framework, Ollama / LM Studio local models, RAG workflows, custom stdio/HTTP MCP servers via the official `ModelContextProtocol` C# SDK. | `scratch/` (prompt/MCP drafts), `scripts/Scan-AiIntegrationRisks.ps1`, `memory/` |
 
 ---
 
@@ -96,7 +99,7 @@ Before concluding any substantive prompt, execute this **4-step ACE (Agentic Con
    - Update `.skills/<pod>/memory/distilled-rules.md` with an atomic, actionable rule (explain *why* it matters, avoid vague platitudes).
    - If a reusable code/UI/SQL pattern was crafted, save or update it in `.skills/<pod>/memory/proven-patterns.md`.
    - If a cross-cutting architectural decision was made, record it in `.skills/_shared/memory/global-lessons.md`.
-3. **Expand Regression Evals:** When a subtle bug, designer break, or user correction occurred, add a anonymized test prompt + expectation to `.skills/<pod>/evals/evals.json` so future `skill-creator` runs verify the pod never regresses on it.
+3. **Expand Regression Evals:** When a subtle bug, designer break, or user correction occurred, add an anonymized test prompt + expectation to `.skills/<pod>/evals/evals.json` so future regression evaluations verify the pod never regresses on it.
 4. **Enforce Anti-Bloat Compaction:**
    - `distilled-rules.md` must stay **under 120 lines** so Tier-2 activation remains lightning-fast.
    - Whenever `distilled-rules.md` exceeds 120 lines, run `.skills/_shared/scripts/Compact-SkillMemory.py` (or merge overlapping bullets into higher-order principles and graduate bulky code examples into `.skills/<pod>/references/`).

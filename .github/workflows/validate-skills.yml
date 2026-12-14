@@ -1,0 +1,73 @@
+name: Validate DotNetCrew Skills
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML for frontmatter validation
+        run: python -m pip install --upgrade pyyaml
+
+      - name: Validate all SKILL.md frontmatter (Validate-SkillFrontmatter.py)
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = "1"
+          python ".skills/_shared/scripts/Validate-SkillFrontmatter.py" --skills-root ".skills"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Audit pod memory health (Compact-SkillMemory.py)
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = "1"
+          python ".skills/_shared/scripts/Compact-SkillMemory.py" --skills-root ".skills"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run all pod self-tests
+        shell: pwsh
+        run: |
+          $failed = @()
+          Get-ChildItem -LiteralPath ".skills" -Directory |
+            Where-Object { $_.Name -ne '_shared' -and -not $_.Name.StartsWith('.') } |
+            ForEach-Object {
+              $testScript = Join-Path $_.FullName "testing/Run-PodSelfTest.ps1"
+              if (Test-Path $testScript) {
+                Write-Host "Running self-test for $($_.Name)..."
+                powershell -NoProfile -ExecutionPolicy Bypass -File $testScript
+                if ($LASTEXITCODE -ne 0) { $failed += $_.Name }
+              } else {
+                Write-Error "Missing required self-test script: $testScript"
+                $failed += $_.Name
+              }
+            }
+          if ($failed.Count -gt 0) {
+            Write-Error "Self-tests failed for: $($failed -join ', ')"
+            exit 1
+          }
+
+      - name: Run routing regression, doc parity, portability & installer smoke tests
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File ".skills/_shared/scripts/Test-RepoIntegrity.ps1"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run secret scan guard on repo
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File ".skills/_shared/scripts/Test-StagedSecrets.ps1" -ScanRepo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

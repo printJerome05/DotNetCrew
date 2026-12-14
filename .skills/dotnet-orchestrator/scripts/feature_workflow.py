@@ -4,7 +4,7 @@ Antigravity dynamic workflow: End-to-end multi-pod .NET feature slice delivery.
 
 Invoke from @orchestrator.md or dotnet-orchestrator via:
     run_workflow(
-        ScriptPath="c:/Users/Jerome/Documents/C# Agents/.skills/dotnet-orchestrator/scripts/feature_workflow.py",
+        ScriptPath=".skills/dotnet-orchestrator/scripts/feature_workflow.py",
         Description="Deliver multi-layer .NET feature slice with QA and Security gates",
         Args={
             "goal": "Add purchase order approval workflow across SQL, Web API, and WinForms",

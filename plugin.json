@@ -1,0 +1,16 @@
+{
+  "name": "dotnet-crew",
+  "displayName": "DotNetCrew (C# & VB.NET Team)",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "author": "Jerome (printJerome05) and DotNetCrew Contributors",
+  "repository": "https://github.com/printJerome05/DotNetCrew",
+  "homepage": "https://github.com/printJerome05/DotNetCrew#readme",
+  "description": "Self-evolving multi-agent skill suite of 14 specialist pods for C# and VB.NET across .NET Framework 4.x and modern .NET 8/9/10+ (WinForms, WPF, WinUI 3, MAUI, Avalonia, ASP.NET Core MVC/API, Blazor, Console, EF Core/Dapper/ADO.NET, UI/UX Design Systems, Reporting, Perf, AI/MCP, QA, Security, DevOps).",
+  "suggestedPrompts": [
+    "Plan a new feature across our VB.NET WinForms client and ASP.NET Core Web API using @orchestrator.md and wait for approval",
+    "Redesign our WinForms dashboard with Fluent 2 Light/Dark design tokens using @orchestrator.md",
+    "Audit our current git diff for SQL injection, CSRF, IDOR, and hardcoded secrets using the read-only security auditor",
+    "Diagnose why our WinForms screen freezes on Save and add deterministic xUnit regression tests"
+  ]
+}

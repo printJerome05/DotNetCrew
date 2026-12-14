@@ -1,0 +1,39 @@
+{
+  "dotnet-secret-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"../.skills/_shared/hooks/Invoke-PreToolSecretGuard.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "dotnet-edit-scanner": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"../.skills/_shared/hooks/Invoke-PostEditScanner.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "dotnet-stop-build-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"../.skills/_shared/hooks/Invoke-StopBuildCheck.ps1\"",
+        "timeout": 10
+      }
+    ]
+  }
+}

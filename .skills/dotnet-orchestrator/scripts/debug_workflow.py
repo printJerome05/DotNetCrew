@@ -4,7 +4,7 @@ Antigravity dynamic workflow: Hypothesis-driven .NET crash, UI deadlock, and bug
 
 Invoke from @orchestrator.md or dotnet-orchestrator via:
     run_workflow(
-        ScriptPath="c:/Users/Jerome/Documents/C# Agents/.skills/dotnet-orchestrator/scripts/debug_workflow.py",
+        ScriptPath=".skills/dotnet-orchestrator/scripts/debug_workflow.py",
         Description="Diagnose .NET root cause, build failing repro, apply surgical fix, and verify",
         Args={
             "symptom": "WinForms FrmLedger freezes indefinitely when clicking Save Invoice",

@@ -2,7 +2,7 @@
 
 Curated high-signal WinForms & WPF desktop engineering rules. Hard budget: **<= 120 lines**.
 
-- **Designer Purity:** Never place conditionals, loops, DI/service calls, or SQL queries inside `InitializeComponent()` in `*.Designer.cs` or `*.Designer.vb`; Visual Studio Designer silently fails to load the form or deletes custom statements on re-serialization.
+- **Designer Purity:** Keep `InitializeComponent()` inside `*.Designer.cs` and `*.Designer.vb` strictly limited to Designer-serializable statements—no conditionals, loops, DI lookups, or SQL queries, otherwise Visual Studio Designer fails to open the form or drops manual statements on re-serialization.
 - **Design-Time Guard:** Custom `UserControl` constructors and `Load` handlers must guard runtime-only calls with `LicenseManager.UsageMode == LicenseUsageMode.Designtime` (not `this.DesignMode` alone, which returns `false` for nested child controls).
 - **Zero UI-Thread Blocking:** Never call `.Result`, `.Wait()`, or `.GetAwaiter().GetResult()` inside WinForms/WPF event handlers—`WindowsFormsSynchronizationContext` deadlocks immediately when awaiting tasks that capture context.
 - **Form Lifetime Cancellation:** Tie long-running async operations on a Form to a form-owned `CancellationTokenSource` cancelled and disposed in `FormClosing` / `Dispose(bool)` so post-close callbacks never throw `ObjectDisposedException`.
