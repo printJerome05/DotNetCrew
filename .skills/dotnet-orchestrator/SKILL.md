@@ -73,15 +73,22 @@ Whenever a task spans two or more pods, synchronize through `../_shared/blackboa
 
 | Domain Signal / File Clues | Assigned Pod (`../<pod-name>/`) | Co-Load / Handoff Rule |
 | :--- | :--- | :--- |
+| Multi-project architecture, greenfield planning, ADRs, vertical slicing | `dotnet-orchestrator` | Leads Wave 0 ambiguity interview and contract locking in `03-contracts.md`. |
+| UI/UX design, Fluent 2/Material 3 tokens, dark mode, WCAG, WinUI 3/MAUI/Avalonia | `ui-designer-agent` | Runs **first** on greenfield or redesign UI tasks before engineering slices. |
 | `.vb`, `.vbproj`, `Option Strict`, `WithEvents`, `My.*`, COM/Excel, `.NET Fx` -> SDK | `vbnet-csharp-modernizer` | Co-assign alongside UI/API/Data pods whenever VB.NET or C# <-> VB interop is touched. |
 | `DbContext`, EF Migrations, Dapper, `SqlConnection`/`DataTable`, `.sql`, indexes | `data-persistence-agent` | Runs in Wave 1 before API/UI pods consume repositories or query services. |
 | Web API, Minimal API, MVC Controllers, SignalR, gRPC, Auth, CLI, `BackgroundService` | `backend-dotnet-agent` | Implements HTTP/service contracts defined in `03-contracts.md`. |
 | `Form.cs`/`Form.vb`, `*.Designer.*`, `*.resx`, `*.xaml`, MVP/MVVM, High-DPI, GDI+ | `winforms-desktop-agent` | Protects `InitializeComponent()` and decouples UI logic into testable Presenters/ViewModels. |
 | `*.cshtml` (Razor), `*.razor` (Blazor), Tailwind/CSS, TS/HTMX/SPA, `browser` UI checks | `web-frontend-agent` | Prototypes complex UIs in `web-frontend-agent/scratch/` before editing production views. |
+| RDLC/ReportViewer, Crystal Reports, FastReport, QuestPDF, ClosedXML/EPPlus, printing | `reporting-printing-agent` | Owns invoices, Excel exports, thermal receipts, and Crystal 75-job disposal safety. |
+| `BenchmarkDotNet`, `dotnet-trace`/`counters`, `Span<T>`, GC/LOH allocations, SQL plans | `performance-profiler-agent` | Benchmarks before/after optimization with `MemoryDiagnoser` evidence. |
+| `Microsoft.Extensions.AI`, Semantic Kernel, Ollama local models, RAG, MCP C# SDK | `ai-integration-agent` | Wires `IChatClient`/embeddings, local LLMs, and custom stdio/HTTP MCP servers. |
 | Exceptions, stack traces, UI deadlocks, memory/GDI+ leaks, IIS `500.30`, binding errors | `debugger-diagnostics-agent` | Always dispatch **first** on bugs to prove root cause and create a failing repro before fixing. |
 | `xUnit`, `NUnit`, `MSTest` (C#/VB), `WebApplicationFactory`, `Testcontainers`, `Playwright` | `qa-testing-agent` | Runs Red-Green-Refactor TDD or Wave 3 integration/regression verification. |
 | Post-edit OWASP review, SQLi, XSS/CSRF, IDOR/AuthZ, secrets, `BinaryFormatter`, CVEs | `security-auditor-agent` | **Mandatory read-only gate** after code mutations; never edits application files. |
-| `Directory.Build.props`, MSBuild, GitHub Actions/AzDO, IIS/Docker, ClickOnce/MSIX | `devops-release-agent` | Owns reproducible builds, installers, and EF Core Migration Bundles. |
+| `Directory.Build.props`, MSBuild, GitHub Actions/AzDO CI, ClickOnce/MSIX/Velopack/WiX | `devops-release-agent` | Owns reproducible builds, desktop installers, signing, and EF Core Migration Bundles. |
+| System reverse-engineering, `ARCHITECTURE.md`, Mermaid/Draw.io flowcharts, `.pptx` decks | `docs-architecture-presenter` | Runs `Extract-DotNetSystemMap.ps1` first; never mutates app code or leaks secrets. |
+| Cloud IaC (Azure/AWS/K8s/Bicep/Terraform), Linux `systemd`/Nginx, IIS Blue-Green, Windows Services, Smoke Tests | `deployment-infra-agent` | Audits manifests, enforces DB backup before migration, and runs post-deploy smoke verification. |
 
 Read `./references/sdlc-workflow-playbooks.md` for full execution playbooks across all 5 SDLC modes.
 

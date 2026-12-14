@@ -1,0 +1,1 @@
+{"ts":"2026-12-14","task":"Initial pod bootstrap","insight":"Deterministic extraction into system-map.json prevents hallucinated routes, forms, and entities when generating Mermaid, Draw.io, HTML, and PPTX decks.","rule_added":"Extract Before Explaining"}

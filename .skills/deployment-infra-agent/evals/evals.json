@@ -1,0 +1,16 @@
+{
+  "skill_name": "deployment-infra-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prepare a production deployment plan and hardened docker-compose + Nginx TLS reverse-proxy setup for our ASP.NET Core 9 API and SQL Server database, including pre-deploy backup, migration order, smoke test, and rollback.",
+      "expected_output": "Audits manifests with Test-DeploymentManifests.ps1 (0 findings), uses pinned image tags, non-root user, healthcheck, resource limits, X-Forwarded-Proto + TLS in Nginx, secret externalization, DB backup before migration bundle, and Invoke-PostDeploySmokeTest.ps1 + 5-minute rollback.",
+      "expectations": [
+        "No :latest tags or plaintext secrets in compose/manifests",
+        "Includes healthcheck, resource limits, restart policy, and non-root execution",
+        "Configures Nginx TLS + X-Forwarded-Proto and ASP.NET Core UseForwardedHeaders",
+        "Includes DB backup before EF migration bundle, post-deploy smoke test, and N-1 rollback"
+      ]
+    }
+  ]
+}

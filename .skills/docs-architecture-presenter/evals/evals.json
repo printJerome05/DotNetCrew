@@ -1,0 +1,16 @@
+{
+  "skill_name": "docs-architecture-presenter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Inspect our mixed C# Web API and VB.NET WinForms ERP solution down to the last detail and generate a Mermaid flowchart, Draw.io architecture diagram, and an executive PowerPoint deck.",
+      "expected_output": "Runs Extract-DotNetSystemMap.ps1 first, emits architecture-diagrams.md with quoted Mermaid labels, valid architecture-map.drawio XML, architecture-deck.pptx + presentation.html, and zero leaked secrets.",
+      "expectations": [
+        "Runs Extract-DotNetSystemMap.ps1 against target solution",
+        "Generates valid Mermaid diagrams and well-formed .drawio XML",
+        "Generates presentation.html and architecture-deck.pptx via Build-ArchitectureDeck.py",
+        "Does not modify application source files or expose secret values"
+      ]
+    }
+  ]
+}

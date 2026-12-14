@@ -80,7 +80,9 @@ if ($Mode -eq "Global") {
     Invoke-SafeCopyFile (Join-Path $sourceRoot "NOTICE") (Join-Path $pluginDir "NOTICE")
     Invoke-SafeCopyFile (Join-Path $sourceRoot "mcp_config.json") (Join-Path $pluginDir "mcp_config.json")
     Invoke-SafeCopyFile (Join-Path $sourceRoot "AGENTS.md") (Join-Path $pluginDir "rules\AGENTS.md")
-    Invoke-SafeCopyFile (Join-Path $sourceRoot "agents\security-auditor.md") (Join-Path $pluginDir "agents\security-auditor.md")
+    Get-ChildItem -LiteralPath (Join-Path $sourceRoot "agents") -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
+        Invoke-SafeCopyFile $_.FullName (Join-Path $pluginDir ("agents\" + $_.Name))
+    }
 
     # Copy all skill pods + _shared into plugin skills/ directory
     Get-ChildItem -LiteralPath (Join-Path $sourceRoot ".skills") -Directory | Where-Object { $_.Name -notin $excludedDirs } | ForEach-Object {
@@ -152,7 +154,9 @@ if ((Test-Path -LiteralPath $destAgentsMd -PathType Leaf) -and -not $Force) {
 Invoke-SafeCopyFile (Join-Path $sourceRoot "orchestrator.md") (Join-Path $destRepo "orchestrator.md")
 Invoke-SafeCopyFile (Join-Path $sourceRoot "LICENSE") (Join-Path $destRepo ".skills\LICENSE")
 Invoke-SafeCopyFile (Join-Path $sourceRoot "NOTICE") (Join-Path $destRepo ".skills\NOTICE")
-Invoke-SafeCopyFile (Join-Path $sourceRoot "agents\security-auditor.md") (Join-Path $destRepo "agents\security-auditor.md")
+Get-ChildItem -LiteralPath (Join-Path $sourceRoot "agents") -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
+    Invoke-SafeCopyFile $_.FullName (Join-Path $destRepo ("agents\" + $_.Name))
+}
 Copy-FilteredTree (Join-Path $sourceRoot ".agents") (Join-Path $destRepo ".agents")
 Copy-FilteredTree (Join-Path $sourceRoot ".skills") (Join-Path $destRepo ".skills")
 

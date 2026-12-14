@@ -71,8 +71,10 @@ $routingCases = @{
     "devops-release-agent"       = "Configure GitHub Actions CI/CD, Dockerfile, IIS, and Velopack publish"
     "reporting-printing-agent"   = "Generate QuestPDF invoice and ClosedXML export to Excel plus RDLC report"
     "performance-profiler-agent" = "Run BenchmarkDotNet profiling and dotnet-trace to cut GC pressure and LOH allocations"
-    "ai-integration-agent"       = "Wire Microsoft.Extensions.AI IChatClient with Ollama and MCP C# SDK server"
-    "ui-designer-agent"          = "Redesign Fluent 2 dark mode design tokens with WCAG contrast for WinUI 3 and Avalonia"
+    "ai-integration-agent"        = "Wire Microsoft.Extensions.AI IChatClient with Ollama and MCP C# SDK server"
+    "ui-designer-agent"           = "Redesign Fluent 2 dark mode design tokens with WCAG contrast for WinUI 3 and Avalonia"
+    "docs-architecture-presenter" = "Document the system structure with a Mermaid flowchart, Draw.io diagram, and PowerPoint presentation deck"
+    "deployment-infra-agent"      = "Deploy ASP.NET Core API to Azure App Service with Bicep, Nginx reverse proxy, Windows Server rollback, and smoke test"
 }
 
 foreach ($pod in $diskPods) {
@@ -124,6 +126,7 @@ try {
             "AGENTS.dotnetcrew.md",
             "orchestrator.md",
             "agents\security-auditor.md",
+            "agents\architecture-analyst.md",
             ".agents\hooks.json",
             ".skills\LICENSE",
             ".skills\NOTICE",

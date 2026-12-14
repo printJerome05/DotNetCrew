@@ -5,6 +5,17 @@ All notable changes to **DotNetCrew** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-14
+
+### Added
+- **Pod 15 (`docs-architecture-presenter`):** Deep `.NET` system reverse-engineering (`Extract-DotNetSystemMap.ps1`), Mermaid + editable `.drawio` XML generator (`New-ArchitectureDiagrams.ps1`), native widescreen PowerPoint (`.pptx`) + zero-dependency interactive HTML presentation builder (`Build-ArchitectureDeck.py`), and architecture handbook templates.
+- **Pod 16 (`deployment-infra-agent`):** Live cloud & on-premise server deployment playbooks (Azure App Service/ACA/AKS, Bicep/Terraform, Linux `systemd`/Nginx/Docker Compose, Windows Server IIS Blue-Green, Windows Services `sc.exe`/gMSA), static deployment manifest auditor (`Test-DeploymentManifests.ps1`), and automated post-deploy smoke verification gate (`Invoke-PostDeploySmokeTest.ps1`).
+- **Read-Only Architecture Analyst (`agents/architecture-analyst.md`):** Tool-enforced `[read_file, search_web]` subagent profile for safe deep codebase analysis.
+
+### Changed
+- Synced `dotnet-orchestrator/SKILL.md`, `orchestrator.md`, `routing.json`, `README.md`, `plugin.json`, `Install-DotNetCrew.ps1`, and `Test-RepoIntegrity.ps1` across all **16 specialist pods** and all `agents/*.md` profiles.
+- Updated `.github/workflows/validate-skills.yml` to install `python-pptx` so CI verifies native PowerPoint `.pptx` generation end-to-end.
+
 ## [2.0.0] - 2026-12-14
 
 ### Added

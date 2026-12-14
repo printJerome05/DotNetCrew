@@ -2,13 +2,13 @@
 
 [![Validate DotNetCrew Skills](https://github.com/printJerome05/DotNetCrew/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/printJerome05/DotNetCrew/actions/workflows/validate-skills.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-brightgreen.svg)](CHANGELOG.md)
-[![Specialist Pods](https://img.shields.io/badge/specialist_pods-14-purple.svg)](#specialist-pods-skills)
+[![Version](https://img.shields.io/badge/version-2.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Specialist Pods](https://img.shields.io/badge/specialist_pods-16-purple.svg)](#specialist-pods-skills)
 [![.NET Support](https://img.shields.io/badge/.NET-Fx_4.x_%7C_8_%7C_9_%7C_10+-512BD4.svg)](#specialist-pods-skills)
 
-A modular, progressive-disclosure engineering team of **14 specialized AI Skill-Agent Pods** for full-lifecycle **C# and VB.NET** development across both **legacy `.NET Framework 4.x`** (`MSBuild.exe` / `vstest.console.exe`) and **modern `.NET 8 / 9 / 10+`** (`dotnet` CLI).
+A modular, progressive-disclosure engineering team of **16 specialized AI Skill-Agent Pods** for full-lifecycle **C# and VB.NET** development across both **legacy `.NET Framework 4.x`** (`MSBuild.exe` / `vstest.console.exe`) and **modern `.NET 8 / 9 / 10+`** (`dotnet` CLI).
 
-Covers **WinForms**, **WPF**, **WinUI 3 / MAUI / Avalonia**, **ASP.NET Core MVC**, **Web API & Minimal APIs**, **Blazor**, **Console CLIs**, **Windows Services & Workers**, **EF Core + Dapper + ADO.NET**, **UI/UX Design Systems & Fluent 2 Tokens**, **Reporting & Printing (RDLC, Crystal, QuestPDF, ClosedXML)**, **Performance Profiling**, **AI/MCP Integration**, **Root-Cause Debugging**, **Automated Testing**, **Tool-Enforced Read-Only Security Auditing**, and **Production CI/CD & Packaging**.
+Covers **WinForms**, **WPF**, **WinUI 3 / MAUI / Avalonia**, **ASP.NET Core MVC**, **Web API & Minimal APIs**, **Blazor**, **Console CLIs**, **Windows Services & Workers**, **EF Core + Dapper + ADO.NET**, **UI/UX Design Systems & Fluent 2 Tokens**, **Reporting & Printing (RDLC, Crystal, QuestPDF, ClosedXML)**, **Performance Profiling**, **AI/MCP Integration**, **Root-Cause Debugging**, **Automated Testing**, **Tool-Enforced Read-Only Security Auditing**, **Build & Desktop Packaging**, **Live Cloud/On-Premise Deployment & Smoke Verification**, and **Deep System Documentation, Mermaid/Draw.io Diagrams & PowerPoint (`.pptx`) Decks**.
 
 ---
 
@@ -18,11 +18,11 @@ Covers **WinForms**, **WPF**, **WinUI 3 / MAUI / Avalonia**, **ASP.NET Core MVC*
 flowchart TD
     User["Developer Prompt"] --> Rules["AGENTS.md (Always-On C# / VB.NET Constitution)"]
     Rules --> Orch["@orchestrator.md + Resolve-Pods.ps1 (routing.json)"]
-    Orch --> Design["01-14 Specialist Pods (.skills/)"]
+    Orch --> Design["01-16 Specialist Pods (.skills/)"]
     Design --> Hooks["Lifecycle Hooks (.agents/hooks.json)"]
     Hooks --> Scanners["Post-Edit Domain Scanners & Pre-Commit Secret Guard"]
-    Scanners --> Gate["Build, Roslyn Analyzers & Pod Self-Tests"]
-    Gate --> Audit["Read-Only Security Auditor (agents/security-auditor.md)"]
+    Scanners --> Gate["Build, Roslyn Analyzers, Deploy Smoke & Pod Self-Tests"]
+    Gate --> Audit["Read-Only Agents (security-auditor & architecture-analyst)"]
     Orch -.-> MCP["Microsoft Learn MCP Server (Live .NET Docs)"]
 ```
 
@@ -43,6 +43,8 @@ Mention `@orchestrator.md` first in any prompt:
 For focused single-domain work, mention one pod directly:
 - `@[.skills/winforms-desktop-agent/SKILL.md]` — WinForms/WPF Designer safety, MVP/MVVM, High-DPI, GDI+
 - `@[.skills/ui-designer-agent/SKILL.md]` — Fluent 2 / Material 3 tokens, dark mode, WCAG contrast, interactive prototypes
+- `@[.skills/docs-architecture-presenter/SKILL.md]` — Deep `.NET` system map, Mermaid/Draw.io flowcharts, `.pptx` PowerPoint & HTML decks
+- `@[.skills/deployment-infra-agent/SKILL.md]` — Cloud IaC (Azure/K8s/Bicep/Terraform), Linux `systemd`/Nginx, IIS Blue-Green, Windows Services & smoke verification
 - `@[.skills/vbnet-csharp-modernizer/SKILL.md]` — VB.NET `Option Strict`, C# <-> VB interop, `.NET Fx 4.x` upgrades
 - `@[.skills/security-auditor-agent/SKILL.md]` — Strict read-only OWASP / SQLi / secret audit
 
@@ -71,7 +73,7 @@ powershell -ExecutionPolicy Bypass -File .\Install-DotNetCrew.ps1 -Mode Repo -Ta
    - `PreToolUse` (`run_command`): blocks `git commit` / `git push` if staged changes contain secret patterns (uses `gitleaks` when installed, with a built-in regex scanner fallback).
    - `Stop`: reminds the agent to run `Invoke-DotNetQualityGate.ps1` if `.cs`/`.vb` files changed without a build check (bounded by `continuationActive`).
 4. **Compiler-Level Analyzers (`Invoke-AnalyzerGate.ps1` + `Directory.Build.props.analyzers`)** — Runs `Microsoft.CodeAnalysis.NetAnalyzers` (`CA2100`, `CA3xxx`, `CA5xxx`), `Microsoft.VisualStudio.Threading.Analyzers` (`VSTHRD002`, `VSTHRD100`), `SonarAnalyzer.CSharp`, and `SonarAnalyzer.VisualBasic` with compact JSON reporting.
-5. **Tool-Enforced Read-Only Security Auditor (`agents/security-auditor.md`)** — Restricted to `[read_file, search_web]` so it physically cannot mutate application source files.
+5. **Tool-Enforced Read-Only Subagents (`agents/security-auditor.md` & `agents/architecture-analyst.md`)** — Restricted to `[read_file, search_web]` so security audits and deep system reverse-engineering physically cannot mutate application source files.
 6. **Per-Task Blackboards & Governed Memory** — Isolated `.skills/_shared/blackboard/<yyyyMMdd-slug>/` folders prevent cross-task collisions; rules stay concise (`<= 120 lines`) and audited by `Compact-SkillMemory.py`.
 7. **Live Documentation via MCP (`mcp_config.json`)** — Connects the free official **Microsoft Learn MCP Server** (`https://learn.microsoft.com/api/mcp`) so agents query up-to-date `.NET` docs and code samples instead of relying on stale package versions.
 
@@ -95,6 +97,8 @@ powershell -ExecutionPolicy Bypass -File .\Install-DotNetCrew.ps1 -Mode Repo -Ta
 | 12 | `performance-profiler-agent` | BenchmarkDotNet, `dotnet-trace`/`dotnet-counters`, allocations/`Span<T>`, EF SQL plans, UI paint perf |
 | 13 | `ai-integration-agent` | `Microsoft.Extensions.AI`, Semantic Kernel / Agent Framework, Ollama local models, MCP C# SDK |
 | 14 | `ui-designer-agent` | Cross-framework UI/UX design systems, W3C DTCG tokens, Fluent 2 / Material 3, dark mode, WCAG, WinUI 3/MAUI/Avalonia/Blazor |
+| 15 | `docs-architecture-presenter` | Deep `.NET` system extraction (`system-map.json`), `ARCHITECTURE.md`, Mermaid C4/flowcharts/ERDs, editable `.drawio` diagrams, PowerPoint (`.pptx`) & interactive HTML decks |
+| 16 | `deployment-infra-agent` | Live cloud & server deployment (Azure/AWS/K8s/Bicep/Terraform, Linux `systemd`/Nginx/Docker Compose, Windows Server IIS Blue-Green & Windows Services), DB backup + rollout, post-deploy smoke tests & rollback |
 
 ---
 
@@ -122,10 +126,10 @@ Controlled A/B evaluations (3 runs per scenario) show consistent pass-rate gains
 ## Continuous Validation (CI)
 
 Every push to `main` and every pull request runs [.github/workflows/validate-skills.yml](.github/workflows/validate-skills.yml) on `windows-latest` with least-privilege `contents: read` permissions:
-1. `Validate-SkillFrontmatter.py --skills-root .skills` across all 14 pods
+1. `Validate-SkillFrontmatter.py --skills-root .skills` across all 16 pods
 2. `Compact-SkillMemory.py` memory budget, near-duplicate & schema checks
-3. Every pod's deterministic `testing/Run-PodSelfTest.ps1` (14/14 pods)
-4. `Test-RepoIntegrity.ps1` — 14-pod `Resolve-Pods.ps1` routing regression, `.skills/` <-> `routing.json` <-> `orchestrator.md` <-> `README.md` parity, hardcoded local-path guard, and `Install-DotNetCrew.ps1 -Mode Repo` smoke test
+3. Every pod's deterministic `testing/Run-PodSelfTest.ps1` (16/16 pods, including `.pptx`/`.drawio`/Mermaid generation and deployment manifest/smoke tests)
+4. `Test-RepoIntegrity.ps1` — 16-pod `Resolve-Pods.ps1` routing regression, `.skills/` <-> `routing.json` <-> `orchestrator.md` <-> `README.md` parity, hardcoded local-path guard, and `Install-DotNetCrew.ps1 -Mode Repo` smoke test
 5. `Test-StagedSecrets.ps1 -ScanRepo` secret scan across tracked files
 
 ---

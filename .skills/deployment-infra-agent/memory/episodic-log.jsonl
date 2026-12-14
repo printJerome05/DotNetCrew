@@ -1,0 +1,1 @@
+{"ts":"2026-12-14","task":"Initial pod bootstrap","insight":"Separating live deployment & IaC verification (Pod 16) from MSBuild/packaging (Pod 10) keeps build pipelines crisp while enforcing non-root, pinned tags, zero-secret manifests, and automated post-deploy smoke gates.","rule_added":"Immutable Artifacts Only"}

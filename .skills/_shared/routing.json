@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Single source of truth mapping user intents, frameworks, and file patterns to .skills/ pods.",
   "pods": [
     {
@@ -141,6 +141,29 @@
         "\\bmaterial ?3\\b", "\\bwinui ?3?\\b", "\\bmaui\\b", "\\bavalonia\\b", "\\.axaml\\b",
         "\\buno platform\\b", "\\bhot design\\b", "\\bmudblazor\\b", "\\bradzen\\b",
         "\\bweb ?forms\\b", "\\.aspx\\b", "\\bheuristics?\\b", "\\bwcag\\b", "\\bcontrast\\b"
+      ]
+    },
+    {
+      "name": "docs-architecture-presenter",
+      "role": "System Reverse-Engineering, Architecture Docs, Diagrams & PowerPoint Presenter",
+      "readOnly": false,
+      "patterns": [
+        "\\bpowerpoint\\b", "\\.pptx\\b", "\\bslide ?deck\\b", "\\bpresentation\\b", "\\bflowchart(s)?\\b",
+        "\\bdraw\\.io\\b", "\\.drawio\\b", "\\bmermaid\\b", "\\bc4 diagram\\b", "\\bsequence diagram\\b",
+        "\\berd\\b", "\\barchitecture (doc|handbook|diagram|map)\\b", "\\bsystem (structure|overview|documentation|handbook)\\b",
+        "\\bonboarding guide\\b", "\\bdocument (the|this|our) (system|codebase|app)\\b", "\\bdocumentary\\b"
+      ]
+    },
+    {
+      "name": "deployment-infra-agent",
+      "role": "Cloud, On-Premise Server Deployment, IaC, Environments & Smoke Verification Specialist",
+      "readOnly": false,
+      "patterns": [
+        "\\bdeploy(ment|ing)?\\b", "\\bgo[- ]live\\b", "\\brollout\\b", "\\brollback\\b", "\\bbicep\\b",
+        "\\bterraform\\b", "\\bkubernetes\\b", "\\bk8s\\b", "\\bhelm\\b", "\\bazure app service\\b",
+        "\\bcontainer apps\\b", "\\baws ecs\\b", "\\bnginx\\b", "\\bcaddy\\b", "\\bsystemd\\b",
+        "\\bdocker[- ]compose\\b", "\\bkey vault\\b", "\\bmanaged identity\\b", "\\bsmoke test\\b",
+        "\\bblue[- ]green\\b", "\\bwindows server\\b", "\\bgmsa\\b", "\\bsc\\.exe\\b", "\\bmsdeploy\\b"
       ]
     }
   ]
