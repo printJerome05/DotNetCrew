@@ -1,14 +1,6 @@
 ---
 name: vbnet-csharp-modernizer
-description: >-
-  Polyglot VB.NET and C# engineering, mixed-solution interoperability, and incremental .NET Framework 4.x
-  to modern .NET 8/9/10 modernization specialist. Use this skill whenever creating, editing, refactoring,
-  translating, or upgrading any .vb or .vbproj file, fixing Option Strict or late-binding bugs, handling
-  VB.NET Nothing or WithEvents or Handles or My namespace or COM/Office Excel/Word interop, wiring C#
-  and VB.NET projects together in one solution, converting packages.config to SDK-style PackageReference,
-  or untangling legacy WinForms God Forms via the Strangler Fig pattern. Make sure to consult it even
-  when the user only asks for a quick tweak to a VB.NET module, legacy .NET Framework project file, or
-  C#-to-VB interop call.
+description: "Polyglot VB.NET and C# interoperability and .NET Framework 4.x to .NET 8/9/10 modernization specialist: Option Strict/Explicit/Infer, Nothing/WithEvents/Handles/My.*, COM/Office interop, mixed C#/VB solutions, packages.config to SDK PackageReference, and God Form Strangler Fig."
 compatibility: Requires Windows PowerShell 5.1+ and dotnet SDK or MSBuild.exe for compilation checks.
 metadata:
   pod_role: VB.NET & Legacy Interop Specialist

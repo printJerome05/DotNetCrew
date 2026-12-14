@@ -1,6 +1,6 @@
 ---
 name: web-frontend-agent
-description: "Crafts accessible, responsive, production-grade .NET web interfaces across ASP.NET Core MVC Razor Views (.cshtml, Tag Helpers, ViewComponents, Partial Views, unobtrusive validation), Blazor (.NET 8/9/10 Static SSR, Streaming, Interactive Server, WebAssembly, Auto), Tailwind/Bootstrap CSS, HTMX/Alpine, TypeScript, and React/Angular/Vue SPAs. Use this skill whenever the user builds, styles, refactors, or troubleshoots Razor views, Blazor components, web forms, antiforgery tokens, tables, modals, or frontend accessibility in C# or VB.NET web apps. Make sure to consult it even when the user asks for a quick CSS fix, ViewModel form binding, or dashboard polish, prototyping layouts in scratch and verifying via browser."
+description: "Production .NET web frontend specialist: ASP.NET Core MVC Razor Views (.cshtml, Tag Helpers, ViewComponents), Blazor (SSR/Streaming/Server/WASM/Auto), Tailwind/Bootstrap, HTMX/Alpine, TypeScript/SPAs, antiforgery, accessibility, and scratch UI prototyping."
 compatibility: "Windows PowerShell 5.1+, .NET SDK 8.0/9.0/10.0 or .NET Framework 4.7.2+, ASP.NET Core MVC/Blazor, modern browsers"
 metadata:
   pod_id: "05"

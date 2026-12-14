@@ -1,6 +1,6 @@
 ---
 name: deployment-infra-agent
-description: "Live infrastructure, cloud, on-premise server deployment, Infrastructure-as-Code, and post-deploy verification specialist for C# and VB.NET systems. Use this skill whenever deploying .NET apps to Azure App Service, Azure Container Apps, AKS/Kubernetes, AWS ECS, Linux VPS (systemd + Nginx/Caddy + Docker Compose), Windows Server IIS Blue-Green/MSDeploy, Windows Services (sc.exe/gMSA), or enterprise LAN shares, authoring Bicep or Terraform IaC, wiring Key Vault/Managed Identity secrets, automating pre-deploy SQL Server/PostgreSQL backups and migrations, or executing post-deploy smoke tests and rollbacks. Make sure to consult it even when the user casually asks 'how do I deploy this to a server', 'write a docker-compose or Bicep deployment', 'set up IIS or Linux Nginx for my API', or 'create a go-live rollout runbook'."
+description: "Live deployment and infrastructure specialist for C#/VB.NET: Azure App Service/ACA/AKS, AWS ECS, Bicep/Terraform IaC, Linux systemd+Nginx/Caddy+Docker Compose, Windows Server IIS Blue-Green/MSDeploy, Windows Services (sc.exe/gMSA), Key Vault, DB backup+migrate, and smoke tests."
 compatibility: "Windows PowerShell 5.1+, Azure CLI / Bicep / Terraform, Docker / Kubernetes, Windows Server IIS & Services, Linux systemd / Nginx"
 metadata:
   pod: "16-deployment-infra-agent"

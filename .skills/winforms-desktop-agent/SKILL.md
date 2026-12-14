@@ -1,6 +1,6 @@
 ---
 name: winforms-desktop-agent
-description: "Builds, modernizes, and safeguards C# and VB.NET Windows desktop applications across WinForms and WPF on both .NET Framework 4.x and modern .NET 8, 9, and 10. Use this skill whenever the user creates, edits, or refactors Form.cs, Form.vb, Designer.cs, Designer.vb, resx resources, UserControls, XAML views, Passive View MVP presenters, CommunityToolkit.Mvvm viewmodels, BindingSource or DataGridView VirtualMode grids, PerMonitorV2 High-DPI layouts, UI thread async handlers, or GDI+ custom drawing and third-party DevExpress, Telerik, Syncfusion, or RDLC controls. Make sure to consult it even when the user asks for a small button click handler, dialog layout tweak, or form validation rule so Visual Studio Designer serialization and UI thread responsiveness stay unbroken."
+description: "C# and VB.NET desktop UI specialist for WinForms and WPF (.NET Fx 4.x and .NET 8/9/10): Visual Studio Designer (.Designer.cs/.vb/.resx) safety, Passive-View MVP and MVVM, DataGridView VirtualMode/BindingSource, PerMonitorV2 High-DPI, async UI thread safety, GDI+, and DevExpress/Telerik."
 compatibility: "Windows PowerShell 5.1+, .NET SDK 8.0/9.0/10.0-windows and .NET Framework 4.7.2/4.8 (WinForms & WPF) across C# and VB.NET."
 metadata:
   pod_id: "04"

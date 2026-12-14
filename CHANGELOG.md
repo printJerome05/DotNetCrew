@@ -5,6 +5,18 @@ All notable changes to **DotNetCrew** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-14
+
+### Added
+- **Tier 1 Zero-Token Deterministic CLI ([Invoke-DotNetCrew.ps1](Invoke-DotNetCrew.ps1)):** Execute `route`, `inspect`, `docs` (Mermaid + `.drawio` + `.pptx` + HTML), `audit` (unified 12-scanner report), and `smoke` with **0 LLM tokens** and **\$0 API cost**.
+- **Tier 2 Independent `.NET 9` Local Bot (`tools/DotNetCrew.Bot` + `tools/DotNetCrew.Core`):** Standalone C# agent built on `Microsoft.Extensions.AI` (`IChatClient`) targeting free offline **Ollama** (`http://localhost:11434/v1`), **LM Studio**, or any OpenAI-compatible API, with Lite Mode rules-only prompt injection, workspace-contained read-only tools, hard `MaxToolIterations` cap, and `xUnit` test coverage (`tools/DotNetCrew.Tests`).
+- **Tier 3 Local C# Stdio MCP Server (`tools/DotNetCrew.Mcp`):** Official `ModelContextProtocol` C# SDK server (stderr-only logging) exposing `dotnetcrew_route`, `dotnetcrew_inspect`, `dotnetcrew_audit`, `dotnetcrew_generate_docs`, and `dotnetcrew_smoke_test` plus config template `.skills/_shared/templates/mcp_dotnetcrew_local.json`.
+- **Cloud Token-Saver Optimizations:** Compressed all 16 `SKILL.md` frontmatters (~48% smaller baseline every turn), added **Mode 0 (Zero-Token CLI)** and **Mode 1-Lite (Rules-Only)** to `orchestrator.md`, and added an automated frontmatter token-budget gate in `Test-RepoIntegrity.ps1`.
+
+### Changed
+- Upgraded `.github/workflows/validate-skills.yml` to build and test `tools/DotNetCrew.sln` on `.NET 9` in CI.
+- Updated `Install-DotNetCrew.ps1 -Mode Repo` to copy `Invoke-DotNetCrew.ps1` into target repositories.
+
 ## [2.1.0] - 2026-12-14
 
 ### Added

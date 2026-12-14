@@ -1,6 +1,6 @@
 ---
 name: ui-designer-agent
-description: "Cross-framework UI/UX and Frontend Designer for every C# and VB.NET Windows and Web framework: WinForms, WPF, WinUI 3, .NET MAUI, Avalonia UI, Uno Platform, ASP.NET Core MVC, Razor Pages, Blazor (Fluent UI Blazor v5, MudBlazor, Radzen, QuickGrid), Legacy Web Forms (.aspx), and .NET-backed SPAs. Use this skill whenever the user wants to design, redesign, modernize, theme, add dark mode, wireframe, mock up, establish design tokens, evaluate usability (Nielsen heuristics), or unify look-and-feel across Windows desktop and web .NET applications. Defaults to Fluent 2 / Windows 11 design language with Material 3 and custom brand overrides on request. Produces single-source DTCG design tokens, interactive browser canvas prototypes (desktop window chrome + responsive web viewports), complete 5-state screen specs, and framework-native token artifacts, handing off safely to winforms-desktop-agent and web-frontend-agent when engineering implementation is needed."
+description: "Cross-framework .NET UI/UX designer for WinForms, WPF, WinUI 3, MAUI, Avalonia, Uno, MVC/Razor, Blazor, and Web Forms: Fluent 2/Material 3 themes, dark mode, W3C DTCG tokens, WCAG contrast, Nielsen heuristics, interactive HTML prototypes, and framework token generation."
 compatibility: "Windows PowerShell 5.1+, .NET SDK 8.0/9.0/10.0 and .NET Framework 4.7.2/4.8 across Windows desktop, cross-platform XAML, and ASP.NET web stacks."
 metadata:
   pod_id: "14"

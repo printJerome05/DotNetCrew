@@ -152,6 +152,7 @@ if ((Test-Path -LiteralPath $destAgentsMd -PathType Leaf) -and -not $Force) {
 }
 
 Invoke-SafeCopyFile (Join-Path $sourceRoot "orchestrator.md") (Join-Path $destRepo "orchestrator.md")
+Invoke-SafeCopyFile (Join-Path $sourceRoot "Invoke-DotNetCrew.ps1") (Join-Path $destRepo "Invoke-DotNetCrew.ps1")
 Invoke-SafeCopyFile (Join-Path $sourceRoot "LICENSE") (Join-Path $destRepo ".skills\LICENSE")
 Invoke-SafeCopyFile (Join-Path $sourceRoot "NOTICE") (Join-Path $destRepo ".skills\NOTICE")
 Get-ChildItem -LiteralPath (Join-Path $sourceRoot "agents") -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {

@@ -1,13 +1,6 @@
 ---
 name: performance-profiler-agent
-description: >-
-  Evidence-driven .NET performance engineering and profiling specialist for C# and VB.NET across
-  .NET Framework 4.x and modern .NET 8/9/10. Use this skill whenever measuring, benchmarking, or
-  optimizing slow CPU hot paths, high GC allocation pressure or Large Object Heap spikes, BenchmarkDotNet
-  microbenchmarks with MemoryDiagnoser, dotnet-trace or dotnet-counters or dotnet-gcdump diagnostics,
-  Span and ArrayPool zero-allocation refactors, EF Core and SQL execution plan bottlenecks, or WinForms
-  layout and paint latency. Make sure to consult it even when the user only says an endpoint feels
-  sluggish, memory keeps climbing under load, or a batch job takes too long without naming a profiler.
+description: "Evidence-driven .NET performance engineer for C#/VB.NET: BenchmarkDotNet with MemoryDiagnoser, dotnet-trace/counters/gcdump, Span/ArrayPool zero-allocation refactors, GC/LOH spikes, EF Core and SQL query plan tuning, and WinForms paint latency."
 compatibility: Requires Windows PowerShell 5.1+ and dotnet SDK for BenchmarkDotNet and diagnostics tools.
 metadata:
   pod_role: Benchmarking, Allocation, SQL Plan & UI Perf Specialist

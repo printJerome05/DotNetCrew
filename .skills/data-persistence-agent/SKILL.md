@@ -1,6 +1,6 @@
 ---
 name: data-persistence-agent
-description: "Designs normalized relational schemas, high-selectivity indexes, zero-downtime migrations, and safe data-access layers across C# and VB.NET using the Hybrid .NET Data Pattern: EF Core for transactional writes and change tracking, Dapper for fast read projections, and parameterized ADO.NET (SqlConnection, SqlCommand, SqlTransaction, DataTable, DataSet, SqlBulkCopy) for WinForms and legacy services across SQL Server, PostgreSQL, SQLite, MySQL, and Oracle. Use this skill whenever the user writes queries, configures DbContext mappings, tunes slow SQL, fixes deadlocks or N+1 queries, handles concurrency, or builds migrations. Make sure to consult it even when the user only asks to add a column, tweak a LINQ query, or update a VB.NET DataAdapter."
+description: "C# and VB.NET database and persistence specialist: Hybrid EF Core (writes) + Dapper (reads) + parameterized ADO.NET (SqlCommand/DataTable/SqlBulkCopy), SQL Server/PostgreSQL/SQLite, indexing, N+1/deadlock tuning, concurrency, and zero-downtime migrations."
 compatibility: "Windows PowerShell 5.1+, .NET SDK 8.0/9.0/10.0 or .NET Framework 4.7.2+, SQL Server, PostgreSQL, SQLite, MySQL, Oracle"
 metadata:
   pod_id: "06"

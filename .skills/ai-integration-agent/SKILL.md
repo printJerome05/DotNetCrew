@@ -1,14 +1,6 @@
 ---
 name: ai-integration-agent
-description: >-
-  .NET AI engineering, Microsoft.Extensions.AI, local offline Ollama/LM Studio runners, Semantic
-  Kernel and Microsoft Agent Framework, and custom Model Context Protocol (MCP) C# SDK server
-  specialist for C# and VB.NET applications. Use this skill whenever wiring IChatClient or
-  IEmbeddingGenerator abstractions, building tool-calling or RAG workflows in ASP.NET Core, WinForms,
-  or Console apps, running private offline LLMs with Ollama, creating a standalone .NET AI agent CLI
-  that loads .skills markdown playbooks, or building custom stdio/HTTP MCP servers using the official
-  ModelContextProtocol C# SDK. Make sure to consult it even when the user asks how to embed a local
-  AI assistant into a WinForms/Web app or expose internal SQL/ERP tools over MCP.
+description: ".NET AI and MCP specialist: Microsoft.Extensions.AI (IChatClient/IEmbeddingGenerator), offline Ollama/LM Studio runners, Semantic Kernel, RAG, standalone .skills agent CLIs, and custom stdio/HTTP ModelContextProtocol C# SDK servers."
 compatibility: Requires Windows PowerShell 5.1+ and .NET 8/9/10 SDK.
 metadata:
   pod_role: .NET AI, Microsoft.Extensions.AI, Ollama & MCP SDK Specialist

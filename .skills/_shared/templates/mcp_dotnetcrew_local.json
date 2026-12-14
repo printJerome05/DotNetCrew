@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dotnetcrew-local-zero-token": {
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "tools/DotNetCrew.Mcp/DotNetCrew.Mcp.csproj",
+        "--no-build"
+      ]
+    }
+  }
+}

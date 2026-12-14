@@ -2,7 +2,7 @@
 
 [![Validate DotNetCrew Skills](https://github.com/printJerome05/DotNetCrew/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/printJerome05/DotNetCrew/actions/workflows/validate-skills.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-brightgreen.svg)](CHANGELOG.md)
 [![Specialist Pods](https://img.shields.io/badge/specialist_pods-16-purple.svg)](#specialist-pods-skills)
 [![.NET Support](https://img.shields.io/badge/.NET-Fx_4.x_%7C_8_%7C_9_%7C_10+-512BD4.svg)](#specialist-pods-skills)
 
@@ -48,7 +48,35 @@ For focused single-domain work, mention one pod directly:
 - `@[.skills/vbnet-csharp-modernizer/SKILL.md]` — VB.NET `Option Strict`, C# <-> VB interop, `.NET Fx 4.x` upgrades
 - `@[.skills/security-auditor-agent/SKILL.md]` — Strict read-only OWASP / SQLi / secret audit
 
-### 3. Install Globally or Copy Into Any `.NET` Repo
+### 3. Zero-Token CLI, Independent Local Bot & Local MCP Server (Save 65–100% Tokens!)
+
+#### A. Zero-Token Deterministic CLI (`0` LLM Tokens, `\$0` Cost)
+Run audits, system extraction, Mermaid/Draw.io/PowerPoint generation, and smoke tests **without calling any LLM**:
+```powershell
+# Unified 12-scanner static audit across any C# / VB.NET repo (0 tokens!)
+powershell -ExecutionPolicy Bypass -File .\Invoke-DotNetCrew.ps1 audit -Path "D:\Projects\MyERP" -Format Markdown
+
+# Generate system-map.json + Mermaid + Draw.io + PowerPoint (.pptx) + HTML deck (0 tokens!)
+powershell -ExecutionPolicy Bypass -File .\Invoke-DotNetCrew.ps1 docs -Path "D:\Projects\MyERP" -OutDir ".\out" -Title "MyERP Architecture"
+
+# Post-deploy health/TLS smoke verification (0 tokens!)
+powershell -ExecutionPolicy Bypass -File .\Invoke-DotNetCrew.ps1 smoke -BaseUrl "https://api.example.com" -DryRun
+```
+
+#### B. Independent Local `.NET 9` Bot (`\$0` Cloud Cost via Offline Ollama / LM Studio)
+Run DotNetCrew completely independently from any paid IDE using local models (`qwen2.5-coder:7b` or `3b` via Ollama/LM Studio) or any OpenAI-compatible API:
+```powershell
+# Zero-token audit first -> targeted fixes using free local Ollama (Lite Mode ~1.4k system tokens)
+dotnet run --project tools/DotNetCrew.Bot -- fix --path "D:\Projects\MyERP" --model qwen2.5-coder:7b
+
+# Interactive local REPL chat with built-in /audit and /inspect zero-token commands
+dotnet run --project tools/DotNetCrew.Bot -- chat --path "D:\Projects\MyERP"
+```
+
+#### C. Local C# Stdio MCP Server (`tools/DotNetCrew.Mcp`)
+Connect any MCP-capable IDE (Antigravity, Claude Code, Cursor, VS Code) to `tools/DotNetCrew.Mcp` using `.skills/_shared/templates/mcp_dotnetcrew_local.json` so cloud models receive compact 200-token scanner JSON instead of burning tens of thousands of tokens reading raw source files.
+
+### 4. Install Globally or Copy Into Any `.NET` Repo
 Use the included installer (supports `-DryRun` to preview and protects any existing `AGENTS.md` unless `-Force` is passed):
 
 ```powershell
@@ -129,8 +157,9 @@ Every push to `main` and every pull request runs [.github/workflows/validate-ski
 1. `Validate-SkillFrontmatter.py --skills-root .skills` across all 16 pods
 2. `Compact-SkillMemory.py` memory budget, near-duplicate & schema checks
 3. Every pod's deterministic `testing/Run-PodSelfTest.ps1` (16/16 pods, including `.pptx`/`.drawio`/Mermaid generation and deployment manifest/smoke tests)
-4. `Test-RepoIntegrity.ps1` — 16-pod `Resolve-Pods.ps1` routing regression, `.skills/` <-> `routing.json` <-> `orchestrator.md` <-> `README.md` parity, hardcoded local-path guard, and `Install-DotNetCrew.ps1 -Mode Repo` smoke test
-5. `Test-StagedSecrets.ps1 -ScanRepo` secret scan across tracked files
+4. `Test-RepoIntegrity.ps1` — 16-pod `Resolve-Pods.ps1` routing regression, `.skills/` <-> `routing.json` <-> `orchestrator.md` <-> `README.md` parity, frontmatter token-budget guard, hardcoded local-path guard, `Invoke-DotNetCrew.ps1` smoke test, and `Install-DotNetCrew.ps1 -Mode Repo` smoke test
+5. `dotnet build` & `dotnet test` on `tools/DotNetCrew.sln` (`.NET 9` Core, Standalone Bot, C# MCP Server, and `xUnit` suite)
+6. `Test-StagedSecrets.ps1 -ScanRepo` secret scan across tracked files
 
 ---
 

@@ -125,6 +125,7 @@ try {
             "AGENTS.md",
             "AGENTS.dotnetcrew.md",
             "orchestrator.md",
+            "Invoke-DotNetCrew.ps1",
             "agents\security-auditor.md",
             "agents\architecture-analyst.md",
             ".agents\hooks.json",
@@ -154,6 +155,28 @@ try {
     }
 }
 Write-Host "Completed installer smoke test."
+
+Write-Host "=== 5. Frontmatter Token-Budget & Zero-Token CLI Guard ==="
+$totalFmChars = 0
+foreach ($pod in $diskPods) {
+    $skillRaw = Get-Content -LiteralPath (Join-Path $skillsDir "$pod\SKILL.md") -Raw -Encoding UTF8
+    if ($skillRaw -match '(?s)^---\r?\n(.*?)\r?\n---') {
+        $totalFmChars += $Matches[1].Length
+    }
+}
+if ($totalFmChars -gt 10500) {
+    $failures.Add("Total SKILL.md frontmatter size ($totalFmChars chars) exceeds token-saver budget (10500 chars). Keep descriptions concise.")
+}
+$cliScript = Join-Path $RepoRoot "Invoke-DotNetCrew.ps1"
+if (-not (Test-Path -LiteralPath $cliScript -PathType Leaf)) {
+    $failures.Add("Zero-token CLI missing: Invoke-DotNetCrew.ps1")
+} else {
+    $cliSmoke = & powershell -NoProfile -ExecutionPolicy Bypass -File $cliScript smoke -BaseUrl "https://api.example.com" -DryRun | Out-String
+    if ($LASTEXITCODE -ne 0 -or $cliSmoke -notmatch '"verdict":\s*"PASS"') {
+        $failures.Add("Invoke-DotNetCrew.ps1 smoke -DryRun failed")
+    }
+}
+Write-Host "Verified frontmatter token budget ($totalFmChars / 10500 chars) and Invoke-DotNetCrew.ps1."
 
 if ($failures.Count -gt 0) {
     Write-Host "`n[FAIL] Repository integrity checks found $($failures.Count) issue(s):" -ForegroundColor Red

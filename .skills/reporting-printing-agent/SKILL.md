@@ -1,13 +1,6 @@
 ---
 name: reporting-printing-agent
-description: >-
-  Enterprise .NET reporting, PDF generation, Excel export, and desktop/thermal printing specialist
-  across C# and VB.NET (.NET Framework 4.x and modern .NET 8/9/10). Use this skill whenever building,
-  migrating, or troubleshooting RDLC LocalReport or ReportViewerCore.WinForms reports, Crystal Reports
-  disposal and 32/64-bit runtime issues, FastReport, QuestPDF invoices and statements, ClosedXML or
-  EPPlus Excel exports without COM Excel zombies, or WinForms PrintDocument and ESC/POS thermal receipt
-  printing. Make sure to consult it even when the user only asks to export a DataGridView to Excel,
-  fix a blurry printed receipt, or stop Crystal Reports from crashing after 75 print jobs.
+description: "Enterprise .NET reporting, PDF, Excel and printing specialist (C#/VB.NET): RDLC LocalReport/ReportViewerCore, Crystal Reports disposal and 75-job limit, FastReport, QuestPDF invoices, ClosedXML/EPPlus Excel exports without COM zombies, and PrintDocument/ESC-POS thermal receipts."
 compatibility: Requires Windows PowerShell 5.1+ and dotnet SDK or MSBuild.exe.
 metadata:
   pod_role: Enterprise Reporting, PDF & Excel Export Specialist

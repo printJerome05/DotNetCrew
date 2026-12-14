@@ -1,6 +1,6 @@
 ---
 name: backend-dotnet-agent
-description: "Builds, refactors, and hardens C# and VB.NET backend services across ASP.NET Core Web API, Minimal APIs, FastEndpoints, MVC Controllers, SignalR, gRPC, Console CLIs, BackgroundService workers, and Windows Services. Use this skill whenever the user creates or modifies HTTP endpoints, middleware pipelines, RFC 9457 ProblemDetails error handling, JWT or OIDC or cookie authorization, IHttpClientFactory resilience, HybridCache or OutputCache layers, System.Threading.Channels queues, Quartz or Hangfire jobs, or ServiceBase and UseWindowsService daemons. Make sure to consult it even when the user only asks for a quick controller action, webhook handler, scheduled console utility, or background queue processor without naming ASP.NET Core explicitly."
+description: "C# and VB.NET backend specialist: ASP.NET Core Web API, Minimal APIs, FastEndpoints, MVC Controllers, SignalR, gRPC, ProblemDetails, JWT/OIDC/cookie auth, IHttpClientFactory, HybridCache, Channels, BackgroundService, Console CLIs, and Windows Services."
 compatibility: "Windows PowerShell 5.1+, .NET SDK 8.0/9.0/10.0 (dotnet CLI) and .NET Framework 4.7.2/4.8 (MSBuild.exe) across C# and VB.NET."
 metadata:
   pod_id: "03"

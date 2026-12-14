@@ -66,6 +66,19 @@ jobs:
           powershell -NoProfile -ExecutionPolicy Bypass -File ".skills/_shared/scripts/Test-RepoIntegrity.ps1"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build and test standalone .NET 9 Bot & MCP Server
+        shell: pwsh
+        run: |
+          dotnet build tools/DotNetCrew.sln -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test tools/DotNetCrew.sln -c Release --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Run secret scan guard on repo
         shell: pwsh
         run: |

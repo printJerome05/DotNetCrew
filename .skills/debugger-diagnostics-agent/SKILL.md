@@ -1,7 +1,6 @@
 ---
 name: debugger-diagnostics-agent
-description: >-
-  Conduct scientific root-cause debugging, crash triage, deadlock resolution, memory and GDI+ handle leak hunting, and runtime binding diagnostics across C# and VB.NET applications on .NET Framework 4.x and modern .NET. Use this skill whenever the user reports an unhandled exception, stack trace, UI freeze, SynchronizationContext deadlock, ObjectDisposedException, WinForms 10,000 GDI or USER handle crash, OutOfMemoryException, EF Core tracking or concurrency conflict, FileLoadException, BadImageFormatException, IIS 500.30 or 502.5 startup crash, VB.NET InvalidCastException or DBNull failure, flaky race condition, or wrong runtime output. Make sure to consult it even when the user just says the app hangs, crashes randomly, slows down over hours, or fails after deployment without naming a specific exception.
+description: "Scientific root-cause debugger for C# and VB.NET (.NET Fx 4.x and .NET 8/9/10): unhandled exceptions, UI freezes, SynchronizationContext deadlocks, ObjectDisposedException, WinForms 10k GDI+/USER handle leaks, OOM, EF tracking, IIS 500.30/502.5, and VB DBNull/InvalidCast."
 compatibility: Windows PowerShell 5.1+, .NET Framework 4.7.2/4.8 (MSBuild/IIS/WinForms) and .NET 8/9/10 SDK
 metadata:
   pod-id: "07"

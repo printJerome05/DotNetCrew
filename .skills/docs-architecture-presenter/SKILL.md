@@ -1,6 +1,6 @@
 ---
 name: docs-architecture-presenter
-description: "Deep .NET system reverse-engineering, technical documentation, visual diagramming, and executive presentation specialist for C# and VB.NET solutions. Use this skill whenever inspecting how an existing system is structured down to the last detail, creating architecture handbooks, onboarding guides, API catalogs, ERDs, C4 diagrams, Mermaid flowcharts, sequence diagrams, WinForms screen maps, editable Draw.io (.drawio) diagrams, PowerPoint (.pptx) decks, or interactive HTML presentations. Make sure to consult it even when the user casually asks 'explain how this whole system works', 'make a flowchart of our codebase', 'generate a PowerPoint about our app architecture', or 'document every project, form, API, and table'."
+description: "Deep .NET system reverse-engineering, documentation and presentation specialist: extracts system-map.json across C#/VB solutions, generates ARCHITECTURE.md, Mermaid C4/flowcharts/ERDs/sequences, editable .drawio diagrams, native PowerPoint (.pptx), and interactive HTML decks."
 compatibility: "Windows PowerShell 5.1+, Python 3.9+ (python-pptx optional for .pptx; zero-dependency HTML slides always supported)"
 metadata:
   pod: "15-docs-architecture-presenter"

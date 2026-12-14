@@ -43,7 +43,16 @@ Inspect the user's goal, target files, and SDLC stage, then assign one or more p
 
 ## 3. Routing Modes by Task Complexity
 
-Choose the lightest orchestration mode that guarantees correctness:
+Choose the lightest orchestration mode that guarantees correctness (always prefer **Mode 0** or **Mode 1-Lite** when sufficient to minimize token spend):
+
+- **Mode 0 — Zero-Token Deterministic CLI (`0` LLM tokens):** *(e.g., "Audit this repo", "Map out all APIs/Forms/Tables", "Generate Mermaid + Draw.io + PowerPoint deck", "Run post-deploy smoke test")*:
+  1. Execute `Invoke-DotNetCrew.ps1` directly (`audit`, `inspect`, `docs`, `route`, `smoke`) — or call the local `DotNetCrew.Mcp` server tools — without loading full `SKILL.md` playbooks or spawning subagents.
+  2. Read *only* the compact JSON summary returned by the script (typically 150–400 tokens) and present findings or open generated artifacts.
+
+- **Mode 1-Lite — Token-Saver Single-Pod Fix (~1,200 tokens):** *(e.g., "Fix the SQLi finding on line 42", "Fix Option Strict error in `FrmCustomer.vb`", "Tweak one Razor form")*:
+  1. Run the matching deterministic scanner first so you know exact `file:line` issues.
+  2. Load **only** `.skills/<pod>/memory/distilled-rules.md` (~400–600 tokens) instead of the full `SKILL.md` and `references/`. Escalate to full `SKILL.md` only if a deep framework nuance arises.
+  3. Apply the surgical fix, verify build/scanner, and finish cleanly.
 
 - **Mode 1 — Focused Single-Pod Task** *(e.g., "Optimize this Dapper report query" or "Fix TabIndex and DPI scaling on `FrmCustomer.vb`")*:
   1. Read the matched `.skills/<pod>/SKILL.md` and `.skills/<pod>/memory/distilled-rules.md`.

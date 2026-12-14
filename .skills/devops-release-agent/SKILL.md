@@ -1,6 +1,6 @@
 ---
 name: devops-release-agent
-description: "Designs reproducible MSBuild and dotnet builds, CI/CD pipelines, desktop installers, and zero-downtime server deployments for C# and VB.NET solutions across modern .NET and legacy .NET Framework 4.x. Use this skill whenever the user asks about Directory.Build.props, Central Package Management, GitHub Actions or Azure DevOps YAML pipelines, SourceLink, PDB symbols, semantic versioning, publishing WinForms or WPF apps via ClickOnce, MSIX, Velopack, or WiX, Authenticode code signing, IIS AspNetCoreModuleV2 hosting, multi-stage Dockerfiles, EF Core migration bundles, health probes, or production rollback runbooks. Make sure to consult it even when the user casually asks 'prepare this app for production', 'package my desktop EXE for users', or 'why did my publish crash on target machines'."
+description: "Build, CI/CD and packaging specialist for C#/VB.NET (.NET Fx 4.x and modern .NET): Directory.Build.props, CPM, GitHub Actions/AzDO, SourceLink/PDBs, ClickOnce/MSIX/Velopack/WiX desktop installers, Authenticode signing, Dockerfiles, and EF Core migration bundles."
 compatibility: "Windows PowerShell 5.1+, dotnet CLI (SDK-style projects), MSBuild.exe (legacy .NET Framework 4.x), GitHub Actions, Azure DevOps, IIS, Docker"
 metadata:
   pod: "10-devops-release-agent"

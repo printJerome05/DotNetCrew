@@ -1,6 +1,6 @@
 ---
 name: security-auditor-agent
-description: "Conducts strict read-only application security audits, OWASP Top 10 code reviews, threat modeling, and vulnerability scans for C# and VB.NET solutions across ASP.NET Core Web APIs, Minimal APIs, MVC Razor, Blazor, EF Core, Dapper, ADO.NET, and legacy .NET Framework WinForms or WPF apps. Use this skill whenever the user asks for a security review, diff audit, penetration-test readiness check, SQL injection or XSS hunt, authentication or authorization audit, IDOR or multi-tenant leak check, secret scan, deserialization audit, or NuGet CVE assessment. Make sure to consult it even when the user casually asks 'is this endpoint safe', 'check my PR for vulnerabilities', or 'audit this legacy VB.NET desktop app before shipping'."
+description: "Strict read-only .NET AppSec auditor for C#/VB.NET (ASP.NET Core, Blazor, EF/Dapper/ADO.NET, WinForms/WPF): OWASP Top 10, SQL injection, XSS/CSRF, IDOR/multi-tenant leaks, hardcoded secrets, unsafe deserialization (BinaryFormatter), and NuGet CVEs."
 compatibility: "Windows PowerShell 5.1+, .NET SDK or .NET Framework 4.x solutions (strictly read-only against application source)"
 metadata:
   pod: "09-security-auditor-agent"

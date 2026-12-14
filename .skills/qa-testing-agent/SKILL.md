@@ -1,7 +1,6 @@
 ---
 name: qa-testing-agent
-description: >-
-  Design and implement fast, deterministic automated test suites, TDD Red-Green-Refactor workflows, API and database integration harnesses, headless WinForms MVP presenter tests, and Playwright browser end-to-end tests across C# and VB.NET on .NET Framework 4.x and modern .NET. Use this skill whenever the user asks to write, fix, speed up, or stabilize xUnit, NUnit, or MSTest unit tests, WebApplicationFactory API tests, Testcontainers or Respawn database tests, VB.NET Fact or Theory test projects, legacy Golden-Master characterization tests, FlaUI desktop smoke tests, or Playwright .NET web tests, or wants test coverage gap analysis. Make sure to consult it even when the user just asks how to test tightly coupled WinForms forms, legacy VB.NET modules, or clock-dependent logic without explicitly naming a test framework.
+description: "Automated testing and TDD specialist for C#/VB.NET (.NET Fx 4.x and modern .NET): xUnit/NUnit/MSTest, WebApplicationFactory API tests, Testcontainers/Respawn DB tests, headless WinForms MVP presenter tests, Golden-Master tests, FlaUI, and Playwright .NET E2E."
 compatibility: Windows PowerShell 5.1+, dotnet test (.NET 8/9/10) and vstest.console.exe (.NET Framework 4.7.2/4.8)
 metadata:
   pod-id: "08"

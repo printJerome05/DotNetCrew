@@ -1,6 +1,6 @@
 ---
 name: dotnet-orchestrator
-description: Chief .NET systems architect, technical planner, and multi-agent workflow coordinator across C# and VB.NET solutions. Use this skill whenever designing greenfield .NET applications, decomposing multi-project features across WinForms, WPF, ASP.NET Core Web API, Minimal API, MVC Razor, Blazor, EF Core, Dapper, or ADO.NET, conducting upfront ambiguity interviews, authoring Architecture Decision Records, defining cross-layer contracts, or orchestrating parallel specialist pods and run_workflow pipelines. Make sure to consult it even when the user does not explicitly ask for architecture planning if a task spans two or more .NET projects, mixes legacy .NET Framework 4.x with modern .NET 8/9/10+, or requires coordinated schema, backend, desktop, web, QA, and security handoffs.
+description: "Chief .NET systems architect and multi-agent coordinator for C#/VB.NET across WinForms, WPF, ASP.NET Core, Blazor, EF Core/Dapper/ADO.NET, .NET Fx 4.x and .NET 8/9/10+: upfront ambiguity interviews, ADRs, vertical slices, contracts, and run_workflow pipelines."
 compatibility: Windows PowerShell 5.1+, Python 3.8+, .NET SDK (net8.0/net9.0/net10.0) and/or Visual Studio MSBuild (.NET Framework 4.7.2/4.8)
 metadata:
   pod-id: "01"
